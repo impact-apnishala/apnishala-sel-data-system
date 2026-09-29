@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { AdminManager, AuditManager, ExportManager } from "@/components/AdminManager";
 
 const details: Record<string, { title: string; description: string; action: string }> = {
   "schools-partners": { title: "Schools/Partners", description: "Maintain partner details, assigned codes, grades, divisions and programme status.", action: "Add School/Partner" },
@@ -15,5 +15,5 @@ const details: Record<string, { title: string; description: string; action: stri
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = details[section] ?? { title: "Admin", description: "This management area is not available.", action: "Back to Admin" };
-  return <AppShell title={item.title} description={item.description}><section className="panel admin-section"><Link className="text-button" href="/admin">← Back to Admin</Link><h2>{item.title}</h2><p>This page will hold the validated data-entry table, search and filters for this area.</p><button className="primary-button">{item.action}</button></section></AppShell>;
+  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportManager /> : section === "audit-log" ? <AuditManager /> : <AdminManager section={section} />}</AppShell>;
 }
