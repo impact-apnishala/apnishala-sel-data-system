@@ -1,22 +1,21 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { programmeLeads2026, programmeSchools2026, sessionDays2026, sessionTimes2026 } from "@/lib/programme-2026";
+import { getSupabaseClient } from "@/lib/supabase";
 
 type Field = { key: string; label: string; type?: "text" | "email" | "date" | "select"; options?: string[]; required?: boolean };
 type RecordItem = { id: string; name: string; status?: string; detail: string; [key: string]: string | undefined };
 
-const baseSchools = [
-  { id: "S-001", name: "Anand Nagar MPS", status: "Active", detail: "ANM · 2026–27 · Phase 2", code: "ANM" },
-  { id: "S-002", name: "Chembur Naka MPS", status: "Active", detail: "CNM · 2026–27 · Phase 1", code: "CNM" },
-];
+const baseSchools = programmeSchools2026.map((school, index) => ({ id: `S-${String(index + 1).padStart(3, "0")}`, name: school.name, status: "Active", detail: `${school.code ?? "Code to be confirmed"} · 2026–27`, code: school.code ?? "" }));
 
 const configs: Record<string, { title: string; description: string; add: string; fields: Field[]; rows?: RecordItem[] }> = {
   "schools-partners": { title: "Manage Schools/Partners", description: "Maintain the partner directory, configuration and primary contact details.", add: "Add School/Partner", fields: [
     { key: "name", label: "School/Partner name", required: true }, { key: "code", label: "Assigned code (e.g. ANM)", required: true }, { key: "programmeStart", label: "Programme start date", type: "date" }, { key: "phase", label: "SEL transformation phase", type: "select", options: ["Phase 1", "Phase 2", "Phase 3", "Phase 4"] }, { key: "contact", label: "Coordinator/contact name" }, { key: "email", label: "Coordinator email", type: "email" }, { key: "phone", label: "Coordinator phone" }, { key: "academicYear", label: "Academic year", type: "select", options: ["2025–26", "2026–27", "2027–28"] }, { key: "status", label: "Status", type: "select", options: ["Active", "Inactive"] },
   ], rows: baseSchools },
   groups: { title: "Manage Groups", description: "Groups use a grade–division name such as 7-B or 8-A1.", add: "Add Group", fields: [
-    { key: "name", label: "Group name (Grade-Division)", required: true }, { key: "school", label: "School/Partner", type: "select", options: baseSchools.map((s) => s.name) }, { key: "grade", label: "Grade", type: "select", options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] }, { key: "division", label: "Division/section", type: "select", options: ["A0", "A1", "A2", "B0", "B1", "B2", "C0", "C1", "C2"] }, { key: "academicYear", label: "Academic year", type: "select", options: ["2025–26", "2026–27", "2027–28"] }, { key: "schedule", label: "Weekly session schedule" }, { key: "status", label: "Status", type: "select", options: ["Active", "Inactive"] },
+    { key: "name", label: "Group name (Grade-Division)", required: true }, { key: "school", label: "School/Partner", type: "select", options: baseSchools.map((s) => s.name) }, { key: "grade", label: "Grade", type: "select", options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] }, { key: "division", label: "Division/section", type: "select", options: ["A0", "A1", "A2", "B0", "B1", "B2", "C0"] }, { key: "academicYear", label: "Academic year", type: "select", options: ["2025–26", "2026–27", "2027–28"] }, { key: "programmeLead", label: "FCS / APL / PL", type: "select", options: programmeLeads2026 }, { key: "sessionDay", label: "Final day of session", type: "select", options: sessionDays2026 }, { key: "sessionTime", label: "Session time", type: "select", options: sessionTimes2026 }, { key: "status", label: "Status", type: "select", options: ["Active", "Inactive"] },
   ], rows: [{ id: "G-001", name: "7-B", status: "Active", detail: "Anand Nagar MPS · Wednesday" }, { id: "G-002", name: "8-A1", status: "Active", detail: "Chembur Naka MPS · Thursday" }] },
   students: { title: "Manage Students", description: "Enrol students and preserve their academic-year history. Student UIDs are generated when the record is saved.", add: "Add Student", fields: [
     { key: "name", label: "Student name", required: true }, { key: "school", label: "School/Partner", type: "select", options: baseSchools.map((s) => s.name) }, { key: "group", label: "Group", type: "select", options: ["7-B", "8-A1"] }, { key: "grade", label: "Grade", type: "select", options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] }, { key: "joiningDate", label: "Joining date", type: "date" }, { key: "leavingDate", label: "Leaving date", type: "date" }, { key: "status", label: "Enrolment status", type: "select", options: ["Active", "Left school", "Passed out", "Dropout"] },
@@ -26,7 +25,7 @@ const configs: Record<string, { title: string; description: string; add: string;
   ], rows: [{ id: "EDU-001", name: "Educator record example", status: "Active", detail: "Anand Nagar MPS · 7-B, 8-A1" }] },
   "staff-users": { title: "Manage Staff & Users", description: "Staff programme assignments are separate from application logins. Manage both here.", add: "Add Staff/User", fields: [
     { key: "name", label: "Name", required: true }, { key: "email", label: "Work email", type: "email", required: true }, { key: "role", label: "Role", type: "select", options: ["Facilitator", "Associate Programme Lead", "Programme Lead", "Admin", "Director", "Co-Director"] }, { key: "schools", label: "Assigned Schools/Partners (comma-separated)" }, { key: "groups", label: "Assigned Groups (comma-separated)" }, { key: "status", label: "User status", type: "select", options: ["Active", "Inactive"] },
-  ], rows: [{ id: "STF-001", name: "Abhijeet Dhurve", status: "Active", detail: "Programme Lead · Organisation-wide access" }, { id: "STF-002", name: "Anand", status: "Active", detail: "Programme Lead · Organisation-wide access" }] },
+  ], rows: [] },
   "academic-years": { title: "Manage Academic Years", description: "Configure fixed academic structure, two semesters, calendar and planned targets for present and future years.", add: "Add Academic Year", fields: [
     { key: "name", label: "Academic year", required: true }, { key: "term1", label: "Term 1 starts", type: "date" }, { key: "term2", label: "Term 2 starts", type: "date" }, { key: "sessionTarget", label: "Planned session target" }, { key: "educatorTarget", label: "Educator engagement target" }, { key: "caregiverTarget", label: "Caregiver engagement target" }, { key: "status", label: "Status", type: "select", options: ["Active", "Inactive"] },
   ], rows: [{ id: "AY-2026", name: "2026–27", status: "Active", detail: "Term 1: 1 June · Term 2: post-Diwali" }] },
@@ -43,11 +42,35 @@ export function AdminManager({ section }: { section: string }) {
   const defaults = useMemo(() => Object.fromEntries((config?.fields ?? []).map((field) => [field.key, field.key === "status" ? "Active" : ""])), [config]);
   const [values, setValues] = useState<Record<string, string>>(defaults);
 
+  useEffect(() => {
+    if (section !== "staff-users") return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    let active = true;
+    supabase.from("staff").select("id, staff_uid, name, role, work_email, status").order("name").then(({ data, error }) => {
+      if (!active) return;
+      if (error) { setNotice(`Could not load staff records: ${error.message}`); return; }
+      setRows((data ?? []).map((record) => ({ id: record.id, name: record.name, status: record.status === "active" ? "Active" : "Inactive", detail: `${record.role.replaceAll("_", " ")} · ${record.work_email}`, email: record.work_email, role: record.role.replaceAll("_", " "), staffUid: record.staff_uid })));
+    });
+    return () => { active = false; };
+  }, [section]);
+
   if (!config) return null;
   function openForm(row?: RecordItem) { setEditing(row ?? null); setValues(row ? { ...defaults, ...Object.fromEntries(Object.entries(row).map(([key, value]) => [key, value ?? ""])) } : defaults); setOpen(true); }
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
     const item: RecordItem = { id: editing?.id ?? `${section.slice(0, 3).toUpperCase()}-${String(rows.length + 1).padStart(3, "0")}`, name: values.name || "New record", status: values.status || "Active", detail: Object.entries(values).filter(([key, value]) => !["name", "status", "id"].includes(key) && value).slice(0, 2).map(([, value]) => value).join(" · ") || "Newly added", ...values };
+    if (section === "staff-users") {
+      const supabase = getSupabaseClient();
+      if (!supabase) { setNotice("Database connection is not configured in this deployment."); return; }
+      const role = (values.role || "Facilitator").toLowerCase().replaceAll(" ", "_");
+      const payload = { name: item.name, work_email: values.email, role, status: (values.status || "Active").toLowerCase(), staff_uid: editing?.staffUid || `STF-${String(rows.length + 1).padStart(4, "0")}` };
+      const request = editing ? supabase.from("staff").update(payload).eq("id", editing.id) : supabase.from("staff").insert(payload);
+      const { error } = await request;
+      if (error) { setNotice(`Could not save this staff record: ${error.message}`); return; }
+      item.detail = `${values.role || "Facilitator"} · ${values.email}`;
+      item.staffUid = payload.staff_uid;
+    }
     setRows(editing ? rows.map((row) => row.id === editing.id ? item : row) : [item, ...rows]);
     setOpen(false); setNotice(`${item.name} has been ${editing ? "updated" : "added"}.`);
   }
