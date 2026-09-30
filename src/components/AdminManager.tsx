@@ -43,7 +43,7 @@ export function AdminManager({ section }: { section: string }) {
   const [values, setValues] = useState<Record<string, string>>(defaults);
 
   useEffect(() => {
-    if (section !== "staff-users") return;
+    if (section === "staff-users") {
     const supabase = getSupabaseClient();
     if (!supabase) return;
     let active = true;
@@ -51,6 +51,17 @@ export function AdminManager({ section }: { section: string }) {
       if (!active) return;
       if (error) { setNotice(`Could not load staff records: ${error.message}`); return; }
       setRows((data ?? []).map((record) => ({ id: record.id, name: record.name, status: record.status === "active" ? "Active" : "Inactive", detail: `${record.role.replaceAll("_", " ")} · ${record.work_email}`, email: record.work_email, role: record.role.replaceAll("_", " "), staffUid: record.staff_uid })));
+    });
+    return () => { active = false; };
+    }
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    let active = true;
+    supabase.from("admin_records").select("id, display_name, status, fields").eq("entity_type", section).order("created_at", { ascending: false }).then(({ data, error }) => {
+      if (!active) return;
+      if (error) { setNotice(`Could not load records: ${error.message}`); return; }
+      const saved = (data ?? []).map((record) => ({ id: record.id, name: record.display_name, status: record.status === "active" ? "Active" : "Inactive", detail: Object.values(record.fields ?? {}).filter(Boolean).slice(0, 2).join(" · ") || "Saved record", ...(record.fields as Record<string, string>) }));
+      setRows(section === "schools-partners" ? [...saved, ...baseSchools] : saved);
     });
     return () => { active = false; };
   }, [section]);
@@ -70,11 +81,19 @@ export function AdminManager({ section }: { section: string }) {
       if (error) { setNotice(`Could not save this staff record: ${error.message}`); return; }
       item.detail = `${values.role || "Facilitator"} · ${values.email}`;
       item.staffUid = payload.staff_uid;
+    } else {
+      const supabase = getSupabaseClient();
+      if (!supabase) { setNotice("Database connection is not configured in this deployment."); return; }
+      const isStoredRecord = Boolean(editing && !editing.id.match(/^[A-Z-]+\d+$/));
+      const payload = { entity_type: section, display_name: item.name, status: (item.status || "Active").toLowerCase(), fields: values };
+      const request = isStoredRecord ? supabase.from("admin_records").update(payload).eq("id", editing!.id) : supabase.from("admin_records").insert(payload);
+      const { error } = await request;
+      if (error) { setNotice(`Could not save this record: ${error.message}`); return; }
     }
     setRows(editing ? rows.map((row) => row.id === editing.id ? item : row) : [item, ...rows]);
     setOpen(false); setNotice(`${item.name} has been ${editing ? "updated" : "added"}.`);
   }
-  function toggle(row: RecordItem) { const next = row.status === "Active" ? "Inactive" : "Active"; setRows(rows.map((item) => item.id === row.id ? { ...item, status: next } : item)); setNotice(`${row.name} is now ${next.toLowerCase()}.`); }
+  async function toggle(row: RecordItem) { const next = row.status === "Active" ? "Inactive" : "Active"; const supabase = getSupabaseClient(); if (section !== "staff-users" && supabase && !row.id.match(/^[A-Z-]+\d+$/)) { const { error } = await supabase.from("admin_records").update({ status: next.toLowerCase() }).eq("id", row.id); if (error) { setNotice(`Could not update this record: ${error.message}`); return; } } if (section === "staff-users" && supabase) { const { error } = await supabase.from("staff").update({ status: next.toLowerCase() }).eq("id", row.id); if (error) { setNotice(`Could not update this staff record: ${error.message}`); return; } } setRows(rows.map((item) => item.id === row.id ? { ...item, status: next } : item)); setNotice(`${row.name} is now ${next.toLowerCase()}.`); }
 
   return <section className="panel manager-panel"><div className="manager-header"><div><Link className="text-button" href="/admin">← Back to Admin</Link><h2>{config.title}</h2><p>{config.description}</p></div><button className="primary-button" onClick={() => openForm()}>{config.add}</button></div>{notice && <div className="manager-notice">{notice}</div>}<div className="manager-toolbar"><input aria-label={`Search ${config.title}`} placeholder="Search records" /><button className="secondary-button">Filters</button>{section === "staff-users" && <button className="secondary-button" onClick={() => setNotice("Password reset links and access removal will be sent from the connected authentication service.")}>Reset / remove access</button>}</div><div className="record-table"><div className="record-head"><span>Record</span><span>Details</span><span>Status</span><span>Actions</span></div>{rows.map((row) => <div className="record-row" key={row.id}><div><strong>{row.name}</strong><small>{row.id}</small></div><span>{row.detail}</span><Status value={row.status} /><div className="record-actions"><button onClick={() => openForm(row)}>Edit</button><button onClick={() => toggle(row)}>{row.status === "Active" ? "Archive" : "Activate"}</button></div></div>)}</div>{open && <div className="modal-backdrop"><form className="modal" onSubmit={submit}><div className="modal-heading"><h2>{editing ? `Edit ${config.title.slice(7)}` : config.add}</h2><button className="icon-button" type="button" onClick={() => setOpen(false)}>×</button></div><div className="form-grid">{config.fields.map((field) => <label key={field.key}>{field.label}{field.type === "select" ? <select required={field.required} value={values[field.key] ?? ""} onChange={(event) => setValues({ ...values, [field.key]: event.target.value })}><option value="">Select…</option>{field.options?.map((option) => <option key={option}>{option}</option>)}</select> : <input required={field.required} type={field.type ?? "text"} value={values[field.key] ?? ""} onChange={(event) => setValues({ ...values, [field.key]: event.target.value })} />}</label>)}</div><div className="modal-footer"><button className="secondary-button" type="button" onClick={() => setOpen(false)}>Cancel</button><button className="primary-button" type="submit">Save record</button></div></form></div>}</section>;
 }
