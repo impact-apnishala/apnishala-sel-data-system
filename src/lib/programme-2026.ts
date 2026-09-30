@@ -8,7 +8,7 @@ export const programmeSchools2026: ProgrammeSchool[] = [
   { name: "Ghatla Marathi Secondary", code: "GMS", grades: { "9":["A1","A2","B1","B2"],"10":["A1","A2","B1","B2"] } },
   { name: "Gurunanak High School", code: "GNH", grades: { "2":["A0"],"4":["A0"],"5":["A0"],"6":["A0"],"7":["A0"],"8":["A0"] } },
   { name: "Kajupada MPS", code: "KM6", grades: { "2":["A1","A2","B1","B2"],"3":["A1","A2","B1","B2"],"4":["A1","A2","B1","B2"],"5":["A1","A2","B1","B2"],"6":["A1","A2","B1","B2"],"7":["A0","B0"],"8":["A0","B0"] } },
-  { name: "Khari Marathi school no.6", grades: { "2":["A0"],"3":["A0"],"4":["A0"],"5":["A0"],"6":["A0"],"7":["A0"] } },
+  { name: "Khari Marathi school no.6", code: "KH6", grades: { "2":["A0"],"3":["A0"],"4":["A0"],"5":["A0"],"6":["A0"],"7":["A0"] } },
   { name: "Mahul Marathi", code: "MHM", grades: { "2":["A0"],"4":["A0"],"6":["A0"] } },
   { name: "Maratha Mandir High School", code: "MMH", grades: { "5":["A0"],"6":["A0"],"9":["A0"],"10":["A0"] } },
   { name: "Mohili Hindi School", code: "MHS", grades: { "1":["A1","A2"],"2":["A1","A2","B1","B2"],"3":["A1","A2","B1","B2"],"4":["A1","A2","B1","B2"],"5":["A1","A2","B1","B2"],"6":["A1","A2","B1","B2"],"7":["A1","A2","B1","B2"],"8":["A0","B0"] } },
