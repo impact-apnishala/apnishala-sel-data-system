@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { schoolNames2026 } from "@/lib/programme-2026";
 
@@ -33,6 +33,7 @@ function ConversationEntry() {
   const [classEvidence, setClassEvidence] = useState("");
   const [classFilterDate, setClassFilterDate] = useState("");
   const [classrooms, setClassrooms] = useState<ClassroomRow[]>([]);
+  const pendingGroupId = useRef("");
 
   useEffect(() => { if (!notice) return; const timeout = window.setTimeout(() => setNotice(""), 5000); return () => window.clearTimeout(timeout); }, [notice]);
   useEffect(() => {
@@ -49,7 +50,7 @@ function ConversationEntry() {
     query.then(({ data, error }) => {
       if (error) { setNotice(`Could not load Groups: ${error.message}`); return; }
       setGroups(((data ?? []) as GroupRow[]).flatMap((group) => first(group.school_grade_divisions)?.school_partner_id === schoolId ? [{ id: group.id, name: group.group_name }] : []));
-      setGroupId(""); setLearners([]); setDrafts({});
+      setGroupId(pendingGroupId.current); pendingGroupId.current = ""; setLearners([]); setDrafts({});
     });
   }, [schoolId]);
   useEffect(() => {
@@ -104,7 +105,7 @@ function ConversationEntry() {
     if (error) { setNotice(`Could not save classroom conversation: ${error.message}`); return; }
     setNotice("Classroom conversation has been saved."); setClassNotes(""); setClassEvidence("");
   }
-  function editClassroom(record: ClassroomRow) { setClassDate(record.conversation_date); setClassNotes(record.conversation_notes); setClassEvidence(record.evidence_link || ""); setNotice("Classroom conversation loaded for editing."); }
+  function editClassroom(record: ClassroomRow) { const schoolIdForRecord = first(first(record.groups)?.school_grade_divisions)?.school_partner_id || ""; pendingGroupId.current = record.group_id; setSchoolId(schoolIdForRecord); setGroupId(record.group_id); setClassDate(record.conversation_date); setClassNotes(record.conversation_notes); setClassEvidence(record.evidence_link || ""); setNotice("Classroom conversation loaded for editing."); }
   async function deleteClassroom(record: ClassroomRow) { if (!window.confirm("Confirm Delete ?")) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from("classroom_conversations").delete().eq("id", record.id); if (error) { setNotice(`Could not delete classroom conversation: ${error.message}`); return; } setClassrooms((current) => current.filter((item) => item.id !== record.id)); setNotice("Classroom conversation was deleted."); }
   const schoolSelect = <label>School/Partner<select required value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">Select…</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>;
   const groupSelect = <label>Group<select required disabled={!schoolId} value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">{schoolId ? "Select…" : "Choose a School/Partner first"}</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>;
