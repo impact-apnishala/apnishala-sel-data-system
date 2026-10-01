@@ -1,3 +1,4 @@
+alter table public.educator_engagements drop constraint if exists educator_engagements_challenges_check;
 alter table public.educator_engagements alter column challenges type text using challenges::text;
 
 create table public.caregiver_engagements (
