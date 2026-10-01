@@ -6,174 +6,28 @@ import { getSupabaseClient } from "@/lib/supabase";
 type Status = "P" | "A" | "H";
 type Option = { id: string; name: string };
 type Learner = { enrolmentId: string; studentUid: string; name: string };
-type GroupRow = {
-  id: string;
-  group_name: string;
-  school_grade_divisions: { school_partner_id: string } | { school_partner_id: string }[] | null;
-};
-type EnrolmentRow = {
-  id: string;
-  students: { student_uid: string; name: string; status: string } | { student_uid: string; name: string; status: string }[] | null;
-};
-
+type Related<T> = T | T[] | null;
+type GroupRow = { id: string; group_name: string; school_grade_divisions: Related<{ school_partner_id: string }> };
+type EnrolmentRow = { id: string; students: Related<{ student_uid: string; name: string; status: string }> };
+type SessionRow = { id: string; session_uid: string; session_date: string; topic: string | null; delivery_status: string; group_id: string; facilitator_id: string | null; groups: Related<{ group_name: string; school_grade_divisions: Related<{ school_partner_id: string; schools_partners: Related<{ name: string }> }> }>; staff: Related<{ name: string }> };
 const statuses: Status[] = ["P", "A", "H"];
+const first = <T,>(value: Related<T>) => Array.isArray(value) ? value[0] : value;
 
 export function AttendanceEntry() {
-  const [open, setOpen] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [schools, setSchools] = useState<Option[]>([]);
-  const [groups, setGroups] = useState<Option[]>([]);
-  const [staff, setStaff] = useState<Option[]>([]);
-  const [learners, setLearners] = useState<Learner[]>([]);
-  const [schoolId, setSchoolId] = useState("");
-  const [groupId, setGroupId] = useState("");
-  const [facilitatorId, setFacilitatorId] = useState("");
-  const [date, setDate] = useState("");
-  const [topic, setTopic] = useState("");
-  const [deliveryStatus, setDeliveryStatus] = useState("completed");
-  const [status, setStatus] = useState<Record<string, Status>>({});
+  const [open, setOpen] = useState(false); const [tab, setTab] = useState<"add" | "edit">("add"); const [notice, setNotice] = useState("");
+  const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Option[]>([]); const [editGroups, setEditGroups] = useState<Option[]>([]); const [staff, setStaff] = useState<Option[]>([]); const [learners, setLearners] = useState<Learner[]>([]); const [sessions, setSessions] = useState<SessionRow[]>([]);
+  const [schoolId, setSchoolId] = useState(""); const [groupId, setGroupId] = useState(""); const [facilitatorId, setFacilitatorId] = useState(""); const [date, setDate] = useState(""); const [topic, setTopic] = useState(""); const [deliveryStatus, setDeliveryStatus] = useState("completed"); const [status, setStatus] = useState<Record<string, Status>>({}); const [editingSessionId, setEditingSessionId] = useState("");
+  const [editSchoolId, setEditSchoolId] = useState(""); const [editGroupId, setEditGroupId] = useState(""); const [editDate, setEditDate] = useState("");
 
-  useEffect(() => {
-    if (!open) return;
-    const supabase = getSupabaseClient();
-    if (!supabase) return;
-
-    Promise.all([
-      supabase.from("schools_partners").select("id, name").eq("status", "active").order("name"),
-      supabase.from("staff").select("id, name, work_email").eq("status", "active").order("name"),
-      supabase.auth.getUser(),
-    ]).then(([schoolResult, staffResult, userResult]) => {
-      if (schoolResult.error || staffResult.error) {
-        setNotice(`Could not load session options: ${schoolResult.error?.message ?? staffResult.error?.message}`);
-        return;
-      }
-      const loadedStaff = (staffResult.data ?? []) as (Option & { work_email: string | null })[];
-      setSchools((schoolResult.data ?? []) as Option[]);
-      setStaff(loadedStaff);
-      const signedInEmail = userResult.data.user?.email?.toLowerCase();
-      const signedInStaff = loadedStaff.find((member) => member.work_email?.toLowerCase() === signedInEmail);
-      if (signedInStaff) setFacilitatorId(signedInStaff.id);
-    });
-  }, [open]);
-
-  useEffect(() => {
-    const supabase = getSupabaseClient();
-    if (!supabase) return;
-    const query = schoolId
-      ? supabase.from("groups").select("id, group_name, school_grade_divisions!inner(school_partner_id)").eq("status", "active").order("group_name")
-      : Promise.resolve({ data: [], error: null });
-
-    query.then((result) => {
-      if (result.error) {
-        setNotice(`Could not load groups: ${result.error.message}`);
-        return;
-      }
-      const validGroups = ((result.data ?? []) as GroupRow[]).flatMap((group) => {
-        const relation = Array.isArray(group.school_grade_divisions)
-          ? group.school_grade_divisions[0]
-          : group.school_grade_divisions;
-        return relation?.school_partner_id === schoolId ? [{ id: group.id, name: group.group_name }] : [];
-      });
-      setGroups(validGroups);
-      setGroupId("");
-      setLearners([]);
-      setStatus({});
-    });
-  }, [schoolId]);
-
-  useEffect(() => {
-    const supabase = getSupabaseClient();
-    if (!supabase) return;
-    const query = groupId
-      ? supabase.from("student_enrolments").select("id, students!inner(student_uid, name, status)").eq("group_id", groupId).eq("status", "active")
-      : Promise.resolve({ data: [], error: null });
-
-    query.then((result) => {
-      if (result.error) {
-        setNotice(`Could not load active students: ${result.error.message}`);
-        return;
-      }
-      const activeLearners = ((result.data ?? []) as EnrolmentRow[]).flatMap((enrolment) => {
-        const student = Array.isArray(enrolment.students) ? enrolment.students[0] : enrolment.students;
-        return student?.status === "active"
-          ? [{ enrolmentId: enrolment.id, studentUid: student.student_uid, name: student.name }]
-          : [];
-      });
-      setLearners(activeLearners);
-      setStatus(Object.fromEntries(activeLearners.map((learner) => [learner.enrolmentId, "A"] as const)));
-    });
-  }, [groupId]);
-
+  useEffect(() => { if (!notice) return; const timeout = window.setTimeout(() => setNotice(""), 6000); return () => window.clearTimeout(timeout); }, [notice]);
+  useEffect(() => { if (!open) return; const supabase = getSupabaseClient(); if (!supabase) return; Promise.all([supabase.from("schools_partners").select("id, name").eq("status", "active").order("name"), supabase.from("staff").select("id, name, work_email").eq("status", "active").order("name"), supabase.auth.getUser()]).then(([schoolResult, staffResult, userResult]) => { if (schoolResult.error || staffResult.error) { setNotice(`Could not load session options: ${schoolResult.error?.message ?? staffResult.error?.message}`); return; } const loadedStaff = (staffResult.data ?? []) as (Option & { work_email: string | null })[]; setSchools((schoolResult.data ?? []) as Option[]); setStaff(loadedStaff); const signedInStaff = loadedStaff.find((member) => member.work_email?.toLowerCase() === userResult.data.user?.email?.toLowerCase()); if (signedInStaff && !editingSessionId) setFacilitatorId(signedInStaff.id); }); }, [open, editingSessionId]);
+  useEffect(() => { const supabase = getSupabaseClient(); if (!supabase) return; const query = schoolId ? supabase.from("groups").select("id, group_name, school_grade_divisions!inner(school_partner_id)").eq("status", "active").order("group_name") : Promise.resolve({ data: [], error: null }); query.then((result) => { if (result.error) { setNotice(`Could not load groups: ${result.error.message}`); return; } const validGroups = ((result.data ?? []) as GroupRow[]).flatMap((group) => first(group.school_grade_divisions)?.school_partner_id === schoolId ? [{ id: group.id, name: group.group_name }] : []); setGroups(validGroups); if (!editingSessionId) { setGroupId(""); setLearners([]); setStatus({}); } }); }, [schoolId, editingSessionId]);
+  useEffect(() => { const supabase = getSupabaseClient(); if (!supabase) return; const query = editSchoolId ? supabase.from("groups").select("id, group_name, school_grade_divisions!inner(school_partner_id)").eq("status", "active").order("group_name") : Promise.resolve({ data: [], error: null }); query.then((result) => { if (result.error) return; setEditGroups(((result.data ?? []) as GroupRow[]).flatMap((group) => first(group.school_grade_divisions)?.school_partner_id === editSchoolId ? [{ id: group.id, name: group.group_name }] : [])); }); }, [editSchoolId]);
+  useEffect(() => { const supabase = getSupabaseClient(); if (!supabase) return; const query = groupId ? supabase.from("student_enrolments").select("id, students!inner(student_uid, name, status)").eq("group_id", groupId).eq("status", "active") : Promise.resolve({ data: [], error: null }); query.then((result) => { if (result.error) { setNotice(`Could not load active students: ${result.error.message}`); return; } const activeLearners = ((result.data ?? []) as EnrolmentRow[]).flatMap((enrolment) => { const student = first(enrolment.students); return student?.status === "active" ? [{ enrolmentId: enrolment.id, studentUid: student.student_uid, name: student.name }] : []; }).sort((a, b) => a.name.localeCompare(b.name)); setLearners(activeLearners); if (!editingSessionId) setStatus(Object.fromEntries(activeLearners.map((learner) => [learner.enrolmentId, "A"] as const))); }); }, [groupId, editingSessionId]);
+  useEffect(() => { if (!open || tab !== "edit") return; const supabase = getSupabaseClient(); if (!supabase) return; supabase.from("sessions").select("id, session_uid, session_date, topic, delivery_status, group_id, facilitator_id, groups!inner(group_name, school_grade_divisions!inner(school_partner_id, schools_partners!inner(name))), staff(name)").order("session_date", { ascending: false }).limit(100).then(({ data, error }) => { if (error) { setNotice(`Could not load sessions: ${error.message}`); return; } const filtered = ((data ?? []) as unknown as SessionRow[]).filter((session) => { const structure = first(first(session.groups)?.school_grade_divisions); return (!editSchoolId || structure?.school_partner_id === editSchoolId) && (!editGroupId || session.group_id === editGroupId) && (!editDate || session.session_date === editDate); }).slice(0, 10); setSessions(filtered); }); }, [open, tab, editSchoolId, editGroupId, editDate]);
   const markAll = (value: Status) => setStatus(Object.fromEntries(learners.map((learner) => [learner.enrolmentId, value])));
-
-  async function save() {
-    setNotice("");
-    if (!schoolId || !groupId || !date || !facilitatorId) {
-      setNotice("Select a School/Partner, Group, date, and Facilitator before saving.");
-      return;
-    }
-    const supabase = getSupabaseClient();
-    if (!supabase) {
-      setNotice("Database connection is not configured.");
-      return;
-    }
-
-    const sessionUid = `SES-${date.replaceAll("-", "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-    const { data: session, error: sessionError } = await supabase
-      .from("sessions")
-      .insert({
-        session_uid: sessionUid,
-        group_id: groupId,
-        facilitator_id: facilitatorId,
-        session_date: date,
-        topic: topic.trim() || null,
-        delivery_status: deliveryStatus,
-      })
-      .select("id")
-      .single();
-
-    if (sessionError || !session) {
-      setNotice(`Could not save this SEL session: ${sessionError?.message ?? "No session was created."}`);
-      return;
-    }
-
-    if (learners.length) {
-      const { error: attendanceError } = await supabase.from("session_attendance").insert(
-        learners.map((learner, index) => ({
-          attendance_uid: `ATT-${sessionUid}-${String(index + 1).padStart(3, "0")}`,
-          session_id: session.id,
-          student_enrolment_id: learner.enrolmentId,
-          status: status[learner.enrolmentId] ?? "A",
-        })),
-      );
-      if (attendanceError) {
-        await supabase.from("sessions").delete().eq("id", session.id);
-        setNotice(`Could not save attendance: ${attendanceError.message}`);
-        return;
-      }
-    }
-
-    setOpen(false);
-    setNotice(`${sessionUid} saved with ${learners.length} attendance record${learners.length === 1 ? "" : "s"}.`);
-  }
-
-  return <>
-    <button className="primary-button" onClick={() => { setNotice(""); setOpen(true); }}>+ Add Attendance</button>
-    {notice && !open && <span className="entry-saved">{notice}</span>}
-    {open && <div className="modal-backdrop" role="dialog" aria-modal="true"><section className="modal">
-      <div className="modal-heading"><div><p className="eyebrow">Session and attendance</p><h2>Record SEL session</h2></div><button className="icon-button" type="button" onClick={() => setOpen(false)}>×</button></div>
-      <div className="form-grid">
-        <label>School/Partner<select required value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">Select…</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>
-        <label>Group<select required disabled={!schoolId} value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">{schoolId ? "Select…" : "Choose a School/Partner first"}</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>
-        <label>Date<input type="date" required value={date} onChange={(event) => setDate(event.target.value)} /></label>
-        <label>Session topic<input value={topic} onChange={(event) => setTopic(event.target.value)} placeholder="Enter session topic" /></label>
-        <label>Facilitator<select required value={facilitatorId} onChange={(event) => setFacilitatorId(event.target.value)}><option value="">Select…</option>{staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}</select></label>
-        <label>Delivery status<select value={deliveryStatus} onChange={(event) => setDeliveryStatus(event.target.value)}><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="rescheduled">Rescheduled</option></select></label>
-      </div>
-      <div className="attendance-toolbar"><strong>Mark all students</strong><button type="button" onClick={() => markAll("P")}>Present</button><button type="button" onClick={() => markAll("A")}>Absent</button><button type="button" onClick={() => markAll("H")}>Holiday</button></div>
-      <div className="attendance-grid"><div className="table-head">Student</div><div className="table-head">Attendance</div>{learners.map((learner) => <div className="attendance-row" key={learner.enrolmentId}><div className="student-cell"><strong>{learner.name}</strong><span>{learner.studentUid}</span></div><div className="status-set">{statuses.map((value) => <button type="button" key={value} className={status[learner.enrolmentId] === value ? `selected ${value.toLowerCase()}` : ""} onClick={() => setStatus({ ...status, [learner.enrolmentId]: value })}>{value}</button>)}</div></div>)}{groupId && !learners.length && <p className="empty-attendance">No active students are enrolled in this group yet.</p>}{!groupId && <p className="empty-attendance">Select a Group to load its active students.</p>}</div>
-      {notice && <p className="form-error">{notice}</p>}
-      <div className="modal-footer"><button className="secondary-button" type="button" onClick={() => setOpen(false)}>Cancel</button><button className="primary-button" type="button" onClick={save}>Save session and attendance</button></div>
-    </section></div>}
-  </>;
+  async function save() { setNotice(""); if (!schoolId || !groupId || !date || !facilitatorId) { setNotice("Select a School/Partner, Group, date, and Facilitator before saving."); return; } const supabase = getSupabaseClient(); if (!supabase) { setNotice("Database connection is not configured."); return; } const sessionUid = editingSessionId ? sessions.find((session) => session.id === editingSessionId)?.session_uid || "Session" : `SES-${date.replaceAll("-", "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`; const payload = { group_id: groupId, facilitator_id: facilitatorId, session_date: date, topic: topic.trim() || null, delivery_status: deliveryStatus }; const sessionResult = editingSessionId ? await supabase.from("sessions").update(payload).eq("id", editingSessionId).select("id").single() : await supabase.from("sessions").insert({ ...payload, session_uid: sessionUid }).select("id").single(); if (sessionResult.error || !sessionResult.data) { setNotice(`Could not save this SEL session: ${sessionResult.error?.message ?? "No session was created."}`); return; } const sessionId = sessionResult.data.id; const attendanceRows = learners.map((learner, index) => ({ attendance_uid: `ATT-${sessionUid}-${String(index + 1).padStart(3, "0")}`, session_id: sessionId, student_enrolment_id: learner.enrolmentId, status: status[learner.enrolmentId] ?? "A" })); const attendanceResult = editingSessionId ? await supabase.from("session_attendance").upsert(attendanceRows, { onConflict: "session_id,student_enrolment_id" }) : await supabase.from("session_attendance").insert(attendanceRows); if (attendanceResult.error) { setNotice(`Could not save attendance: ${attendanceResult.error.message}`); return; } setOpen(false); setEditingSessionId(""); setNotice(`${sessionUid} saved with ${learners.length} attendance record${learners.length === 1 ? "" : "s"}.`); }
+  async function editSession(session: SessionRow) { const supabase = getSupabaseClient(); if (!supabase) return; const structure = first(first(session.groups)?.school_grade_divisions); setEditingSessionId(session.id); setSchoolId(structure?.school_partner_id || ""); setGroupId(session.group_id); setFacilitatorId(session.facilitator_id || ""); setDate(session.session_date); setTopic(session.topic || ""); setDeliveryStatus(session.delivery_status); const { data, error } = await supabase.from("session_attendance").select("student_enrolment_id, status").eq("session_id", session.id); if (error) { setNotice(`Could not load saved attendance: ${error.message}`); return; } setStatus(Object.fromEntries((data ?? []).map((record) => [record.student_enrolment_id, record.status as Status]))); setTab("add"); }
+  function close() { setOpen(false); setEditingSessionId(""); }
+  return <><button className="primary-button" onClick={() => { setNotice(""); setTab("add"); setOpen(true); }}>+ Add/Edit Attendance</button>{notice && <span className="entry-saved" role="status">{notice}</span>}{open && <div className="modal-backdrop" role="dialog" aria-modal="true"><section className="modal"><div className="modal-heading"><div><p className="eyebrow">Session and attendance</p><h2>{tab === "add" ? editingSessionId ? "Edit SEL session" : "Record SEL session" : "Edit attendance"}</h2></div><button className="icon-button" type="button" onClick={close}>×</button></div><div className="attendance-tabs"><button type="button" className={tab === "add" ? "active" : ""} onClick={() => setTab("add")}>Add Attendance</button><button type="button" className={tab === "edit" ? "active" : ""} onClick={() => { setEditingSessionId(""); setTab("edit"); }}>Edit Attendance</button></div>{tab === "add" ? <><div className="form-grid"><label>School/Partner<select required value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">Select…</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label><label>Group<select required disabled={!schoolId} value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">{schoolId ? "Select…" : "Choose a School/Partner first"}</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label><label>Date<input type="date" required value={date} onChange={(event) => setDate(event.target.value)} /></label><label>Session topic<input value={topic} onChange={(event) => setTopic(event.target.value)} placeholder="Enter session topic" /></label><label>Facilitator<select required value={facilitatorId} onChange={(event) => setFacilitatorId(event.target.value)}><option value="">Select…</option>{staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}</select></label><label>Delivery status<select value={deliveryStatus} onChange={(event) => setDeliveryStatus(event.target.value)}><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="rescheduled">Rescheduled</option></select></label></div><div className="attendance-toolbar"><strong>Mark all students</strong><button type="button" onClick={() => markAll("P")}>Present</button><button type="button" onClick={() => markAll("A")}>Absent</button><button type="button" onClick={() => markAll("H")}>Holiday</button></div><div className="attendance-grid"><div className="table-head">Student</div><div className="table-head">Attendance</div>{learners.map((learner) => <div className="attendance-row" key={learner.enrolmentId}><div className="student-cell"><strong>{learner.name}</strong><span>{learner.studentUid}</span></div><div className="status-set">{statuses.map((value) => <button type="button" key={value} className={status[learner.enrolmentId] === value ? `selected ${value.toLowerCase()}` : ""} onClick={() => setStatus({ ...status, [learner.enrolmentId]: value })}>{value}</button>)}</div></div>)}{groupId && !learners.length && <p className="empty-attendance">No active students are enrolled in this group yet.</p>}{!groupId && <p className="empty-attendance">Select a Group to load its active students.</p>}</div>{notice && <p className="form-error">{notice}</p>}<div className="modal-footer"><button className="secondary-button" type="button" onClick={close}>Cancel</button><button className="primary-button" type="button" onClick={save}>{editingSessionId ? "Update session and attendance" : "Save session and attendance"}</button></div></> : <><div className="form-grid attendance-filters"><label>School/Partner<select value={editSchoolId} onChange={(event) => { setEditSchoolId(event.target.value); setEditGroupId(""); }}><option value="">All Schools/Partners</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label><label>Group<select disabled={!editSchoolId} value={editGroupId} onChange={(event) => setEditGroupId(event.target.value)}><option value="">All Groups</option>{editGroups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label><label>Date<input type="date" value={editDate} onChange={(event) => setEditDate(event.target.value)} /></label></div><div className="session-table"><div className="session-table-head"><span>Date</span><span>School/Partner</span><span>Group</span><span>Facilitator</span><span>Action</span></div>{sessions.map((session) => { const group = first(session.groups); const structure = first(group?.school_grade_divisions); return <div className="session-table-row" key={session.id}><span>{session.session_date}</span><span>{first(structure?.schools_partners)?.name || "—"}</span><span>{group?.group_name || "—"}</span><span>{first(session.staff)?.name || "—"}</span><button type="button" onClick={() => editSession(session)}>Edit</button></div>; })}{!sessions.length && <p className="empty-attendance">No sessions match these filters.</p>}</div></>}</section></div>}</>;
 }
