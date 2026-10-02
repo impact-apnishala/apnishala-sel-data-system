@@ -12,21 +12,21 @@ type EnrolmentRow = { id: string; students: Related<{ name: string; student_uid:
 type AssessmentRecord = { id: string; student_enrolment_id: string; assessment_date: string; item_responses: Record<string, string> };
 const first = <T,>(value: Related<T>) => Array.isArray(value) ? value[0] : value;
 
-const obsK3 = [
+export const obsK3 = [
   "Self awareness — Emotions", "Self awareness — Goals & hopes", "Self awareness — Strengths & areas of improvement",
   "Self management — Work towards goals for self", "Self management — Direct thoughts & feelings", "Self management — Prioritise actions",
   "Social awareness — Impact on others", "Social awareness — Understand others' feelings", "Social awareness — Interdependence",
   "Relationship skills — Conflict resolution", "Relationship skills — Compassionate & fair", "Relationship skills — Provide help",
   "Responsible decision making — Consider all", "Responsible decision making — Information gathering", "Responsible decision making — Alternate thinking & consequences"
 ];
-const obs4to10 = [
+export const obs4to10 = [
   "Self awareness — Emotions", "Self awareness — Values & context of experiences", "Self awareness — Goals & hopes", "Self awareness — Strengths & areas of improvement", "Self awareness — Impact on behaviour", "Self awareness — Identities",
   "Self management — Focus on present", "Self management — Work towards goals", "Self management — Direct thoughts & feelings", "Self management — Prioritise actions", "Self management — Self compassion", "Self management — Seek help",
   "Social awareness — Impact on others", "Social awareness — Understand others' feelings", "Social awareness — Different perspectives", "Social awareness — Gratitude", "Social awareness — Diverse and unjust norms", "Social awareness — Adapt actions", "Social awareness — Structural understanding", "Social awareness — Interdependence",
   "Relationship — Communicate needs", "Relationship — Listen", "Relationship — Group work", "Relationship — Conflict resolution", "Relationship — Trusting relationships", "Relationship — Compassionate & fair", "Relationship — Provide help",
   "Responsible decision making — Wellbeing of community", "Responsible decision making — Consider all", "Responsible decision making — Information gathering", "Responsible decision making — Alternate thinking & consequences", "Responsible decision making — Accept consequences"
 ];
-const sr = [
+export const sr = [
   "SA1 — I can describe my mood and how I am feeling in different situations and different times.",
   "SA2 — I can recognize what values are important to me and why.",
   "SA3 — I can identify what my needs are in my life and how to work towards them.",
@@ -59,7 +59,7 @@ const sr = [
   "RD5 — When I realise that I have made a poor decision, I try to learn from it and take responsibility for consequences."
 ];
 type SjtSituation = { id: string; situation: string; judgements: string[] };
-const sjt: SjtSituation[] = [
+export const sjt: SjtSituation[] = [
   { id: "1", situation: "Peter and Rashida have got into a fight. Peter tells Tarun how angry he is at Rashida. What should Tarun do to resolve this issue?", judgements: ["Since Peter came to Tarun first, he should take his side and support him.", "Ask both Peter and Rashida about the issue, and help each understand what the other person feels.", "Ask Peter and Rashida about the issue, then take the side Tarun feels is right.", "Understand the issue, try resolving it, and get help from teachers to tackle it better."] },
   { id: "2", situation: "Preeti has started calling you a nickname you do not like. You asked her to stop, but she laughs and says she is trying to be funny. How would you overcome this?", judgements: ["Shout at Preeti whenever she calls you by that name.", "Sit and talk with Preeti, explain how being called names feels, and ask her to stop.", "Stop talking to Preeti and, if she calls you that name again, reach out to your teacher for help.", "Stop talking to Preeti and ignore her, hoping she stops someday."] },
   { id: "3", situation: "Your friend Sameer is being teased by classmates for his skin colour. What would you do?", judgements: ["Talk with Sameer and comfort him because he may be hurt.", "Ask classmates to stop calling him names and help them understand how he may feel.", "Do nothing because calling names is common among friends.", "Talk to Sameer to understand how he feels and ask what he would like you to do."] },
