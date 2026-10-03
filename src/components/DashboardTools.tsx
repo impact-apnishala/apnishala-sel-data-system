@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { programmeSchools2026 } from "@/lib/programme-2026";
 
 export type DashboardFiltersValue = { academicYear: string; month: string; school: string; group: string };
 export type ChartRow = Record<string, string | number>;
+const defaultFilters: DashboardFiltersValue = { academicYear: "2026-27", month: "All months", school: "", group: "" };
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const groupOptions = (schoolName: string) => {
   const school = programmeSchools2026.find((item) => item.name === schoolName);
@@ -14,7 +16,9 @@ const groupOptions = (schoolName: string) => {
 };
 
 export function useDashboardFilters() {
-  const [filters, setFilters] = useState<DashboardFiltersValue>({ academicYear: "2026-27", month: "Current month", school: "", group: "" });
+  const [filters, setFiltersState] = useState<DashboardFiltersValue>(defaultFilters);
+  useEffect(() => { const stored = window.sessionStorage.getItem("apni-shala-dashboard-filters"); if (!stored) return; try { setFiltersState({ ...defaultFilters, ...JSON.parse(stored) }); } catch { window.sessionStorage.removeItem("apni-shala-dashboard-filters"); } }, []);
+  const setFilters = (next: DashboardFiltersValue) => { setFiltersState(next); window.sessionStorage.setItem("apni-shala-dashboard-filters", JSON.stringify(next)); };
   const groups = useMemo(() => filters.school ? groupOptions(filters.school) : [], [filters.school]);
   return { filters, setFilters, groups };
 }
@@ -27,9 +31,10 @@ export function DashboardFilters({ value, onChange, groups }: { value: Dashboard
   return <>
     <div className="filters" aria-label="Dashboard filters">
       <label>Academic year<select value={value.academicYear} onChange={(event) => set("academicYear", event.target.value)}><option>2026-27</option></select></label>
-      <label>Month<select value={value.month} onChange={(event) => set("month", event.target.value)}><option>Current month</option><option>Previous month</option><option>All months</option></select></label>
+      <label>Month<select value={value.month} onChange={(event) => set("month", event.target.value)}><option>All months</option>{months.map((month) => <option key={month}>{month}</option>)}</select></label>
       <label>School/Partner<select value={value.school} onChange={(event) => set("school", event.target.value)}><option value="">All Schools/Partners</option>{programmeSchools2026.map((school) => <option key={school.name} value={school.name}>{school.name}</option>)}</select></label>
       <label>Group<select disabled={!value.school} value={value.group} onChange={(event) => set("group", event.target.value)}><option value="">{value.school ? "All Groups" : "Select a School/Partner first"}</option>{groups.map((group) => <option key={group}>{group}</option>)}</select></label>
+      <button className="secondary-button filter-reset" type="button" onClick={() => onChange(defaultFilters)}>Reset filters</button>
     </div>
     <p className="filter-state" role="status"><strong>Viewing:</strong> {active.join(" · ")}</p>
   </>;

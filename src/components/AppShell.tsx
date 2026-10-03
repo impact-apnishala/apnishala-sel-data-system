@@ -8,7 +8,7 @@ import { ModalA11y } from "@/components/ModalA11y";
 import { ProgrammeAccessProvider, useProgrammeAccess } from "@/components/ProgrammeContext";
 
 const navigation = [
-  { href: "/reach", label: "Reach" },
+  { href: "/reach", label: "Reach & Attendance" },
   { href: "/ecosystem-and-assessment", label: "Ecosystem & Assessment" },
   { href: "/admin", label: "Admin" },
 ];

@@ -8,10 +8,11 @@ export type SchoolMetric = { id: string; name: string; groups: number; students:
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 const monthKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 const percent = (numerator: number, denominator: number) => denominator ? Math.round((numerator / denominator) * 100) : 0;
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export function useLiveProgrammeMetrics(monthFilter = "Current month") {
   const access = useProgrammeAccess(); const [data, setData] = useState<SchoolMetric[]>([]); const [loading, setLoading] = useState(true); const [updatedAt, setUpdatedAt] = useState("");
-  useEffect(() => { const supabase = getSupabaseClient(); if (!supabase) return; void (async () => { setLoading(true); const today = new Date(); if (monthFilter === "Previous month") today.setMonth(today.getMonth() - 1); const currentMonth = monthFilter === "All months" ? "" : monthKey(today); const [{ data: schools }, { data: groups }, { data: enrolments }, { data: students }, { data: sessions }, { data: attendance }, { data: classrooms }, { data: oneToOne }, { data: educatorEngagements }, { data: caregiverEngagements }, { data: caregiverAttendance }, { data: cofacilitations }, { data: assessments }, { data: educators }] = await Promise.all([
+  useEffect(() => { const supabase = getSupabaseClient(); if (!supabase) return; void (async () => { setLoading(true); const today = new Date(); const monthIndex = months.indexOf(monthFilter); if (monthIndex >= 0) today.setMonth(monthIndex); const currentMonth = monthIndex >= 0 ? monthKey(today) : ""; const [{ data: schools }, { data: groups }, { data: enrolments }, { data: students }, { data: sessions }, { data: attendance }, { data: classrooms }, { data: oneToOne }, { data: educatorEngagements }, { data: caregiverEngagements }, { data: caregiverAttendance }, { data: cofacilitations }, { data: assessments }, { data: educators }] = await Promise.all([
     supabase.from("schools_partners").select("id,name").eq("status", "active").order("name"),
     supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id)").eq("status", "active"),
     supabase.from("student_enrolments").select("id,group_id,student_id,status").eq("status", "active"),
