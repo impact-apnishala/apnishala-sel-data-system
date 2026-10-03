@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
-import { AdminManager, ExportManager } from "@/components/AdminManager";
+import { AdminManager } from "@/components/AdminManager";
+import { ExportDataManager } from "@/components/ExportDataManager";
 
 const details: Record<string, { title: string; description: string; action: string }> = {
   "schools-partners": { title: "Schools/Partners", description: "Maintain partner details, assigned codes, grades, divisions and programme status.", action: "Add School/Partner" },
@@ -14,5 +15,5 @@ const details: Record<string, { title: string; description: string; action: stri
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = details[section] ?? { title: "Admin", description: "This management area is not available.", action: "Back to Admin" };
-  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportManager /> : <AdminManager section={section} />}</AppShell>;
+  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportDataManager /> : <AdminManager section={section} />}</AppShell>;
 }

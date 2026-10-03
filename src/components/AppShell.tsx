@@ -5,6 +5,7 @@ import { ReactNode, useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
 import { LogoutButton } from "@/components/LogoutButton";
 import { ModalA11y } from "@/components/ModalA11y";
+import { ProgrammeAccessProvider, useProgrammeAccess } from "@/components/ProgrammeContext";
 
 const navigation = [
   { href: "/reach", label: "Reach" },
@@ -13,6 +14,13 @@ const navigation = [
 ];
 
 export function AppShell({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+  return <AuthGate><ProgrammeAccessProvider><Shell title={title} description={description}>{children}</Shell></ProgrammeAccessProvider></AuthGate>;
+}
+
+function Shell({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-  return <AuthGate><ModalA11y /><div className={`app-shell${collapsed ? " sidebar-collapsed" : ""}`}><aside className="sidebar"><div className="brand"><div className="brand-logo"><Image src="/apni-shala-logo.png" alt="Apni Shala" width={58} height={55} priority /></div><div><strong>Apni Shala</strong><span>building skills for life</span><em>SEL Data System</em></div></div><nav>{navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav><div className="sidebar-bottom"><div className="profile"><div className="avatar">PL</div><div><strong>Programme Lead</strong><span>All Schools/Partners</span></div></div><LogoutButton /></div></aside><button className="sidebar-toggle" type="button" aria-label={collapsed ? "Show sidebar" : "Hide sidebar"} onClick={() => setCollapsed(!collapsed)}>{collapsed ? "›" : "‹"}</button><main className="main-content"><header className="page-header"><div><p className="eyebrow">2026-27 Academic Year</p><h1>{title}</h1><p>{description}</p></div><button className="secondary-button">Academic year: 2026-27</button></header>{children}</main></div></AuthGate>;
+  const access = useProgrammeAccess();
+  const visibleNavigation = navigation.filter((item) => item.href !== "/admin" || ["admin", "programme_lead", "co_director"].includes(access.roleCode));
+  const initials = access.name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "AS";
+  return <><ModalA11y /><div className={`app-shell${collapsed ? " sidebar-collapsed" : ""}`}><aside className="sidebar"><div className="brand"><div className="brand-logo"><Image src="/apni-shala-logo.png" alt="Apni Shala" width={58} height={55} priority /></div><div><strong>Apni Shala</strong><span>building skills for life</span><em>SEL Data System</em></div></div><nav>{visibleNavigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav><div className="sidebar-bottom"><div className="profile"><div className="avatar">{initials}</div><div><strong>{access.name}</strong><span>{access.role || "Loading role…"}</span><span>{access.schoolLabel}</span></div></div><LogoutButton /></div></aside><button className="sidebar-toggle" type="button" aria-label={collapsed ? "Show sidebar" : "Hide sidebar"} onClick={() => setCollapsed(!collapsed)}>{collapsed ? "›" : "‹"}</button><main className="main-content"><header className="page-header"><div><p className="eyebrow">2026-27 Academic Year</p><h1>{title}</h1><p>{description}</p></div><button className="secondary-button">Academic year: 2026-27</button></header>{children}</main></div></>;
 }
