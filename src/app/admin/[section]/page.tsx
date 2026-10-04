@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { AdminManager } from "@/components/AdminManager";
 import { ExportDataManager } from "@/components/ExportDataManager";
+import { ImportsManager } from "@/components/ImportsManager";
 import { StudentCsvImport } from "@/components/StudentCsvImport";
 
 const details: Record<string, { title: string; description: string; action: string }> = {
@@ -8,6 +9,7 @@ const details: Record<string, { title: string; description: string; action: stri
   groups: { title: "Groups", description: "Maintain grade-division groups, academic years and weekly session schedules.", action: "Add Group" },
   students: { title: "Students", description: "Enrol students, maintain historical records and generate compliant Student UIDs.", action: "Add Student" },
   "import-students": { title: "Import Students", description: "Validate a CSV and create student and enrolment records together.", action: "Import Students CSV" },
+  imports: { title: "Imports", description: "Validate CSV templates before securely importing programme data.", action: "Choose an Import" },
   educators: { title: "Educators", description: "Maintain educator profiles and their linked Schools/Partners and Groups.", action: "Add Educator" },
   "staff-users": { title: "Staff & Users", description: "Set programme roles, application access, School/Partner scope and Group scope.", action: "Add Staff/User" },
   "academic-years": { title: "Academic Years", description: "Set academic years, two terms, programme calendar and planned targets.", action: "Add Academic Year" },
@@ -17,5 +19,5 @@ const details: Record<string, { title: string; description: string; action: stri
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = details[section] ?? { title: "Admin", description: "This management area is not available.", action: "Back to Admin" };
-  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportDataManager /> : section === "import-students" ? <StudentCsvImport /> : <AdminManager section={section} />}</AppShell>;
+  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportDataManager /> : section === "import-students" ? <StudentCsvImport /> : section === "imports" ? <ImportsManager /> : <AdminManager section={section} />}</AppShell>;
 }
