@@ -41,8 +41,8 @@ function parseCsv(text: string) {
 function downloadTemplate(kind: "sessions" | "attendance") {
   const columns = kind === "sessions" ? sessionColumns : attendanceColumns;
   const example = kind === "sessions"
-    ? ["SES-20261001-AB12CD34", "GMM", "2026-27", "03-A0", "2026-10-01", "facilitator@apnishala.org", "Emotions", "Completed"]
-    : ["ATT-SES-20261001-AB12CD34-001", "SES-20261001-AB12CD34", "GMM-03-2026-001", "P"];
+    ? ["SES-261001-GMM-03A0-01", "GMM", "2026-27", "03-A0", "2026-10-01", "facilitator@apnishala.org", "Emotions", "Completed"]
+    : ["ATT-SES-261001-GMM-03A0-01-001", "SES-261001-GMM-03A0-01", "GMM-03-2026-001", "P"];
   const url = URL.createObjectURL(new Blob([[columns.join(","), example.join(",")].join("\n")], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
@@ -126,7 +126,7 @@ export function SessionsAttendanceCsvImport() {
     <Link className="text-button" href="/admin/imports">← Back to Bulk Import</Link>
     <h2>Import Sessions &amp; Attendance</h2>
     <p>Admin-only combined import. Every attendance row must point to a session in the Sessions CSV. Both files are validated first, then saved together in one transaction.</p>
-    <div className="import-rules"><strong>Before importing:</strong><span>Schools/Partners, Groups, Academic Years, Staff, Students, and Student Enrolments must already exist. Use only new Session and Attendance UIDs.</span></div>
+    <div className="import-rules"><strong>Before importing:</strong><span>Schools/Partners, Groups, Academic Years, Staff, Students, and Student Enrolments must already exist. Use Session IDs in the format SES-YYMMDD-SCHOOL-GROUP-SEQUENCE and Attendance IDs in the format ATT-Session-ID-STUDENT-SEQUENCE.</span></div>
     <div className="import-actions">
       <button className="secondary-button" type="button" onClick={() => downloadTemplate("sessions")}>Download Sessions template</button>
       <label className="file-picker">Choose Sessions CSV<input ref={sessionsInputRef} type="file" accept=".csv,text/csv" onChange={(event) => void selectFile(event, "sessions")} /></label>
