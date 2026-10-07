@@ -1,0 +1,334 @@
+old_student_uid,student_uid,student_name,gender,source_school_name,school_partner_name,school_partner_code,grade,division,group_name,academic_year,joining_date,leaving_date,enrolment_status
+CNMPS2026_1_1,CNM-01-2026-001,Vignesh Saunat,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_2,CNM-01-2026-002,Ruhan Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_3,CNM-01-2026-003,Tanveer Nishad,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_5,CNM-01-2026-005,Rakhi Ram Kumar,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_6,CNM-01-2026-006,Priyanka Mishra,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_7,CNM-01-2026-007,Hazba Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_8,CNM-01-2026-008,Liba Solkar,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_9,CNM-01-2026-009,Muniza shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_10,CNM-01-2026-010,Inaya Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_11,CNM-01-2026-011,Sara Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_12,CNM-01-2026-012,Skruti Soni,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_13,CNM-01-2026-013,Aalisha Kanojiya,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_14,CNM-01-2026-014,Angel Jagdhane,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_15,CNM-01-2026-015,Hurain Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_16,CNM-01-2026-016,Roshan Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_17,CNM-01-2026-017,Mizan Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_18,CNM-01-2026-018,Lasxmi Rajbhar,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_19,CNM-01-2026-019,Hiba Khan,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_21,CNM-01-2026-021,Humera Ansari,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_22,CNM-01-2026-022,Prachi Jagtap,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_23,CNM-01-2026-023,Arhan Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_24,CNM-01-2026-024,Zulekha,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_25,CNM-01-2026-025,Nandni,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_26,CNM-01-2026-026,Sangam,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2026_1_27,CNM-01-2026-027,Riti Singh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,1,A0,01-A0,2026-27,2026-06-01,,Active
+CNMPS2025_1_1,CNM-01-2025-001,Israil Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_2,CNM-01-2025-002,Mohd. Ali Shaukat Ali,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_3,CNM-01-2025-003,Rehan Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_4,CNM-01-2025-004,Shahnawaz,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_5,CNM-01-2025-005,Subhash Yadav,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_6,CNM-01-2025-006,Tanish Hotkar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_7,CNM-01-2025-007,Aryan Mishrq,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_8,CNM-01-2025-008,Anabia Khan,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_10,CNM-01-2025-010,Gracy Jaydhane,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_11,CNM-01-2025-011,Jiza Salenke,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_12,CNM-01-2025-012,Kritika More,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_13,CNM-01-2025-013,Nabiya Khan,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_15,CNM-01-2025-015,Sanvi Dheever,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_16,CNM-01-2025-016,Shanifa Khan,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_17,CNM-01-2025-017,Riya Patole,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_18,CNM-01-2025-018,Divansh Pandey,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_20,CNM-01-2025-020,Harsh Shinde,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_21,CNM-01-2025-021,swayam Puli,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_22,CNM-01-2025-022,Sahil Ansari,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_23,CNM-01-2025-023,Owes Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_24,CNM-01-2025-024,Yasir Khan,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_25,CNM-01-2025-025,Usaman Ansari,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_26,CNM-01-2025-026,Anamika Kuliyal,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_28,CNM-01-2025-028,Khushi Parmar,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_29,CNM-01-2025-029,Madiha Sakharkori,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_30,CNM-01-2025-030,Rasika Keshri,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_31,CNM-01-2025-031,Samiksha Kamble,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_32,CNM-01-2025-032,Siya Mirza,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_33,CNM-01-2025-033,Dhruv Choubisa,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2025_1_34,CNM-01-2025-034,Aastha,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,2,A0,02-A0,2026-27,2025-06-01,,Active
+CNMPS2023_2_26,CNM-02-2023-026,Ganesh Ramesh Yadav,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_10,CNM-02-2023-010,Istekhar Raj Khan,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_27,CNM-02-2023-027,Ibrahim Badshah Sayyed,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_29,CNM-02-2023-029,Kapil Pradeep Rathod,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_20,CNM-02-2023-020,Anwar Akram Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_4,CNM-02-2023-004,Airaf Abubakar Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2024_3_5,CNM-03-2024-005,Utsav Bechan Yadav,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+CNMPS2023_2_12,CNM-02-2023-012,Kartik Arvind Kanojia,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_30,CNM-02-2023-030,Mirza Khan,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_14,CNM-02-2023-014,Moksh Bhostekar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2024_3_7,CNM-03-2024-007,Shrishti Rohit Rai,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+CNMPS2023_2_2,CNM-02-2023-002,Aayat Irfan Mirza,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_5,CNM-02-2023-005,Anshika Virendra Giri,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2023_2_33,CNM-02-2023-033,Sejal Sunil Bhairadgekar,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2023-06-01,,Active
+CNMPS2025_4_5,CNM-04-2025-005,Soniya Gupta,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2025-06-01,,Active
+CNMPS2024_3_3,CNM-03-2024-003,Sharda Mandal,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+CNMPS2023_3_27,CNM-03-2023-027,Md Nabi Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2025_5_1,CNM-05-2025-001,Nishant Anil Gupta,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2025-06-01,,Active
+CNMPS2024_4_3,CNM-04-2024-003,Nubed.N. Ali,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2024-06-01,,Active
+CNMPS2023_3_29,CNM-03-2023-029,Rohan .G. Gupta,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2025_5_2,CNM-05-2025-002,Rushabh.R. Damai,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2025-06-01,,Active
+CNMPS2023_3_34,CNM-03-2023-034,Yuvraj V Nirmal,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2025_5_6,CNM-05-2025-006,Rudra G Rathod,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2025-06-01,,Active
+CNMPS2023_3_19,CNM-03-2023-019,Aatif Khan,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_3,CNM-03-2023-003,Abban Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_4,CNM-03-2023-004,Ammar Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2024_4_1,CNM-04-2024-001,Bikram Kumar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2024-06-01,,Active
+CNMPS2023_3_23,CNM-03-2023-023,Faizal  Shaikh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_8,CNM-03-2023-008,Harish Domai,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_24,CNM-03-2023-024,Hatim Sayyed,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_2,CNM-03-2023-002,Arohi Pujari,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_18,CNM-03-2023-018,Aradhhya Thikam,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_21,CNM-03-2023-021,Anshika Mallah,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2024_4_4,CNM-04-2024-004,Fatime Baig,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2024-06-01,,Active
+CNMPS2023_3_26,CNM-03-2023-026,Mitali Ingel,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_28,CNM-03-2023-028,Nazeen  A Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_11,CNM-03-2023-011,Pratiksha M Mishra,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_12,CNM-03-2023-012,Ruksarbano S Beg,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_30,CNM-03-2023-030,Saba J Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2025_5_4,CNM-05-2025-004,Sanaya S Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2025-06-01,,Active
+CNMPS2023_3_31,CNM-03-2023-031,Shafiya Md Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_15,CNM-03-2023-015,Sneha V Mishra,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2023_3_16,CNM-03-2023-016,Vashnavi D Nikaliye,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2023-06-01,,Active
+CNMPS2026_6_1,CNM-06-2026-001,Affan Siddique,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2026-06-01,,Active
+CNMPS2026_6_2,CNM-06-2026-002,Bibi Fatima Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2026-06-01,,Active
+CNMPS2026_6_3,CNM-06-2026-003,Aniket Varmaza,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2026-06-01,,Active
+CNMPS2026_6_4,CNM-06-2026-004,Arsalan Khan,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,6,A0,06-A0,2026-27,2026-06-01,,Active
+CNMPS2023_5_8,CNM-05-2023-008,Aayush Jha,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_6,CNM-05-2023-006,Aryan Pawar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_7,CNM-05-2023-007,Ayush Jagtap,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_9,CNM-05-2023-009,Devendra Kaklula,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_10,CNM-05-2023-010,Dhaval Tiwari,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_17,CNM-05-2023-017,Manas Warhikar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_19,CNM-05-2023-019,Naitik Vartak,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2024_6_3,CNM-06-2024-003,Rishav Mandal,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2024-06-01,,Active
+CNMPS2023_5_22,CNM-05-2023-022,Sahil Singh,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_23,CNM-05-2023-023,Sarthak Waghmar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_24,CNM-05-2023-024,Shivam Gupta,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_28,CNM-05-2023-028,Yogesh valmiki,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_1,CNM-05-2023-001,Aditi Roy,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_3,CNM-05-2023-003,Aakansha Yadav,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_4,CNM-05-2023-004,Alfiya Abano,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2025_7_6,CNM-07-2025-006,Alhama Siddiqui,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2025-06-01,,Active
+CNMPS2023_5_11,CNM-05-2023-011,Diksha Mishra,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_13,CNM-05-2023-013,Falak Bano,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_14,CNM-05-2023-014,Humera Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_16,CNM-05-2023-016,KshitIZa Bokhare,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_18,CNM-05-2023-018,Marziya Sayyed,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2023_5_29,CNM-05-2023-029,Zoya Shaikh,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2025_7_5,CNM-07-2025-005,Monisha Shibin,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2025-06-01,,Active
+CNMPS2024_6_5,CNM-06-2024-005,Ansh Dhivar,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2024-06-01,,Active
+CNMPS2026_8_1,CNM-08-2026-001,Tamanna Ansari,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_2,CNM-08-2026-002,Anas Ansari,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_3,CNM-08-2026-003,Dikshita Varma,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2023_5_15,CNM-05-2023-015,Kavya Pandey,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2023-06-01,,Active
+CNMPS2026_8_5,CNM-08-2026-005,Mahek,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_6,CNM-08-2026-006,Ayan Shaikk,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_7,CNM-08-2026-007,Zunairah,Female,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_8,CNM-08-2026-008,Rudra Mane,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_9,CNM-08-2026-009,Anil khavale,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+CNMPS2026_8_10,CNM-08-2026-010,Karan Yadav,Male,Chembur Naka MPS,Chembur Naka MPS,CNM,8,A0,08-A0,2026-27,2026-06-01,,Active
+NNM2025_2_1,NNM-02-2025-001,Gazala Bano,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_2,NNM-02-2025-002,Aliya Varma,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_3,NNM-02-2025-003,Bushra Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_4,NNM-02-2025-004,Sakshi Bohra,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_5,NNM-02-2025-005,Aaradhya Prajapati,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_7,NNM-02-2025-007,Ishita,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_8,NNM-02-2025-008,Kaynat Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_9,NNM-02-2025-009,Reeya Kiran,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_10,NNM-02-2025-010,Manvi Tigaya,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_11,NNM-02-2025-011,Alisha Khatoon,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_12,NNM-02-2025-012,Shatyam Kumar,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_13,NNM-02-2025-013,Vivan Tigaya,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_14,NNM-02-2025-014,Virat Jitendra,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_15,NNM-02-2025-015,Moazzam Yusuf shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_16,NNM-02-2025-016,Md. Abubakar Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_17,NNM-02-2025-017,Eyzaj  Ahmed,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_19,NNM-02-2025-019,Shivam Kanojiya,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_20,NNM-02-2025-020,Pravesh Yadav,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_21,NNM-02-2025-021,Aditya Yadav,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_22,NNM-02-2025-022,Arbaan Nasir Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_23,NNM-02-2025-023,Sahida Parveen,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,A1,03-A1,2026-27,2025-06-01,,Active
+NNM2025_2_42,NNM-02-2025-042,Atifa KHan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_44,NNM-02-2025-044,Pooja WEvnath,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_45,NNM-02-2025-045,Hamlata Suwashiya,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_47,NNM-02-2025-047,Radha Kumari Gupta,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_48,NNM-02-2025-048,Aaksha Bano Ansari,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_50,NNM-02-2025-050,Ankush Gaud,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_51,NNM-02-2025-051,Anurag Vinod,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_52,NNM-02-2025-052,Yuvraj Jalotiya,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_53,NNM-02-2025-053,Ahed Faisal,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_54,NNM-02-2025-054,Varun Raju,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_55,NNM-02-2025-055,Kartik Ravi,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_57,NNM-02-2025-057,Arhan Imran Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2025_2_58,NNM-02-2025-058,Aariyan Raj Singh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2025-06-01,,Active
+NNM2026_3_2,NNM-03-2026-002,Munni Fulwariya,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2026-06-01,,Active
+NNM2026_3_3,NNM-03-2026-003,Ananya  vishwakarma,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2026-06-01,,Active
+NNM2026_3_4,NNM-03-2026-004,Harsh Thathera,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,3,B1,03-B1,2026-27,2026-06-01,,Active
+NNM2025_3_1,NNM-03-2025-001,Preetika Gauyam,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_2,NNM-03-2025-002,Riddhi Gupta,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_3,NNM-03-2025-003,Archana Rajkumar,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_4,NNM-03-2025-004,Misba Chaudhery,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_5,NNM-03-2025-005,Manisha Singh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_6,NNM-03-2025-006,ALiza Khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_7,NNM-03-2025-007,Riya Kori,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_8,NNM-03-2025-008,Zainab Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_9,NNM-03-2025-009,Kulsumbi Khaeadi,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_10,NNM-03-2025-010,Sadhika Mallah,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_11,NNM-03-2025-011,Mahenoor Khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_12,NNM-03-2025-012,Sahian Khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_13,NNM-03-2025-013,Mansi Gupta,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_14,NNM-03-2025-014,Saba Khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_15,NNM-03-2025-015,Anas Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_16,NNM-03-2025-016,Abu Hasan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_17,NNM-03-2025-017,Uzair Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_18,NNM-03-2025-018,Md. Sahil Ansari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_19,NNM-03-2025-019,Zohan Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_20,NNM-03-2025-020,Mohd Huzifa,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_21,NNM-03-2025-021,Hasnain faruqe shah,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_22,NNM-03-2025-022,Yuvraj Kori,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_23,NNM-03-2025-023,Anuj Yadav,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_24,NNM-03-2025-024,Yesh Jaiswar,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_25,NNM-03-2025-025,Yesh Prajapati,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_26,NNM-03-2025-026,Vansh Gupta,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_27,NNM-03-2025-027,Ayush Nirmal,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_28,NNM-03-2025-028,Pratik Dubey,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_29,NNM-03-2025-029,Abhishek sharma,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_30,NNM-03-2025-030,Rajveer gupta,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_31,NNM-03-2025-031,Shivansh Tiwari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_32,NNM-03-2025-032,Aashir Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_33,NNM-03-2025-033,Yesh Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_34,NNM-03-2025-034,Mohd Noor Qureshi,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2025_3_35,NNM-03-2025-035,Arfa Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,4,A0,04-A0,2026-27,2025-06-01,,Active
+NNM2024_4_96,NNM-04-2024-096,Uttapala Ghode,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_71,NNM-04-2024-071,Sangeeta Bhol,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_72,NNM-04-2024-072,Sahiba Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_73,NNM-04-2024-073,Aliza Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_74,NNM-04-2024-074,Muzda Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_75,NNM-04-2024-075,Naziya shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_76,NNM-04-2024-076,Ishika badoriya,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2026_6_1,NNM-06-2026-001,Habiba khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2026-06-01,,Active
+NNM2024_4_94,NNM-04-2024-094,Khushi devi Gupta,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2026_6_2,NNM-06-2026-002,Hazifa Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2026-06-01,,Active
+NNM2024_4_79,NNM-04-2024-079,Atulesh Sharma,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_80,NNM-04-2024-080,Bismillah Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_81,NNM-04-2024-081,Wakhi Ansari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_82,NNM-04-2024-082,Arhaan Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_83,NNM-04-2024-083,Zayaan Ansari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_84,NNM-04-2024-084,Atif Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_85,NNM-04-2024-085,Sidhu Valmik,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_114,NNM-04-2024-114,Noman Sayyed,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_115,NNM-04-2024-115,Abdul Rehman shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_116,NNM-04-2024-116,SahIl Khan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_91,NNM-04-2024-091,Ayaan Ujirpuriya,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_92,NNM-04-2024-092,Siddharth Sadavarte,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2024_4_93,NNM-04-2024-093,Ayan Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,6,B2,06-B2,2026-27,2024-06-01,,Active
+NNM2023_4_27,NNM-04-2023-027,Farah Ansari,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_5,NNM-04-2023-005,Anushka Jaiswal,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_37,NNM-04-2023-037,Sadeekanoor Sahikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_24,NNM-04-2023-024,Ananya Warma,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_23,NNM-04-2023-023,Aliya Chawele,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_15,NNM-04-2023-015,Nauseen Fatima Quresh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2026_7_1,NNM-07-2026-001,Haneen Shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2026-06-01,,Active
+NNM2026_7_2,NNM-07-2026-002,Nuzhat Khan,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2026-06-01,,Active
+NNM2023_4_26,NNM-04-2023-026,Roushni Gautam,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_4,NNM-04-2023-004,Aman Prajapati,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_18,NNM-04-2023-018,Ritesh SHarma,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_28,NNM-04-2023-028,Farhan SHaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_36,NNM-04-2023-036,Rudra Misba,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_7,NNM-04-2023-007,Arsalan Ansari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_30,NNM-04-2023-030,Kabir Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_21,NNM-04-2023-021,Md. Zain ANsari,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2023_4_29,NNM-04-2023-029,Irfan Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2026_7_3,NNM-07-2026-003,Aejaaz Shaikh,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2026-06-01,,Active
+NNM2023_4_13,NNM-04-2023-013,Md. Ayaan,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2023-06-01,,Active
+NNM2026_7_4,NNM-07-2026-004,Rehan Ali,Male,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2026-06-01,,Active
+NNM2026_7_5,NNM-07-2026-005,Hiba shaikh,Female,Nehru Nagar MPS,Nehru Nagar MPS,NNM,7,A1,07-A1,2026-27,2026-06-01,,Active
+SGENG2024_2_1,SGE-02-2024-001,Lavanya Kamble,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_2,SGE-02-2024-002,Shristi Mandal,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_3,SGE-02-2024-003,Kavya Arjun,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_4,SGE-02-2024-004,Naziya Sardar,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_5,SGE-02-2024-005,Shaikh Mariyam,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_6,SGE-02-2024-006,Shrushti Tiwari,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_7,SGE-02-2024-007,Priyanshi Wagh,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_8,SGE-02-2024-008,Ketaki,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_9,SGE-02-2024-009,Mahira Shaikh,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_10,SGE-02-2024-010,Aman Kumar,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_11,SGE-02-2024-011,Arnav Padiyar,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_12,SGE-02-2024-012,Akil Shaikh,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_13,SGE-02-2024-013,Arsh Ali Shah,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_14,SGE-02-2024-014,Faizan Feroz Shaikh,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_15,SGE-02-2024-015,Shivansh Shinde,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_16,SGE-02-2024-016,Mohammed Rahim,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_17,SGE-02-2024-017,Sanchita Sanjay,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_18,SGE-02-2024-018,Farhan Shah,Male,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_19,SGE-02-2024-019,Mahira Khan,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_2_20,SGE-02-2024-020,Iqra Mohd. Ibrar,Female,Sungrace English,Sungrace English,SGE,4,A1,04-A1,2026-27,2024-06-01,,Active
+SGENG2024_3_1,SGE-03-2024-001,Shravya Tapendra Das,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_2,SGE-03-2024-002,Shreyas Santosh Gangurd,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_3,SGE-03-2024-003,Ajim Nasim Hashmi,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_4,SGE-03-2024-004,Jagruti Jitendra Jaiswal,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_5,SGE-03-2024-005,Darsh RAhul Kagde,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_6,SGE-03-2024-006,Komal Suraj Jaiswar,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_8,SGE-03-2024-008,hajra mohin sardar,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_9,SGE-03-2024-009,swaliya zmal shaikh,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_10,SGE-03-2024-010,Krishna Arvind Yadav,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_11,SGE-03-2024-011,Yuvraj Kanojiya,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_12,SGE-03-2024-012,Rehan samshed Shah,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_14,SGE-03-2024-014,Laksh santaram Sonar,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_15,SGE-03-2024-015,Arohi baban Singh,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_16,SGE-03-2024-016,Aryan Arvind Jaishwal,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_17,SGE-03-2024-017,Zaid Khan,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2024_3_18,SGE-03-2024-018,fatima hasmin,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2024-06-01,,Active
+SGENG2026_5_01,SGE-05-2026-001,Aayush Bharve,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2026-06-01,,Active
+SGENG2026_5_02,SGE-05-2026-002,Danish Chalisha,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2026-06-01,,Active
+SGENG2026_5_03,SGE-05-2026-003,SaiGuru,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2026-06-01,,Active
+SGENG2026_5_04,SGE-05-2026-004,Devanshi koli,Female,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2026-06-01,,Active
+SGENG2026_5_05,SGE-05-2026-005,Arman Shaikh,Male,Sungrace English,Sungrace English,SGE,5,A0,05-A0,2026-27,2026-06-01,,Active
+SGENG2025_6_14,SGE-06-2025-014,Ansari Aqsa Md. Rehan,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_15,SGE-06-2025-015,Gupta Amrita Amritla,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_16,SGE-06-2025-016,Khan Rehnuma ali,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_17,SGE-06-2025-017,Nagarji Mukta Gagan,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_18,SGE-06-2025-018,Raine Noor saba Altaf,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_19,SGE-06-2025-019,Shah sainabano Md,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_20,SGE-06-2025-020,Sharma Sonakshi Jayprakash,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_21,SGE-06-2025-021,Yadav Asmita Rahmat,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_22,SGE-06-2025-022,Harjin Nitish Ponraj,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_23,SGE-06-2025-023,Khan Farhan Imran,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_24,SGE-06-2025-024,Rajbhar Aryan Arun,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_25,SGE-06-2025-025,Shah Sakir Imtiyaz,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_26,SGE-06-2025-026,Shaikh md Raju,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_27,SGE-06-2025-027,Shaikh Suleman Qutubuddin,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_28,SGE-06-2025-028,Vinjuda Aarav Rajesh,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_29,SGE-06-2025-029,Singh Priyanka,Female,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_6_30,SGE-06-2025-030,Shaikh Umer,Male,Sungrace English,Sungrace English,SGE,7,A1,07-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_27,SGE-07-2025-027,JAISWAL ADITI,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_28,SGE-07-2025-028,KHAN TANZILA,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_25,SGE-07-2025-025,Mishra Riddhi,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_30,SGE-07-2025-030,PATTHE AROHI,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_31,SGE-07-2025-031,SHAH ALSABA,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_32,SGE-07-2025-032,SHAIKH MARIYAM,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_33,SGE-07-2025-033,SHARMA KAJAL,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_34,SGE-07-2025-034,TIRUWA NAMRATA,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_35,SGE-07-2025-035,ARNAV Santosh Gangurde,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_36,SGE-07-2025-036,GUPTA MAYANK,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_38,SGE-07-2025-038,LOHAR RAJESH,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_40,SGE-07-2025-040,NIKAM SAMRAT,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_41,SGE-07-2025-041,PAWAR SOHAM,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_42,SGE-07-2025-042,SHAH ASAD,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_43,SGE-07-2025-043,SHAIKH MIRAJ,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_44,SGE-07-2025-044,SING ARUN,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_45,SGE-07-2025-045,SHARMA ARASH,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_46,SGE-07-2025-046,SUTAR CHRIPS,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_26,SGE-07-2025-026,Vansh Patel,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2025_7_23,SGE-07-2025-023,Natasha Table,Female,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2026_8_2,SGE-08-2026-002,Abdul Rehman,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2026-06-01,,Active
+SGENG2025_7_1,SGE-07-2025-001,Ayush Sonavane,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2025-06-01,,Active
+SGENG2026_8_3,SGE-08-2026-003,Hridant,Male,Sungrace English,Sungrace English,SGE,8,A1,08-A1,2026-27,2026-06-01,,Active

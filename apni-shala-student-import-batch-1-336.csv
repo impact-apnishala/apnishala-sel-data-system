@@ -1,0 +1,337 @@
+student_uid,student_name,gender,school_partner_code,grade,division,group_name,academic_year,joining_date,leaving_date,enrolment_status
+ANM-04-2026-001,Aman Jaiswar,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-002,Abhay Chauhan,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-003,Anirudh Jadhav,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-004,Arhan. M. Khan,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-005,Nabin,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-006,Pallavi Rathod,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-007,Pallavi Kanojia,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-008,Ridheeka Bhalerao,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-009,Shivangi Bind,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-010,Anshika Gupta,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-011,Rabiya Shaikh,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-012,Shreya Prajapati,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-013,Tiyasha Sarkar,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-014,Rishikumar Gupta,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-015,Vansh Gaikwad,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-016,Modh. Shoaib Shaikh,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-017,ridhansh Gholap,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-018,Prince Saw,Male,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-019,Manvi Vishwakarma,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-020,Minakshi Paswan,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-021,Kavya Jaiswal,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-022,Riza Sayyed,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-023,Iqra Siddiqui,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-024,Ayush Krupalshil,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-025,Ekta Shinde,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-026,Rakhi Teli,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-027,Manshi Suresh Mirajkar Lc aug,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-028,Ayesha Arif Khan,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-04-2026-045,Arhan Mushid,Female,ANM,4,A0,04-A0,2026-27,2026-06-01,,Active
+ANM-05-2023-001,Aarav Kumbhar,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-005,Abbas Nareja,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-016,Aarush Rai,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-008,Ajinkya Kasbe,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-006,Aditya Singh,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-004,Ayan Shaikh,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-020,Ganesh Jaiswal,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-034,Tushar Patil,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-07-2025-008,Subani Khan,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-009,Vedant Peshkar,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-05-2023-037,Viraj Takankan Lc,Male,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-07-2025-011,Shahid Akhtar,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-012,Moh. Nadim Hasirai,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-013,Aarohi Lagde,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-014,Aksha Khan,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-015,Aliza Shaikh,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-016,Alfiya Shaikh,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-017,Aanju Gupta,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-018,Aanushka Ahire,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-019,Rohini Patil,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-05-2023-028,Sejal Prajapati,Female,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-029,Sejal Kondapuram,Female,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-05-2023-031,Sonakshi Sonaware,Female,ANM,8,A0,08-A0,2026-27,2023-06-01,,Active
+ANM-07-2025-023,Ikra Ansari,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-024,Janvi Vishvakarma,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-025,Faiza Ansari,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-026,Tahira Khan,Female,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-027,Shivraj Kumar,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-07-2025-028,Fahad Ali,Male,ANM,8,A0,08-A0,2026-27,2025-06-01,,Active
+ANM-08-2026-038,Aryan Nishad,Male,ANM,8,A0,08-A0,2026-27,2026-06-01,,Active
+ANM-06-2024-044,Rohit Kalyan Devkar,Male,ANM,8,A0,08-A0,2026-27,2024-06-01,,Active
+ANM-08-2026-043,Vaibhav Kanaujiya,Male,ANM,8,A0,08-A0,2026-27,2026-06-01,,Active
+ANM-04-2024-002,Aadarsh Suresh Vishvakarma,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-004,Aaradhya Manish Gupta,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-006,Aaryan Anil Kanaujiya,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-008,Rohan Dinesh kanaujiya,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-010,Aaditya Anil Yadav,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-022,Sahil shabbir narja,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-024,Rihan Rasim mulla,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-026,Swaraj vishal kadam,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-028,Priyanshu Dilip Thakur,Male,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-011,Vidhi Pravin Pardhi,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-013,Aditi Machindra Kamle,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-015,Suhana shaikh,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-017,Runji Roshan Bhagat,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-019,Ishita dinesh pal,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-020,Nainshi Sujeet Sharma,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-06-2024-001,Aaliya Abdul Pari Shaikh,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2024-032,Aysha Shaikh,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-05-2025-001,Tayyabanoor Khan,Female,ANM,6,A1,06-A1,2026-27,2025-06-01,,Active
+ANM-06-2024-041,Shweta Gupta,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-06-2024-042,Ayush B Yadav,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-06-2024-043,Bhumi more,Female,ANM,6,A1,06-A1,2026-27,2024-06-01,,Active
+ANM-04-2023-023,Vinayak sable,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-04-2023-006,Arpan Devramni,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-04-2023-016,Prateek gupta,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-026,Tejas kanvi,Male,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-06-2025-027,Shaikh Arhan,Male,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2023-042,Rudra Pawar,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-04-2023-026,Anshu Gupta,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-003,Gulam Gaus Shaikh,Male,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2024-007,Ayush Gupta,Male,ANM,7,A2,07-A2,2026-27,2024-06-01,,Active
+ANM-06-2025-006,Jigar Kushwaha,Male,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2023-038,Viraj Tadav,Male,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-009,Anubhav Thakur Lc,Male,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-06-2025-032,Rafiya Siddiqui,Female,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2023-025,Anshika Gupta,Female,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-04-2023-027,Anushka Awsarmal,Female,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-037,Palak Kumari gupta,Female,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2023-028,Anushka Sonavne,Female,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-04-2023-003,Amudha Panai,Female,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-012,Ishwari  Kamble,Female,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-04-2023-001,Arvi Bansode Lc,Female,ANM,7,A2,07-A2,2026-27,2023-06-01,,Active
+ANM-06-2025-017,Aliya Pathan,Female,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+ANM-06-2025-020,Vrinda  Narvankar,Female,ANM,7,A2,07-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-002,Archana Vinod Nishad,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-003,Sakshi Arjun Yadav,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-004,Divyanshi,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-005,Anushka Anilkumar Yadav  Lc,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-006,Pari Anilkumar Rajbhar,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-007,Arushi Pradeep Gode,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-008,Noorshama DinMD Shah,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-009,Anushka Raj Rajbhar,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-010,Priyanshi Vinod Yadav,Female,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-011,Md. Ayaan Irshad,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-012,Md.Sohel Afzar Khan,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-013,Sumit Jitendra,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-014,Sunny Gangaram Gautam,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-015,Satyam Manoj Pandey,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-016,Ayush Sharma,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-017,Krishna Shivchandra Gupta,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-018,Sunil Amrosh Verma,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-019,Ishu Rajeshkumar Yadav,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-02-2025-020,Ansh Pradeep Rajbhar,Male,MHS,2,A2,02-A2,2026-27,2025-06-01,,Active
+MHS-01-2024-016,Shiriti Dharmendra Yadav,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-017,Sandhya Himat Gautam,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-018,Saumya Papu Saroj,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-019,Priyanshi Ajay Soni,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-020,Anika Lavkush Maurya,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-001,Nyasa Purushuttam Prajapati,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-002,Arohi Surynarayan Sahu,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-003,Ritika Ramesh Singh,Female,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-022,Aarush Bhagat Nishad,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-023,Rushab Fulchand Soni,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-024,Anuj Satyaendra Maurya,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-026,Adnan AhmadShajaad Alam,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-027,Adnan Umair Khan,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-029,Shivansh Rik Bhartiya,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-030,Navazeish Nesim Quesrshi,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-008,ShivanshuKumar Vinod Gautam,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-01-2024-009,Satyajeet Sunny Nishad,Male,MHS,3,A2,03-A2,2026-27,2024-06-01,,Active
+MHS-03-2026-064,Guddy Pavan Kumar,Female,MHS,3,A2,03-A2,2026-27,2026-06-01,,Active
+MHS-03-2026-065,Sejal Sanju pawar,Female,MHS,3,A2,03-A2,2026-27,2026-06-01,,Active
+MHS-03-2026-066,Airam Fatima Ayaj Ahmad,Male,MHS,3,A2,03-A2,2026-27,2026-06-01,,Active
+MHS-02-2023-017,Sabana parvin safiulah Ansari,Female,MHS,5,B2,05-B2,2026-27,2023-06-01,,Active
+MHS-03-2024-002,Tannu Manish dube,Female,MHS,5,B2,05-B2,2026-27,2024-06-01,,Active
+MHS-03-2024-010,Ragini suny nishad,Female,MHS,5,B2,05-B2,2026-27,2024-06-01,,Active
+MHS-05-2026-002,Ujala shivkumar chauvhan,Female,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-003,Sakshi Kaushalkumar soni,Female,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-004,Minakshi Kaushalkumar soni,Female,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-005,Karishma manjit Gautam,Female,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-006,Johan Firoj shekh,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-007,Priyanshu Ravindra Vishvakarma,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-03-2024-007,Sarfaraj Maksun Ahmad,Male,MHS,5,B2,05-B2,2026-27,2024-06-01,,Active
+MHS-03-2024-008,Mo. Mudassir Vasim ahmad khan,Male,MHS,5,B2,05-B2,2026-27,2024-06-01,,Active
+MHS-06-2024-038,Nitish kumar Dilip badan,Male,MHS,5,B2,05-B2,2026-27,2024-06-01,,Active
+MHS-03-2023-036,Siddhartkumar Ravindrakumar Gautam,Male,MHS,5,B2,05-B2,2026-27,2023-06-01,,Active
+MHS-05-2026-008,Nauman Ahamd Abdul Nadim Khan Lc,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-009,Kanaiya Kallu Gupta,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-010,Karan Ramesh Kanaujiya,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-05-2026-011,Roshankuamr Manoj Baitha Lc,Male,MHS,5,B2,05-B2,2026-27,2026-06-01,,Active
+MHS-03-2024-014,Siya Kamal  Patna,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-038,Aarushi Ramesh Yadav,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-015,Komal Rakesh Gautam,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-039,Shraddha Vinor Gupta,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-040,Varsha Aashish Chaurasia,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-016,Pharina Alauddin Patel,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-041,Khushi Dipak Gupta,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-042,Payal Goardhan Sahu,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-019,Poonam kanaiylal Gautam,Female,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-049,Jibran Idarish Shah,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-025,Dinesh Amrish Verma,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-026,Kunal praadip Vaidya,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-051,Satyam Sanjay Sharma,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-027,Shivam Sanjay Sharma,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-028,Vidyansh LakshmanYadav,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-052,Adarsh Pramod Gupta,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-053,Aarav Pradip God,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-029,Ashfak Anvar Patel,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-054,Vinayak Vinod dube Lc,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-030,Divyansh Ramu Gautam,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-031,Ibramhim Salam Chaudhari,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-055,Deepak Sanjit Chaurasiya,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2024-056,indrapal Prem ku. Jaiswar,Male,MHS,5,A2,05-A2,2026-27,2024-06-01,,Active
+MHS-03-2026-002,Aayat Nasim Ahmed,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-003,Kanchan Abhimanyu mishra,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-004,Sanju Zinak Prasad gaud,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-005,Ragini Subhash bharti,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-006,Sonam Umesh Vishvakarma,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-007,Suman ramesh kanojiya,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-008,Iccha omprakash Kanojiya,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-009,Sandhya Pintu Nishad,Female,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-010,Prince Kumar dipak Parikshan,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-013,Vivek Rajkumar,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-014,Aadi suresh tamata,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-015,Aaditya santosh jaiswar,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-016,Arjun Tilakram kevat,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-017,Aaryan Arvind Chavan,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-018,Riyansh Kaushal Soni,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-019,Sahil Ijhar Ali,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-03-2026-020,Ankit Anil ku. Chaudhari,Male,MHS,3,B2,03-B2,2026-27,2026-06-01,,Active
+MHS-06-2026-063,Anushka Ramesh Kot,Female,MHS,6,A2,06-A2,2026-27,2026-06-01,,Active
+MHS-04-2024-023,Sunidhi brujbhan Chau.,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-003,Shivani Ram Yadav,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-005,Anshika Manoj Soni,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-008,Sanjulika girjesh mourya,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-029,Sonakshi vindeshvari Gautam,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-041,kusum Himmatlal Gautam,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-030,Kisan Magan Nishad,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-011,Shivraj Rajesh kate,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-031,Pavan Guddu Yadav,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-012,Mo. Shad mohsin Ansari,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-032,Abhay Arvind Kanau.,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-013,Himesh Umesh vishva.,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-033,Ankit Aashish Chaur.,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-014,Vishal bablu sharma,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-04-2024-034,Dev nagesh mishra Leave,Female,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-06-2026-064,Sohel ahamat Jabed masuri,Male,MHS,6,A2,06-A2,2026-27,2026-06-01,,Active
+MHS-04-2024-036,Piyushraj Shankardas,Male,MHS,6,A2,06-A2,2026-27,2024-06-01,,Active
+MHS-06-2026-065,Vikki Aarakh,Male,MHS,6,A2,06-A2,2026-27,2026-06-01,,Active
+MHS-04-2023-011,Jyoti Rajendra Gupta,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-028,Sunaina Svayambar Kanaujiya,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-007,Anjal Shivbali Pal,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-008,Aanshi Dhiraj Yadav Lc,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-018,Pihu rambharat Prajapati,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-06-2025-028,Najfatima mo. sahid rahin,Female,MHS,7,B2,07-B2,2026-27,2025-06-01,,Active
+MHS-04-2023-017,Neha darasingh Chaurasiya,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-05-2024-006,Anshika Anil Jaiswar,Female,MHS,7,B2,07-B2,2026-27,2024-06-01,,Active
+MHS-04-2023-022,Shila budhai Gautam,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-006,Aakansha omprakash varma,Female,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-05-2024-012,Sumit Gyanprakash,Male,MHS,7,B2,07-B2,2026-27,2024-06-01,,Active
+MHS-06-2025-031,Samir saddam Shaikh,Male,MHS,7,B2,07-B2,2026-27,2025-06-01,,Active
+MHS-04-2023-015,Nadir mohammad Sahid,Male,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-004,Aaditya mevalal Varma,Male,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-012,Mo. Ayash Mehraj Ali,Male,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-04-2023-005,Ajit Jitesh Manvar,Male,MHS,7,B2,07-B2,2026-27,2023-06-01,,Active
+MHS-05-2024-014,Abhishekh Pintu Gop,Male,MHS,7,B2,07-B2,2026-27,2024-06-01,,Active
+MHS-05-2023-009,Komal Sujit ku. yadav,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-07-2025-001,Sudha Ramjit Paswan,Female,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-05-2023-011,Lalita Mahesh Vishavakarma,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-07-2025-002,Sonali Pradip Vaidya,Female,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-05-2023-014,Nandini Ram Yadav,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-006,Anjali Dipak gupta,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-028,Sandhya Raghavram Yadav,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-020,Priya pramod Gupta,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-035,Tasmiya Kadir Khan,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-026,Sakinakhatun abdul salam,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-027,Saloni Ramsevak Kanau.,Female,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-07-2025-006,Ankita durgesh Ku. Gupta,Female,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-07-2025-007,Aakash Rammilan Barai,Male,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-05-2023-032,Shivkumar Tauleshshvar Gupta,Male,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-05-2023-030,Shiva Ramvilas Gupta,Male,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-07-2025-004,Abdul Javed Abdul Salam,Male,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-05-2023-037,Viraj Prashant Ku. Shukla,Male,MHS,8,A0,08-A0,2026-27,2023-06-01,,Active
+MHS-06-2024-007,Ansh Babulal Gupta,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-009,Shanidayal Vinod Nishad,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-010,Ramdayal Vinod Nishad,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-008,Tahir Din Mohammad Shah,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-003,Lavkush Radeshyam yadav Lc,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-005,umer Inamulhah khan,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-07-2025-010,Shiva Rakesh ku. Kanau,Male,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-07-2025-011,Prem Shivchand Gupta,Male,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-07-2025-012,Abdul Hasim Abdul Vasim,Male,MHS,8,A0,08-A0,2026-27,2025-06-01,,Active
+MHS-06-2024-022,Shivam Pujaram  Yadav,Male,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-06-2024-014,Gulam Nabin Gulam Waris,Female,MHS,8,A0,08-A0,2026-27,2024-06-01,,Active
+MHS-08-2026-067,Roshni Mustaqib Khan,Female,MHS,8,A0,08-A0,2026-27,2026-06-01,,Active
+MHS-08-2026-068,Manvi Sharma,Female,MHS,8,A0,08-A0,2026-27,2026-06-01,,Active
+NNM-02-2026-001,zainab Khardi,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-002,Aasifa Chaudhary,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-003,Divya Yadav,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-004,Ayesha Shah,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-005,Ayman Khan,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-006,Niyati Sigh,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-007,Anannya Jaiswar,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-008,Sadiya Mollah,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-009,Roshni,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-010,Vedika Sharma,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-011,Sonal Patil,Female,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-012,Zohan Khan Lc,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-013,Anmol Pal,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-014,Ali Raza Alvi,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-015,Ansh Gupta,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-016,Abdul Qawi Shaikh,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-017,Tarun Suwasiya,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-018,Arsalan Khan Lc,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-019,Saif Shah,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-020,Mohammad Qureshi,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-021,Faizan Khan Lc Liya,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-02-2026-022,Deepak Yadav,Male,NNM,2,A2,02-A2,2026-27,2026-06-01,,Active
+NNM-03-2024-031,Hamja Abdul Siddiqui,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-005,Shivam Shailesh Jaiswal,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-035,Satyam Premchand Chauhan,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-029,Md.Ibram md.Kaijum,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-033,Mohammed mustafa shah,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-032,Mohammad Raiyan Khan,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-003,Ayub Kurban Khan,Male,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-05-2026-001,Aaditya Ramakant Shikhawat,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-101,Nurain Shakil Khan,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-002,Hashir Arif khan,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-003,Sunil Chhotula Tigaya,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-004,Sumit Dineshkumar gautam,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-005,Md. Zeeshan Mo. Azahar Shaikh,Male,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-03-2024-016,Iram Rizwan Nawab,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-045,Pradhya Bharat Waghmare,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-014,Agrima Lalta Prasad,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-03-2024-083,Tammana Manoj kumar,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-05-2026-006,Iram Bablu Khan,Female,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-007,Hera Nafis,Female,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-008,Shagun Satyandra Vishvakarma,Female,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-03-2024-015,Inaya Irfan gulami,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-05-2026-009,sneha,Female,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-05-2026-010,swamiya,Female,NNM,5,A1,05-A1,2026-27,2026-06-01,,Active
+NNM-03-2024-049,Zoha,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-06-2024-019,Alisha Shaikh,Female,NNM,5,A1,05-A1,2026-27,2024-06-01,,Active
+NNM-07-2025-070,Mahinoor Khan,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-047,Arshiyanaaz Shaikh,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-071,Afiya Theran B. Ali,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-048,Mariya S. khan,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-072,Sana A. Idrisi,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-05-2023-085,Shivani Ojvani,Female,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-05-2023-087,Sidra Firoj Sayyad,Female,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-05-2023-069,Yasmin J shaikh,Female,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-05-2023-091,Zoha A. Ansari,Female,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-07-2025-051,Rahin S. Qureshi,Female,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-061,Zaidan Qazi,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-084,Krishna bohara,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-06-2024-014,Saurav Mishra,Male,NNM,8,B1,08-B1,2026-27,2024-06-01,,Active
+NNM-07-2025-085,Shoib khan,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-05-2023-068,Wahid Ali shekh,Male,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-07-2025-086,Faraz Idrisi,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-05-2023-071,Aawesh Shaikh,Male,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-05-2023-079,Raunaq Rao,Male,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-05-2023-089,Vijayraj ujirpurya,Male,NNM,8,B1,08-B1,2026-27,2023-06-01,,Active
+NNM-07-2025-089,Imran Shaikh,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-07-2025-090,kaif Shaikh,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active
+NNM-06-2024-007,Husnain Shaikh,Male,NNM,8,B1,08-B1,2026-27,2024-06-01,,Active
+NNM-07-2025-091,Naushad Irshad,Male,NNM,8,B1,08-B1,2026-27,2025-06-01,,Active

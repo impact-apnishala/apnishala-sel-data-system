@@ -1,0 +1,64 @@
+student_uid,student_name,gender,school_partner_code,grade,division,group_name,academic_year,joining_date,leaving_date,enrolment_status
+KJM-04-2023-007,Islamuddin Ansari,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-006,MD. Hasnanin Ansari,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-018,Sairaj Ghawane,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-036,Arbab Gore,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-017,Roshan Ojha,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-05-2024-001,Ansh Pal,Male,KJM,7,A0,07-A0,2026-27,2024-06-01,,Active
+KJM-06-2025-029,Faisal Salmani,Male,KJM,7,A0,07-A0,2026-27,2025-06-01,,Active
+KJM-05-2024-002,Mahesh Yadav,Male,KJM,7,A0,07-A0,2026-27,2024-06-01,,Active
+KJM-04-2023-050,Ayan Khan,Male,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-06-2025-027,Riya Gupta,Female,KJM,7,A0,07-A0,2026-27,2025-06-01,,Active
+KJM-04-2023-001,Adiba Khan,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-009,Hayyat Khan,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-023,Simran Lodhi,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-013,Mehak Pal,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-002,Afreen Pathan,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-003,Aishabee Pathan,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-04-2023-004,Alfiya Salmani,Female,KJM,7,A0,07-A0,2026-27,2023-06-01,,Active
+KJM-06-2025-026,shifabano Sayyed,Female,KJM,7,A0,07-A0,2026-27,2025-06-01,,Active
+KJM-06-2025-028,Anamta Salmani,Female,KJM,7,A0,07-A0,2026-27,2025-06-01,,Active
+KJM-07-2026-021,Yash pal,Male,KJM,7,A0,07-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-021,Nandini Kahar,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-022,Deepali Patel,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-023,Amrita Chauhan,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-024,Divyaswarupa Vishwakarma,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-025,Ritika Yadav,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-026,Sudiksha Vishwakarma,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-027,Rohit Pawar,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-028,Sakshi Mandal,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-029,Nirbhay Vishwakrma,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-030,Krishna Prajapati,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-031,Priya Gupta,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-032,Mahek Shaikh,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-033,Sahil Nagar,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-034,Kirti Pal,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-035,Mahima Vishwakrma,Female,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-036,Nilesh Mandal,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-037,Anurag Vishwakrma,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-05-2026-020,Ansh Jaiswal,Male,UDN,5,A0,05-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-001,Piyush Mishra,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-002,Ankush Yadav,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-003,Chirag Gaud,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-004,Ankit Yadav,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-005,Aditya Prajapati,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-006,Yash Raj Singh,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-007,Anshika Gupta,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-008,Aastha Shukla,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-009,Sakshi Nishad,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-010,Niyati Vishwakarma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-011,Zaynat Ahmed,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-012,Saloni Vishwakarma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-013,Mansi Verma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-014,Amayra Sahani,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-015,Pari Jaiswar,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-016,Ananya Sharma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-017,Priya verma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-048,Shraddha,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-049,Shrushti,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-033,Sakshi Maske,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-034,Akira Sharma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-035,Khushboo Mandal,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-051,Payal Vishwakarma,Female,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-052,Sahil Shaikh,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active
+UDN-06-2026-042,Yash Gupta,Male,UDN,6,A0,06-A0,2026-27,2026-06-01,,Active

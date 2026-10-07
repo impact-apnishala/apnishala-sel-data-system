@@ -1,0 +1,7 @@
+tab,source_row,old_student_uid,student_name,reason
+Nehru Nagar_MPS_Gr_3_A1,26,NNM2026_3_1,Umair Ansari,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_3_B1,18,NNM2026_3_1,Priyanshu Kumar,Duplicate generated Student UID in source across multiple groups.
+,210,NNM2026_2_1,Hamza Shaikh,Student UID already exists in the database; no duplicate record was created.
+,211,NNM2026_2_2,Riffat Qureshi,Student UID already exists in the database; no duplicate record was created.
+,212,NNM2026_2_3,Shivanya Thakur,Student UID already exists in the database; no duplicate record was created.
+,230,NNM2024_4_113,Anmol Prajapati,Student UID already exists in the database; no duplicate record was created.

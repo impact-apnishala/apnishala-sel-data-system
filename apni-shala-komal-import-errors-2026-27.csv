@@ -1,0 +1,116 @@
+tab,source_row,old_student_uid,student_name,reason
+Nehru Nagar_MPS_Gr_1_B1,5,NNM2026_1_81,Madiha Khan,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_A2,24,NNM2026_1_81,Kanaiyya,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_B1,6,NNM2026_1_82,Mahira,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_A2,25,NNM2026_1_82,Noman,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_B1,7,NNM2026_1_83,Ruheen Shaikh,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_A2,26,NNM2026_1_83,Alfiya,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_B1,8,NNM2026_1_84,Shifa Khanom,Duplicate generated Student UID in source across multiple groups.
+Nehru Nagar_MPS_Gr_1_A2,27,NNM2026_1_84,Shreya,Duplicate generated Student UID in source across multiple groups.
+,2,GMMPS2026_4_1,Vansh Pawar,Student UID already exists in the database; no duplicate record was created.
+,3,GMMPS2026_4_2,Nishant Patil,Student UID already exists in the database; no duplicate record was created.
+,4,GMMPS2026_4_3,Prabhas Wagh,Student UID already exists in the database; no duplicate record was created.
+,5,GMMPS2026_4_4,Yash Patil,Student UID already exists in the database; no duplicate record was created.
+,6,GMMPS2026_4_5,Shivraj Ghadge,Student UID already exists in the database; no duplicate record was created.
+,7,GMMPS2026_4_6,Vansh Mane,Student UID already exists in the database; no duplicate record was created.
+,8,GMMPS2026_4_7,Adarsh Gaikwad,Student UID already exists in the database; no duplicate record was created.
+,9,GMMPS2026_4_8,Mayuresh Londhe,Student UID already exists in the database; no duplicate record was created.
+,10,GMMPS2026_4_9,Sarika Hirve,Student UID already exists in the database; no duplicate record was created.
+,11,GMMPS2026_4_10,Pratiksha Sawant,Student UID already exists in the database; no duplicate record was created.
+,12,GMMPS2026_4_11,Vanshika Mandavkar,Student UID already exists in the database; no duplicate record was created.
+,13,GMMPS2026_4_12,Jivika Uttam,Student UID already exists in the database; no duplicate record was created.
+,14,GMMPS2026_4_13,Samruddhi Kamble,Student UID already exists in the database; no duplicate record was created.
+,15,GMMPS2026_4_14,Swara Mahadik,Student UID already exists in the database; no duplicate record was created.
+,16,GMMPS2026_4_15,Ritika Nannavare,Student UID already exists in the database; no duplicate record was created.
+,17,GMMPS2026_4_16,Neha Kale,Student UID already exists in the database; no duplicate record was created.
+,20,KPMPS2025_6_5,Priyanshu Gaud,Student UID already exists in the database; no duplicate record was created.
+,23,KPMPS2025_6_10,Shivraj Kewat,Student UID already exists in the database; no duplicate record was created.
+,24,KPMPS2025_6_11,Farhan Khan,Student UID already exists in the database; no duplicate record was created.
+,25,KPMPS2025_6_12,Vedant Kori,Student UID already exists in the database; no duplicate record was created.
+,26,KPMPS2025_6_1,MD. Ammar Mansoori,Student UID already exists in the database; no duplicate record was created.
+,32,KPMPS2025_6_14,Iram Ansari,Student UID already exists in the database; no duplicate record was created.
+,33,KPMPS2025_6_15,Naba Chaudhary,Student UID already exists in the database; no duplicate record was created.
+,34,KPMPS2025_6_16,Rekha Giri,Student UID already exists in the database; no duplicate record was created.
+,35,KPMPS2025_6_17,Anshika Gupta,Student UID already exists in the database; no duplicate record was created.
+,37,KPMPS2025_6_18,Aradhya Kanojiya,Student UID already exists in the database; no duplicate record was created.
+,55,KPMPS2026_6_5,Akiib Javed Khan,Student UID already exists in the database; no duplicate record was created.
+,60,KPMPS2026_6_1,Ayesha Choudhary,Student UID already exists in the database; no duplicate record was created.
+,67,KPMPS2026_2_1,Anuradha pal,Student UID already exists in the database; no duplicate record was created.
+,68,KPMPS2026_2_2,Disha Prajapati,Student UID already exists in the database; no duplicate record was created.
+,69,KPMPS2026_2_3,Sahista Khan,Student UID already exists in the database; no duplicate record was created.
+,70,KPMPS2026_2_4,Ariba Choudhary,Student UID already exists in the database; no duplicate record was created.
+,71,KPMPS2026_2_5,Anam Khan,Student UID already exists in the database; no duplicate record was created.
+,72,KPMPS2026_2_6,Aliya Ansari,Student UID already exists in the database; no duplicate record was created.
+,73,KPMPS2026_2_7,Sufiya Ansari,Student UID already exists in the database; no duplicate record was created.
+,74,KPMPS2026_2_8,Sameesa shaikh,Student UID already exists in the database; no duplicate record was created.
+,75,KPMPS2026_2_9,Mehreen Shaikh,Student UID already exists in the database; no duplicate record was created.
+,76,KPMPS2026_2_10,Humera Fatima,Student UID already exists in the database; no duplicate record was created.
+,77,KPMPS2026_2_11,Aryan Yadav,Student UID already exists in the database; no duplicate record was created.
+,78,KPMPS2026_2_12,Nihit Mishra,Student UID already exists in the database; no duplicate record was created.
+,79,KPMPS2026_2_13,MD. Ahil Khan,Student UID already exists in the database; no duplicate record was created.
+,80,KPMPS2026_2_14,Arnav Vishwakarma,Student UID already exists in the database; no duplicate record was created.
+,81,KPMPS2026_2_15,Aditya Pandey,Student UID already exists in the database; no duplicate record was created.
+,82,KPMPS2026_2_16,Md. Arif,Student UID already exists in the database; no duplicate record was created.
+,83,KPMPS2026_2_17,Md. Afsar,Student UID already exists in the database; no duplicate record was created.
+,84,KPMPS2026_2_18,Md. Arhan Ali,Student UID already exists in the database; no duplicate record was created.
+,85,KPMPS2026_2_19,Md Zeeshan,Student UID already exists in the database; no duplicate record was created.
+,86,KPMPS2026_2_20,Abdul Ali,Student UID already exists in the database; no duplicate record was created.
+,87,KPMPS2026_2_21,Md. wasin,Student UID already exists in the database; no duplicate record was created.
+,88,KPMPS2026_2_23,Amaan Ahmed,Student UID already exists in the database; no duplicate record was created.
+,89,KPMPS2026_5_1,Uzair Khazi,Student UID already exists in the database; no duplicate record was created.
+,90,KPMPS2026_5_2,Shiv Pandey,Student UID already exists in the database; no duplicate record was created.
+,91,KPMPS2026_5_3,Ayush Rajbhar,Student UID already exists in the database; no duplicate record was created.
+,92,KPMPS2026_5_4,Azaharuddin Shaikh,Student UID already exists in the database; no duplicate record was created.
+,93,KPMPS2026_5_5,Rehan Shaikh,Student UID already exists in the database; no duplicate record was created.
+,94,KPMPS2026_5_6,Ritesh Prajapati,Student UID already exists in the database; no duplicate record was created.
+,95,KPMPS2026_5_7,Yawar Ali shaikh,Student UID already exists in the database; no duplicate record was created.
+,96,KPMPS2026_5_8,Hasnain Qureshi,Student UID already exists in the database; no duplicate record was created.
+,97,KPMPS2026_5_9,Rayyan Khan,Student UID already exists in the database; no duplicate record was created.
+,98,KPMPS2026_5_10,Adil Shaikh,Student UID already exists in the database; no duplicate record was created.
+,99,KPMPS2026_5_11,Ali Shaikh,Student UID already exists in the database; no duplicate record was created.
+,100,KPMPS2026_5_12,Humaira Khan,Student UID already exists in the database; no duplicate record was created.
+,101,KPMPS2026_5_13,Sumaiya Khan,Student UID already exists in the database; no duplicate record was created.
+,102,KPMPS2026_5_14,Falak Khan,Student UID already exists in the database; no duplicate record was created.
+,103,KPMPS2026_5_15,Aradhya Giri,Student UID already exists in the database; no duplicate record was created.
+,104,KPMPS2026_5_16,Rabab Sayyed,Student UID already exists in the database; no duplicate record was created.
+,105,KPMPS2026_5_17,Anokhi Vishwakarma,Student UID already exists in the database; no duplicate record was created.
+,106,KPMPS2026_5_18,Afiya Khan,Student UID already exists in the database; no duplicate record was created.
+,107,KPMPS2026_5_19,Alina Ansari,Student UID already exists in the database; no duplicate record was created.
+,108,KPMPS2026_5_20,Mehek Prajapati,Student UID already exists in the database; no duplicate record was created.
+,109,KPMPS2026_4_1,Sadman Shaikh,Student UID already exists in the database; no duplicate record was created.
+,110,KPMPS2026_4_2,Ayush Mourya,Student UID already exists in the database; no duplicate record was created.
+,111,KPMPS2026_4_3,Dhairya Sharma,Student UID already exists in the database; no duplicate record was created.
+,112,KPMPS2026_4_4,Sushant Verma,Student UID already exists in the database; no duplicate record was created.
+,113,KPMPS2026_4_5,Abdul Bari Siddiqui,Student UID already exists in the database; no duplicate record was created.
+,114,KPMPS2026_4_6,Arshad Khan,Student UID already exists in the database; no duplicate record was created.
+,115,KPMPS2026_4_7,Arhaan Kadri,Student UID already exists in the database; no duplicate record was created.
+,116,KPMPS2026_4_8,Pawan Raje Dubey,Student UID already exists in the database; no duplicate record was created.
+,117,KPMPS2026_4_9,Zain patel,Student UID already exists in the database; no duplicate record was created.
+,118,KPMPS2026_4_10,Vanshika Gupta,Student UID already exists in the database; no duplicate record was created.
+,119,KPMPS2026_4_11,Sana Khatoon KHan,Student UID already exists in the database; no duplicate record was created.
+,120,KPMPS2026_4_12,Alfiya Qureshi,Student UID already exists in the database; no duplicate record was created.
+,121,KPMPS2026_4_13,Zuweriya Shaikh,Student UID already exists in the database; no duplicate record was created.
+,122,KPMPS2026_4_14,Aastha Gupta,Student UID already exists in the database; no duplicate record was created.
+,123,KPMPS2026_4_15,Diksha Jambhale,Student UID already exists in the database; no duplicate record was created.
+,124,KPMPS2026_4_16,Anika VIshwakarma,Student UID already exists in the database; no duplicate record was created.
+,125,KPMPS2026_4_17,Fariha Ansari,Student UID already exists in the database; no duplicate record was created.
+,149,KPMPS2026_3_45,Md. Uaan,Student UID already exists in the database; no duplicate record was created.
+,182,NNM2026_2_1,Mamta Mourya,Student UID already exists in the database; no duplicate record was created.
+,183,NNM2026_2_2,Mariyam Shaikh,Student UID already exists in the database; no duplicate record was created.
+,184,NNM2026_2_3,Fatima Khan,Student UID already exists in the database; no duplicate record was created.
+,185,NNM2026_2_4,Roshan Jahan,Student UID already exists in the database; no duplicate record was created.
+,186,NNM2026_2_5,Tamanna Suwasiya,Student UID already exists in the database; no duplicate record was created.
+,187,NNM2026_2_6,Inaya Siddiqui,Student UID already exists in the database; no duplicate record was created.
+,188,NNM2026_2_7,Vaishnavi Gupta,Student UID already exists in the database; no duplicate record was created.
+,189,NNM2026_2_8,Samridhi Prajapati,Student UID already exists in the database; no duplicate record was created.
+,190,NNM2026_2_9,Ishika Sagar,Student UID already exists in the database; no duplicate record was created.
+,191,NNM2026_2_10,Azalan Khan,Student UID already exists in the database; no duplicate record was created.
+,192,NNM2026_2_11,Aatif Ansari,Student UID already exists in the database; no duplicate record was created.
+,193,NNM2026_2_12,Rehan Ansari,Student UID already exists in the database; no duplicate record was created.
+,194,NNM2026_2_13,Mohammad Khan,Student UID already exists in the database; no duplicate record was created.
+,195,NNM2026_2_14,Shourya Chauhan,Student UID already exists in the database; no duplicate record was created.
+,196,NNM2026_2_15,Abdul Ansari,Student UID already exists in the database; no duplicate record was created.
+,197,NNM2026_2_16,Prince Tagaya,Student UID already exists in the database; no duplicate record was created.
+,198,NNM2026_2_17,Mukul Fulwariya,Student UID already exists in the database; no duplicate record was created.
+,199,NNM2026_2_18,Abhinandan Bubey,Student UID already exists in the database; no duplicate record was created.
+,200,NNM2026_2_19,Ali Hussain,Student UID already exists in the database; no duplicate record was created.
