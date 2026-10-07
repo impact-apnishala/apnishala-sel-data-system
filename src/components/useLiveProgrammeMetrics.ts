@@ -55,8 +55,9 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
         : groupFilter
           ? allowedGroups.filter((group) => group.group_name === groupFilter && (!schoolFilter || groupSchool.get(group.id) === rawSchools.find((school) => school.name === schoolFilter)?.id)).map((group) => group.id)
           : [];
-      const scopes: Scope[] = selectedGroupIds.length
-        ? allowedGroups.filter((group) => selectedGroupIds.includes(group.id)).map((group) => ({ id: group.id, schoolId: groupSchool.get(group.id) as string, name: `${schoolNames.get(groupSchool.get(group.id)) || "School/Partner"} · ${group.group_name}`, groups: 1, groupIds: new Set([group.id]) }))
+      const isGroupScoped = selectedGroupIds.length > 0 || requestedGroupIds.length > 0;
+      const scopes: Scope[] = isGroupScoped
+        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => ({ id: group.id, schoolId: groupSchool.get(group.id) as string, name: schoolNames.get(groupSchool.get(group.id)) || "School/Partner", groups: 1, groupIds: new Set([group.id]) }))
         : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id && (!groupFilter || group.group_name === groupFilter)); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
       const { data: metrics, error: metricsError } = await supabase.rpc("dashboard_metrics", {
         p_academic_year_id: years.id,
