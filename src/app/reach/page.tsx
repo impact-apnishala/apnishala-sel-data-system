@@ -14,7 +14,7 @@ function Tools({ data, dimension }: { data: SchoolMetric[]; dimension: string })
 
 export default function ReachPage() {
   const { filters, setFilters, groups, facilitatorGroupIds } = useDashboardFilters();
-  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.month, filters.group, facilitatorGroupIds);
+  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, facilitatorGroupIds);
   const shown = isFacilitatorView ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
   const dimension = isFacilitatorView ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
