@@ -34,7 +34,7 @@ export function StudentCsvImport() {
     const file = event.target.files?.[0]; if (!file) return;
     const matrix = parseCsv((await file.text()).replace(/^\uFEFF/, "")); const headers = (matrix.shift() ?? []).map((header) => header.trim().toLowerCase()); const missing = requiredColumns.filter((column) => !headers.includes(column));
     if (missing.length) { setRows([]); setPreview(null); setNotice(`This CSV is missing: ${missing.join(", ")}. Download the template and keep its headers unchanged.`); return; }
-    const parsed = matrix.map((cells) => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])));
+    const parsed = matrix.map((cells) => { const r = Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])); const g = +r.grade; r.division = r.division.trim().toUpperCase(); r.group_name = String(g).padStart(2, "0") + "-" + r.division; return r; });
     if (!parsed.length) { setRows([]); setPreview(null); setNotice("This CSV contains no student rows."); return; }
     if (parsed.length > 1000) { setRows([]); setPreview(null); setNotice("Import no more than 1,000 students at a time."); return; }
     setRows(parsed); setFileName(file.name); setPreview(null); setNotice(`${parsed.length} student row${parsed.length === 1 ? "" : "s"} ready for validation.`);
