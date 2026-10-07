@@ -17,7 +17,7 @@ function ProgressPlaceholder({ data }: { data: SchoolMetric[] }) { return <><div
 export default function EcosystemAssessmentPage() {
   const { filters, setFilters, groups, facilitatorGroupIds } = useDashboardFilters();
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, facilitatorGroupIds);
-  const shown = isFacilitatorView ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
+  const shown = isFacilitatorView || filters.group ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
   const dimension = isFacilitatorView ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
   return <AppShell title="Ecosystem & Assessment" description="Live engagement, co-facilitation and assessment completion.">
