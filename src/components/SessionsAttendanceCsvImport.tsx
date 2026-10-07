@@ -61,6 +61,19 @@ async function readCsv(file: File, requiredColumns: string[]) {
   return rows;
 }
 
+function downloadSessionsAttendanceErrorLog(fileName: string, sessions: ImportRow[], attendance: ImportRow[], errors: Array<ImportError & { type: string }>) {
+  const sourceColumns = [...new Set([...sessions, ...attendance].flatMap((row) => Object.keys(row)))];
+  const quote = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const output: Record<string, unknown>[] = errors.map((error) => {
+    const source = error.type === "Session" ? sessions : attendance;
+    return { file_type: error.type, error_row: error.row ?? "", error_details: error.errors.join(" | "), ...(typeof error.row === "number" ? source[error.row - 2] ?? {} : {}) };
+  });
+  const csv = [["file_type", "error_row", "error_details", ...sourceColumns].map(quote).join(","), ...output.map((row) => [row.file_type, row.error_row, row.error_details, ...sourceColumns.map((column) => row[column] ?? "")].map(quote).join(","))].join("\n");
+  const safeName = fileName.replace(/\.csv$/i, "").replaceAll(/[^a-z0-9]+/gi, "-").replaceAll(/^-|-$/g, "").toLowerCase() || "sessions-attendance";
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const link = document.createElement("a");
+  link.href = url; link.download = `apni-shala-${safeName}-error-log.csv`; link.click(); URL.revokeObjectURL(url);
+}
+
 export function SessionsAttendanceCsvImport() {
   const sessionsInputRef = useRef<HTMLInputElement>(null);
   const attendanceInputRef = useRef<HTMLInputElement>(null);
@@ -137,6 +150,6 @@ export function SessionsAttendanceCsvImport() {
     <button className="primary-button" type="button" disabled={!!busy || !sessions.length || !attendance.length} onClick={() => void validate()}>{busy === "validating" ? "Validating…" : "Validate both CSVs"}</button>
     {preview?.valid && <button className="primary-button import-confirm" type="button" disabled={!!busy} onClick={() => void importRows()}>{busy === "importing" ? "Importing…" : `Import ${preview.summary.sessions_total} sessions & ${preview.summary.attendance_total} attendance rows`}</button>}
     {notice && <div className="manager-notice" role="status">{notice}</div>}
-    {errors.length > 0 && <div className="import-errors"><h3>Rows to correct</h3><div className="import-error-head"><span>File / Row</span><span>Record</span><span>Issues</span></div>{errors.slice(0, 100).map((error, index) => <div className="import-error-row" key={`${error.type}-${error.row}-${error.record}-${index}`}><span>{error.type} {error.row ?? "check"}</span><span>{error.record || "Unknown record"}</span><span>{error.errors.join(" ")}</span></div>)}{errors.length > 100 && <p>Showing the first 100 rows with errors.</p>}</div>}
+    {errors.length > 0 && <div className="import-errors"><h3>Rows to correct</h3><button className="secondary-button" type="button" onClick={() => downloadSessionsAttendanceErrorLog(`${sessionsFileName || "sessions"}-${attendanceFileName || "attendance"}`, sessions, attendance, errors)}>Download detailed error log</button><div className="import-error-head"><span>File / Row</span><span>Record</span><span>Issues</span></div>{errors.slice(0, 100).map((error, index) => <div className="import-error-row" key={`${error.type}-${error.row}-${error.record}-${index}`}><span>{error.type} {error.row ?? "check"}</span><span>{error.record || "Unknown record"}</span><span>{error.errors.join(" ")}</span></div>)}{errors.length > 100 && <p>Showing the first 100 rows with errors. The download contains every error.</p>}</div>}
   </section>;
 }
