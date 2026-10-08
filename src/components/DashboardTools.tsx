@@ -5,18 +5,17 @@ import { programmeSchools2026 } from "@/lib/programme-2026";
 
 export type DashboardFiltersValue = { academicYear: string; month: string; school: string; group: string };
 const facilitatorViewKey = "apni-shala-facilitator-view-groups";
+// A new key intentionally clears the former default (current-month) selection.
+const dashboardFiltersKey = "apni-shala-dashboard-filters-v2";
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const defaultFilters = (): DashboardFiltersValue => ({ academicYear: "2026-27", month: months[new Date().getMonth()], school: "", group: "" });
+const defaultFilters = (): DashboardFiltersValue => ({ academicYear: "2026-27", month: "", school: "", group: "" });
 
 function normaliseFilters(candidate: Partial<DashboardFiltersValue> | null | undefined): DashboardFiltersValue {
   const defaults = defaultFilters();
   return {
     ...defaults,
     ...candidate,
-    // Older saved browser settings used "All months". Completion cards are
-    // monthly measures, so retain a real month rather than mixing a year-long
-    // numerator with a one-month planned denominator.
-    month: candidate?.month && months.includes(candidate.month) ? candidate.month : defaults.month,
+    month: candidate?.month && months.includes(candidate.month) ? candidate.month : "",
   };
 }
 
@@ -36,17 +35,17 @@ export function useDashboardFilters() {
   const [filters, setFiltersState] = useState<DashboardFiltersValue>(() => defaultFilters());
   const [facilitatorGroupIds, setFacilitatorGroupIds] = useState<string[]>([]);
   useEffect(() => {
-    const stored = window.sessionStorage.getItem("apni-shala-dashboard-filters");
+    const stored = window.sessionStorage.getItem(dashboardFiltersKey);
     if (stored) {
       try { setFiltersState(normaliseFilters(JSON.parse(stored))); }
-      catch { window.sessionStorage.removeItem("apni-shala-dashboard-filters"); }
+      catch { window.sessionStorage.removeItem(dashboardFiltersKey); }
     }
     const sync = () => setFacilitatorGroupIds(selectedFacilitatorGroups());
     sync();
     window.addEventListener("apni-shala-facilitator-view-change", sync);
     return () => window.removeEventListener("apni-shala-facilitator-view-change", sync);
   }, []);
-  const setFilters = (next: DashboardFiltersValue) => { setFiltersState(next); window.sessionStorage.setItem("apni-shala-dashboard-filters", JSON.stringify(next)); };
+  const setFilters = (next: DashboardFiltersValue) => { setFiltersState(next); window.sessionStorage.setItem(dashboardFiltersKey, JSON.stringify(next)); };
   const groups = useMemo(() => filters.school ? groupOptions(filters.school) : [], [filters.school]);
   return { filters, setFilters, groups, facilitatorGroupIds };
 }
@@ -58,7 +57,7 @@ export function DashboardFilters({ value, onChange, groups, facilitatorGroupIds 
   return <>
     <div className="filters" aria-label="Dashboard filters">
       <label>Academic year<select value={value.academicYear} onChange={(event) => set("academicYear", event.target.value)}><option>2026-27</option></select></label>
-      <label>Month<select value={value.month} onChange={(event) => set("month", event.target.value)}>{months.map((month) => <option key={month}>{month}</option>)}</select></label>
+      <label>Month<select value={value.month} onChange={(event) => set("month", event.target.value)}><option value="">All Months</option>{months.map((month) => <option key={month}>{month}</option>)}</select></label>
       <label>School/Partner<select disabled={facilitatorMode} value={value.school} onChange={(event) => set("school", event.target.value)}><option value="">All Schools/Partners</option>{programmeSchools2026.map((school) => <option key={school.name} value={school.name}>{school.name}</option>)}</select></label>
       <label>Group<select disabled={!value.school || facilitatorMode} value={value.group} onChange={(event) => set("group", event.target.value)}><option value="">{facilitatorMode ? "Selected in Facilitator View" : value.school ? "All Groups" : "Select a School/Partner first"}</option>{groups.map((group) => <option key={group}>{group}</option>)}</select></label>
       <button className="secondary-button filter-reset" type="button" onClick={() => onChange(defaultFilters())}>Reset filters</button>
