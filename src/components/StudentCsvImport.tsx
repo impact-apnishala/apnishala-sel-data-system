@@ -22,6 +22,16 @@ function parseCsv(text: string) {
   row.push(cell.trim()); if (row.some(Boolean)) matrix.push(row); return matrix;
 }
 
+// A group is structurally defined by Grade + Division. Canonicalise its display
+// value before validation so spreadsheet variations such as "9 - b1" resolve
+// to the configured "09-B1" group.
+function normalisePlacement(row: ImportRow): ImportRow {
+  const grade = Number(row.grade?.trim());
+  const division = (row.division ?? "").trim().toUpperCase().replace(/\s+/g, "");
+  if (!Number.isInteger(grade) || grade < 1 || grade > 10 || !division) return row;
+  return { ...row, grade: String(grade), division, group_name: `${String(grade).padStart(2, "0")}-${division}` };
+}
+
 function downloadTemplate() {
   const text = [requiredColumns.join(","), "GMM-03-2026-001,Shlok Masurkar,Male,GMM,03,A0,03-A0,2026-27,2026-06-01,,Active"].join("\n");
   const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })); const link = document.createElement("a");
@@ -48,7 +58,7 @@ export function StudentCsvImport() {
     const file = event.target.files?.[0]; if (!file) return;
     const matrix = parseCsv((await file.text()).replace(/^\uFEFF/, "")); const headers = (matrix.shift() ?? []).map((header) => header.trim().toLowerCase()); const missing = requiredColumns.filter((column) => !headers.includes(column));
     if (missing.length) { setRows([]); setPreview(null); setNotice(`This CSV is missing: ${missing.join(", ")}. Download the template and keep its headers unchanged.`); return; }
-    const parsed = matrix.map((cells) => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])));
+    const parsed = matrix.map((cells) => normalisePlacement(Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""]))));
     if (!parsed.length) { setRows([]); setPreview(null); setNotice("This CSV contains no student rows."); return; }
     if (parsed.length > 1000) { setRows([]); setPreview(null); setNotice("Import no more than 1,000 students at a time."); return; }
     setRows(parsed); setFileName(file.name); setPreview(null); setNotice(`${parsed.length} student row${parsed.length === 1 ? "" : "s"} ready for validation.`);

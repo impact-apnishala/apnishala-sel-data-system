@@ -20,6 +20,7 @@ type DatabaseMetric = {
   caregiver_engagements: number; caregiver_present: number; cofacilitated_sessions: number;
   assessments: Record<string, number>;
 };
+type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
 
 export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = "All months", schoolFilter = "", groupFilter = "", facilitatorGroupIds: string[] = []) {
   const access = useProgrammeAccess();
@@ -37,19 +38,15 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
       const today = new Date(); const monthIndex = months.indexOf(monthFilter);
       if (monthIndex >= 0) today.setMonth(monthIndex);
       const metricMonth = monthIndex >= 0 ? monthKey(today) : null;
-      const [{ data: schools }, { data: groups }, { data: years }] = await Promise.all([
-        supabase.from("schools_partners").select("id,name").eq("status", "active").order("name"),
-        supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id)").eq("status", "active"),
-        supabase.from("academic_years").select("id,label").eq("label", academicYear).eq("status", "active").maybeSingle(),
-      ]);
+      const { data: directory, error: directoryError } = await supabase.rpc("dashboard_directory", { p_academic_year_label: academicYear });
       if (!active) return;
-      if (!years?.id) { setData([]); setLoading(false); return; }
-      const rawGroups = (groups ?? []) as any[]; const rawSchools = (schools ?? []) as any[];
-      const permittedSchools = access.roleCode && !access.isOrgWide ? new Set(access.schoolIds) : null;
-      const groupSchool = new Map(rawGroups.map((row) => [row.id, first(row.school_grade_divisions)?.school_partner_id]));
+      if (directoryError || !directory?.academic_year_id) { console.error("Could not load dashboard directory", directoryError); setData([]); setLoading(false); return; }
+      const resolvedDirectory = directory as DashboardDirectory;
+      const rawGroups = resolvedDirectory.groups ?? []; const rawSchools = resolvedDirectory.schools ?? [];
+      const groupSchool = new Map(rawGroups.map((row) => [row.id, row.school_id]));
       const schoolNames = new Map(rawSchools.map((school) => [school.id, school.name]));
-      const validSchools = rawSchools.filter((school) => (!permittedSchools || permittedSchools.has(school.id)) && (!schoolFilter || school.name === schoolFilter));
-      const allowedGroups = rawGroups.filter((group) => (!access.roleCode || access.isOrgWide || !access.groupIds.length || access.groupIds.includes(group.id)) && Boolean(groupSchool.get(group.id)));
+      const validSchools = rawSchools.filter((school) => !schoolFilter || school.name === schoolFilter);
+      const allowedGroups = rawGroups.filter((group) => Boolean(groupSchool.get(group.id)));
       const requestedGroupIds = selectedGroupIds.length
         ? selectedGroupIds
         : groupFilter
@@ -57,10 +54,10 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
           : [];
       const isGroupScoped = selectedGroupIds.length > 0 || requestedGroupIds.length > 0;
       const scopes: Scope[] = isGroupScoped
-        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => ({ id: group.id, schoolId: groupSchool.get(group.id) as string, name: schoolNames.get(groupSchool.get(group.id)) || "School/Partner", groups: 1, groupIds: new Set([group.id]) }))
+        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: schoolNames.get(schoolId) || "School/Partner", groups: 1, groupIds: new Set([group.id]) }; })
         : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id && (!groupFilter || group.group_name === groupFilter)); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
       const { data: metrics, error: metricsError } = await supabase.rpc("dashboard_metrics", {
-        p_academic_year_id: years.id,
+        p_academic_year_id: resolvedDirectory.academic_year_id,
         p_month: metricMonth ? `${metricMonth}-01` : null,
         p_school_id: rawSchools.find((school) => school.name === schoolFilter)?.id ?? null,
         p_group_ids: requestedGroupIds.length ? requestedGroupIds : null,

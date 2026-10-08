@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AttendanceEntry } from "@/components/AttendanceEntry";
+import { AttendanceEntry } from "@/components/AttendanceEntry"; import { StudentManagerEntry } from "@/components/StudentManagerEntry";
 import { DashboardEntry } from "@/components/DashboardEntry";
 import { ChartContext, DashboardFilters, useDashboardFilters } from "@/components/DashboardTools";
 import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgrammeMetrics";
@@ -15,7 +15,7 @@ function Tools({ data, dimension }: { data: SchoolMetric[]; dimension: string })
 export default function ReachPage() {
   const { filters, setFilters, groups, facilitatorGroupIds } = useDashboardFilters();
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, facilitatorGroupIds);
-  const shown = isFacilitatorView ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
+  const shown = isFacilitatorView || filters.group ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
   const dimension = isFacilitatorView ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
   const average = (field: keyof SchoolMetric) => shown.length ? Math.round(total(field) / shown.length) : 0;
@@ -25,7 +25,7 @@ export default function ReachPage() {
     {isFacilitatorView && <p className="facilitator-view-note">Facilitator View is active. Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid"><Card number={String(schoolCount)} label="Schools/Partners in view" /><Card number={String(total("groups"))} label="Active groups" /><Card number={String(total("students"))} label="Active students" /><Card number={`${average("attendanceRate")}%`} label="Average attendance" /></section>
-      <section className="dashboard-grid"><article className="panel"><p className="eyebrow">1.1 · KQ 01</p><h2>Students by {dimension}</h2><Bars data={shown} field="students" /><Tools data={shown} dimension={dimension} /></article><article className="panel"><p className="eyebrow">1.2 · KQ 01</p><h2>Groups by {dimension}</h2><Bars data={shown} field="groups" /><Tools data={shown} dimension={dimension} /></article><article className="panel wide"><p className="eyebrow">1.3 · KQ 02</p><h2>Session completion this month by {dimension}</h2><p>Completed sessions ÷ four planned weekly sessions per active group.</p><VerticalBars data={shown} field="sessionCompletion" /><Tools data={shown} dimension={dimension} /></article></section>
+      <section className="dashboard-grid"><article className="panel"><div className="panel-heading"><div><p className="eyebrow">1.1 · KQ 01</p><h2>Students by {dimension}</h2></div><StudentManagerEntry /></div><Bars data={shown} field="students" /><Tools data={shown} dimension={dimension} /></article><article className="panel"><p className="eyebrow">1.2 · KQ 01</p><h2>Groups by {dimension}</h2><Bars data={shown} field="groups" /><Tools data={shown} dimension={dimension} /></article><article className="panel wide"><p className="eyebrow">1.3 · KQ 02</p><h2>Session completion this month by {dimension}</h2><p>Completed sessions ÷ four planned weekly sessions per active group.</p><VerticalBars data={shown} field="sessionCompletion" /><Tools data={shown} dimension={dimension} /></article></section>
       <section className="dashboard-grid"><article className="panel wide"><div className="panel-heading"><div><p className="eyebrow">1.4 · KQ 03</p><h2>Average session attendance by {dimension}</h2><p>Present ÷ present and absent attendance records this month.</p></div><AttendanceEntry /></div><VerticalBars data={shown} field="attendanceRate" /><Tools data={shown} dimension={dimension} /></article></section>
       <section className="dashboard-grid"><article className="panel"><div className="panel-heading"><div><p className="eyebrow">1.5 · KQ 04</p><h2>1:1 conversations completed by {dimension}</h2></div><DashboardEntry kind="conversation" /></div><Bars data={shown} field="oneToOneCompletion" suffix="%" /><Tools data={shown} dimension={dimension} /></article><article className="panel"><p className="eyebrow">1.6 · KQ 04</p><h2>Classroom conversations completed by {dimension}</h2><Bars data={shown} field="classroomCompletion" suffix="%" /><Tools data={shown} dimension={dimension} /></article></section>
     </>}
