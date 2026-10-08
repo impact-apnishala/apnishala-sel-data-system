@@ -22,7 +22,7 @@ type DatabaseMetric = {
 };
 type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
 
-export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = "All months", schoolFilter = "", groupFilter = "", facilitatorGroupIds: string[] = []) {
+export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = months[new Date().getMonth()], schoolFilter = "", groupFilter = "", facilitatorGroupIds: string[] = []) {
   const access = useProgrammeAccess();
   const [data, setData] = useState<SchoolMetric[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,8 +36,10 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
     void (async () => {
       setLoading(true);
       const today = new Date(); const monthIndex = months.indexOf(monthFilter);
+      // A stale browser value such as "All months" must not make a monthly
+      // completion metric use every session in the academic year.
       if (monthIndex >= 0) today.setMonth(monthIndex);
-      const metricMonth = monthIndex >= 0 ? monthKey(today) : null;
+      const metricMonth = monthKey(today);
       const { data: directory, error: directoryError } = await supabase.rpc("dashboard_directory", { p_academic_year_label: academicYear });
       if (!active) return;
       if (directoryError || !directory?.academic_year_id) { console.error("Could not load dashboard directory", directoryError); setData([]); setLoading(false); return; }
@@ -58,7 +60,7 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
         : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id && (!groupFilter || group.group_name === groupFilter)); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
       const { data: metrics, error: metricsError } = await supabase.rpc("dashboard_metrics", {
         p_academic_year_id: resolvedDirectory.academic_year_id,
-        p_month: metricMonth ? `${metricMonth}-01` : null,
+        p_month: `${metricMonth}-01`,
         p_school_id: rawSchools.find((school) => school.name === schoolFilter)?.id ?? null,
         p_group_ids: requestedGroupIds.length ? requestedGroupIds : null,
       });
