@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { AdminManager } from "@/components/AdminManager";
+import { DuplicateChecker } from "@/components/DuplicateChecker";
 import { ExportDataManager } from "@/components/ExportDataManager";
 import { ImportsManager } from "@/components/ImportsManager";
 import { StudentCsvImport } from "@/components/StudentCsvImport";
@@ -12,6 +13,7 @@ const details: Record<string, { title: string; description: string; action: stri
   "import-students": { title: "Import Students", description: "Validate a CSV and create student and enrolment records together.", action: "Import Students CSV" },
   "import-sessions-attendance": { title: "Import Sessions & Attendance", description: "Validate linked CSVs and save sessions with their attendance records together.", action: "Import Sessions & Attendance" },
   imports: { title: "Bulk Import", description: "Validate CSV templates before securely importing programme data.", action: "Choose an Import" },
+  "duplicate-checker": { title: "Duplicate Checker", description: "Review potential duplicate student records.", action: "Check students" },
   educators: { title: "Educators", description: "Maintain educator profiles and their linked Schools/Partners and Groups.", action: "Add Educator" },
   "staff-users": { title: "Staff & Users", description: "Set programme roles, application access, School/Partner scope and Group scope.", action: "Add Staff/User" },
   "academic-years": { title: "Academic Years", description: "Set academic years, two terms, programme calendar and planned targets.", action: "Add Academic Year" },
@@ -21,5 +23,5 @@ const details: Record<string, { title: string; description: string; action: stri
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = details[section] ?? { title: "Admin", description: "This management area is not available.", action: "Back to Admin" };
-  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportDataManager /> : section === "import-students" ? <StudentCsvImport /> : section === "import-sessions-attendance" ? <SessionsAttendanceCsvImport /> : section === "imports" ? <ImportsManager /> : <AdminManager section={section} />}</AppShell>;
+  return <AppShell title={item.title} description={item.description}>{section === "export-data" ? <ExportDataManager /> : section === "import-students" ? <StudentCsvImport /> : section === "import-sessions-attendance" ? <SessionsAttendanceCsvImport /> : section === "imports" ? <ImportsManager /> : section === "duplicate-checker" ? <DuplicateChecker /> : <AdminManager section={section} />}</AppShell>;
 }
