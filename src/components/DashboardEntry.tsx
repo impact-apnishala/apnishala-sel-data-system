@@ -59,7 +59,7 @@ function ConversationEntry() {
   useEffect(() => {
     if (mode !== "one-to-one") return;
     const supabase = getSupabaseClient(); if (!supabase) return;
-    const query = groupId ? supabase.from("student_enrolments").select("id, students!inner(name, student_uid, status)").eq("group_id", groupId).eq("status", "active") : Promise.resolve({ data: [], error: null });
+    const query = groupId ? supabase.from("student_enrolments").select("id, students!inner(name, student_uid, status)").eq("programme_group_id", groupId).eq("status", "active") : Promise.resolve({ data: [], error: null });
     query.then(({ data, error }) => {
       if (error) { setNotice(`Could not load active students: ${error.message}`); return; }
       const active = ((data ?? []) as EnrolmentRow[]).flatMap((row) => { const student = first(row.students); return student?.status === "active" ? [{ enrolmentId: row.id, name: student.name, uid: student.student_uid }] : []; }).sort((a, b) => a.name.localeCompare(b.name));

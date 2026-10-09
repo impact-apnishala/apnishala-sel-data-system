@@ -53,7 +53,7 @@ export function useDashboardFilters() {
 export function DashboardFilters({ value, onChange, groups, facilitatorGroupIds = [] }: { value: DashboardFiltersValue; onChange: (value: DashboardFiltersValue) => void; groups: string[]; facilitatorGroupIds?: string[] }) {
   const facilitatorMode = facilitatorGroupIds.length > 0;
   function set(key: keyof DashboardFiltersValue, next: string) { onChange({ ...value, [key]: next, ...(key === "school" ? { group: "" } : {}) }); }
-  const active = [value.academicYear, value.month, facilitatorMode ? `Facilitator View: ${facilitatorGroupIds.length} Groups` : value.school || "All Schools/Partners", facilitatorMode ? "Group selection above" : value.group || "All Groups"];
+  const active = [value.academicYear, value.month || "Current quarter", facilitatorMode ? `Facilitator View: ${facilitatorGroupIds.length} Groups` : value.school || "All Schools/Partners", facilitatorMode ? "Group selection above" : value.group || "All Groups"];
   return <>
     <div className="filters" aria-label="Dashboard filters">
       <label>Academic year<select value={value.academicYear} onChange={(event) => set("academicYear", event.target.value)}><option>2026-27</option></select></label>
