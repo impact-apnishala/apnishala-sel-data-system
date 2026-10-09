@@ -16,14 +16,15 @@ const placeholderSupportNeeds = [["01-A0", "Identifying emotions", 48], ["02-A0"
 function ProgressPlaceholder({ data }: { data: SchoolMetric[] }) { return <><div className="progress-legend"><span className="improved">Scores Improved</span><span className="consistent">Consistent</span><span className="regressed">Scores Regressed</span></div><div className="school-stacks fixed-ground">{data.map((school, index) => { const improved = 48 + (index % 4) * 5; const consistent = 31 - (index % 3) * 3; const regressed = 100 - improved - consistent; return <div className="stack-item" key={school.id}><div className="stack-column"><i className="improved" style={{ height: `${improved}%` }} /><i className="consistent" style={{ height: `${consistent}%` }} /><i className="regressed" style={{ height: `${regressed}%` }} /></div><span>{school.name}</span></div>; })}</div></>; }
 
 export default function EcosystemAssessmentPage() {
-  const { filters, setFilters, groups, facilitatorGroupIds } = useDashboardFilters();
-  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, facilitatorGroupIds);
+  const { filters, setFilters, groups, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
+  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, selectedGroups);
   const shown = isFacilitatorView || filters.group ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
   const dimension = isFacilitatorView ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
   return <AppShell title="Ecosystem & Assessment" description="Live engagement, co-facilitation and assessment completion.">
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} />
-    {isFacilitatorView && <p className="facilitator-view-note">Facilitator View is active. School-level engagement records are repeated for the selected Groups within that School/Partner.</p>}
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} School-level engagement records are repeated for the selected Groups within that School/Partner.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid ecosystem-scorecards"><article className="metric"><strong>{total("educatorCompletion")}</strong><span>Educator engagements recorded</span></article><article className="metric"><strong>{total("caregiverCompletion")}</strong><span>Caregiver engagements recorded</span></article><article className="metric"><strong>{Math.round(shown.reduce((sum, row) => sum + Object.values(row.assessment).reduce((a, b) => a + b, 0), 0) / Math.max(1, shown.length * 4))}%</strong><span>SEL assessments completed</span></article></section>
       <section className="dashboard-grid"><Panel id="2.1 · KQ 05" title={`Educator engagements recorded by ${dimension}`} field="educatorCompletion" data={shown} action={<DashboardEntry kind="educator" />} suffix="" dimension={dimension} /><Panel id="2.2 · KQ 06" title={`Educator participation rate by ${dimension}`} field="educatorParticipation" data={shown} dimension={dimension} /></section>

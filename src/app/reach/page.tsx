@@ -15,8 +15,9 @@ function Card({ number, label }: { number: string; label: string }) { return <ar
 function Tools({ data, dimension }: { data: SchoolMetric[]; dimension: string }) { return <ChartContext rowCount={data.length} subject={dimension} />; }
 
 export default function ReachPage() {
-  const { filters, setFilters, groups, facilitatorGroupIds } = useDashboardFilters();
-  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, facilitatorGroupIds);
+  const { filters, setFilters, groups, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
+  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, selectedGroups);
   const shown = isFacilitatorView || filters.group ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
   const dimension = isFacilitatorView ? "Group" : "School/Partner";
   const period = filters.month || "the current quarter";
@@ -24,8 +25,8 @@ export default function ReachPage() {
   const average = (field: keyof SchoolMetric) => shown.length ? Math.round(total(field) / shown.length) : 0;
   const schoolCount = new Set(shown.map((row) => row.schoolId)).size;
   return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion.">
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} />
-    {isFacilitatorView && <p className="facilitator-view-note">Facilitator View is active. Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid"><Card number={String(schoolCount)} label="Schools/Partners in view" /><Card number={String(total("groups"))} label="Active groups" /><Card number={String(total("students"))} label="Active students" /><Card number={`${average("attendanceRate")}%`} label="Average attendance" /></section>
       <section className="dashboard-grid"><article className="panel"><div className="panel-heading"><div><p className="eyebrow">1.1 · KQ 01</p><h2>Students by {dimension}</h2></div><StudentManagerEntry /></div><Bars data={shown} field="students" /><Tools data={shown} dimension={dimension} /></article><article className="panel"><p className="eyebrow">1.2 · KQ 01</p><h2>Groups by {dimension}</h2><Bars data={shown} field="groups" /><Tools data={shown} dimension={dimension} /></article><article className="panel wide"><div className="panel-heading"><div><p className="eyebrow">1.3 · KQ 02</p><h2>{filters.month ? `Sessions completed in ${filters.month}` : `Session completion in ${period}`} by {dimension}</h2><p>{filters.month ? "Number of completed SEL sessions. Select All Months to return to quarterly target completion." : "Completed sessions ÷ School/Partner target submitted for the current quarter."}</p></div><SessionTargetsEntry academicYear={filters.academicYear} /></div><VerticalBars data={shown} field={filters.month ? "completedSessions" : "sessionCompletion"} suffix={filters.month ? "" : "%"} /><Tools data={shown} dimension={dimension} /></article></section>

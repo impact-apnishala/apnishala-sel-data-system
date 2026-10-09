@@ -83,7 +83,9 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
         const metric = metricByScopeId.get(scope.id);
         const studentCount = metric?.students ?? 0;
         const schoolTarget = targetsBySchool.get(scope.schoolId) ?? 0;
-        const target = isGroupScoped ? Math.round(schoolTarget / Math.max(1, groupCountsBySchool.get(scope.schoolId) || 1)) : schoolTarget;
+        // A submitted quarterly target is the planned sessions for one active group.
+        // School/Partner views therefore use that target for every active group.
+        const target = isGroupScoped ? schoolTarget : schoolTarget * Math.max(1, groupCountsBySchool.get(scope.schoolId) || 1);
         const assessment: Record<string, number> = assessmentDefaults(); for (const type of Object.keys(assessment)) assessment[type] = percent(metric?.assessments?.[type] ?? 0, studentCount);
         return { id: scope.id, schoolId: scope.schoolId, name: scope.name, groups: metric?.groups ?? scope.groups, students: studentCount, completedSessions: metric?.completed_sessions ?? 0, sessionTarget: target, sessionCompletion: percent(metric?.completed_sessions ?? 0, target), attendanceRate: percent(metric?.attendance_present ?? 0, (metric?.attendance_present ?? 0) + (metric?.attendance_absent ?? 0)), classroomCompletion: percent(metric?.classroom_conversations ?? 0, metric?.groups ?? scope.groups), oneToOneCompletion: percent(metric?.one_to_one_conversations ?? 0, studentCount * 2), educatorCompletion: metric?.educator_engagements ?? 0, educatorParticipation: percent(metric?.educator_participants ?? 0, metric?.active_educators ?? 0), caregiverCompletion: metric?.caregiver_engagements ?? 0, caregiverParticipation: percent(metric?.caregiver_present ?? 0, studentCount), cofacilitated: metric?.cofacilitated_sessions ?? 0, assessment };
       });
