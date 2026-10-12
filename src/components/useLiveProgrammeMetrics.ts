@@ -61,7 +61,7 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
           : [];
       const isGroupScoped = selectedGroupIds.length > 0 || requestedGroupIds.length > 0;
       const scopes: Scope[] = isGroupScoped
-        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: schoolNames.get(schoolId) || "School/Partner", groups: 1, groupIds: new Set([group.id]) }; })
+        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: group.group_name, groups: 1, groupIds: new Set([group.id]) }; })
         : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id && (!groupFilter || group.group_name === groupFilter)); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
       const [{ data: metrics, error: metricsError }, { data: sessionTargets, error: targetsError }] = await Promise.all([
         supabase.rpc("dashboard_metrics_range", {
