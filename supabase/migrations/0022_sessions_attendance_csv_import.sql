@@ -172,7 +172,7 @@ begin
         select se.id into v_enrolment_id
         from public.student_enrolments se
         join public.students st on st.id = se.student_id
-        where se.group_id = v_group_id and st.student_uid = v_student_uid;
+        where se.programme_group_id = v_group_id and st.student_uid = v_student_uid;
         if v_enrolment_id is null then
           v_errors := array_append(v_errors, 'Student is not enrolled in the Group for the linked session.');
         end if;
@@ -269,7 +269,7 @@ begin
     select s.id, s.group_id into v_session_id, v_group_id from public.sessions s where s.session_uid = v_session_uid;
     select se.id into v_enrolment_id from public.student_enrolments se
       join public.students st on st.id = se.student_id
-      where se.group_id = v_group_id and st.student_uid = upper(btrim(v_row->>'student_uid'));
+      where se.programme_group_id = v_group_id and st.student_uid = upper(btrim(v_row->>'student_uid'));
     insert into public.session_attendance (session_id, student_enrolment_id, attendance_uid, status)
     values (v_session_id, v_enrolment_id, upper(btrim(v_row->>'attendance_uid')), upper(btrim(v_row->>'attendance_status'))::public.attendance_status);
     v_attendance_imported := v_attendance_imported + 1;

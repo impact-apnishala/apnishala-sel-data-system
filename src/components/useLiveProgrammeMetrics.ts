@@ -36,7 +36,9 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
   const [data, setData] = useState<SchoolMetric[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatedAt, setUpdatedAt] = useState("");
-  const selectedGroupIds = facilitatorGroupIds.slice(0, 15);
+  // Facilitator View already enforces its 15-Group limit. The global
+  // Facilitator filter must retain the selected staff member's full scope.
+  const selectedGroupIds = facilitatorGroupIds;
 
   useEffect(() => {
     const supabase = getSupabaseClient();
