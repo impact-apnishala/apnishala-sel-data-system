@@ -10,6 +10,8 @@ export type DashboardFiltersValue = { academicYear: string; months: string[]; sc
 const facilitatorViewKey = "apni-shala-facilitator-view-groups";
 const dashboardFiltersKey = "apni-shala-dashboard-filters-v3";
 export const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const quarterMonthSets = [["June", "July", "August"], ["September", "October", "November"], ["December", "January", "February"], ["March", "April", "May"]] as const;
+export function selectedQuarter(monthSelection: string[]) { const selected = [...new Set(monthSelection)].sort().join("|"); const quarter = quarterMonthSets.findIndex((monthsInQuarter) => [...monthsInQuarter].sort().join("|") === selected); return quarter < 0 ? null : quarter + 1; }
 const defaultFilters = (): DashboardFiltersValue => ({ academicYear: "2026-27", months: [], schools: [], groups: [], facilitator: "" });
 
 function stringList(value: unknown) { return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : typeof value === "string" && value ? [value] : []; }
