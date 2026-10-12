@@ -18,9 +18,9 @@ function ProgressPlaceholder({ data }: { data: SchoolMetric[] }) { return <><div
 export default function EcosystemAssessmentPage() {
   const { filters, setFilters, groups, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
-  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.month, filters.school, filters.group, selectedGroups);
-  const shown = isFacilitatorView || filters.group ? data : filters.school ? data.filter((row) => row.name === filters.school) : data;
-  const dimension = isFacilitatorView ? "Group" : "School/Partner";
+  const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
+  const shown = data;
+  const dimension = isFacilitatorView || filters.groups.length ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
   return <AppShell title="Ecosystem & Assessment" description="Live engagement, co-facilitation and assessment completion.">
     <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
@@ -30,11 +30,11 @@ export default function EcosystemAssessmentPage() {
       <section className="dashboard-grid"><Panel id="2.1 · KQ 05" title={`Educator engagements recorded by ${dimension}`} field="educatorCompletion" data={shown} action={<DashboardEntry kind="educator" />} suffix="" dimension={dimension} /><Panel id="2.2 · KQ 06" title={`Educator participation rate by ${dimension}`} field="educatorParticipation" data={shown} dimension={dimension} /></section>
       <section className="dashboard-grid"><Panel id="2.3 · KQ 07" title={`Caregiver engagements recorded by ${dimension}`} field="caregiverCompletion" data={shown} action={<DashboardEntry kind="caregiver" />} suffix="" dimension={dimension} /><Panel id="2.4 · KQ 08" title={`Caregiver participation rate by ${dimension}`} field="caregiverParticipation" data={shown} dimension={dimension} /></section>
       <section className="dashboard-grid"><Panel id="2.5 · KQ 09" title={`Co-facilitated sessions by ${dimension}`} field="cofacilitated" data={shown} action={<DashboardEntry kind="cofacilitation" />} suffix="" vertical wide dimension={dimension} /><article className="panel wide"><div className="panel-heading"><div><p className="eyebrow">2.6 · KQ 10</p><h2>Assessment completion by {dimension}</h2></div><DashboardEntry kind="assessment" /></div><div className="assessment-heatmap"><div /><b>OBS K–3</b><b>OBS 4–10</b><b>SJT</b><b>SR</b>{shown.flatMap((scope) => [<span key={`${scope.id}-label`}>{scope.name}</span>, ...assessmentTypes.map(([key]) => { const value = scope.assessment[key]; const level = value >= 80 ? "high" : value < 20 ? "low" : "mid"; return <i key={`${scope.id}-${key}`} className={level}>{value}%<small>{level === "high" ? "High" : level === "mid" ? "Partial" : "Low"}</small></i>; })])}</div><Tools data={shown} dimension={dimension} /></article></section>
-      <section className="dashboard-grid"><AssessmentFollowupTables table="pending" academicYear={filters.academicYear} schoolName={filters.school} groupName={filters.group} /></section>
+      <section className="dashboard-grid"><AssessmentFollowupTables table="pending" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} /></section>
       <section className="dashboard-grid"><article className="panel wide"><p className="eyebrow">2.8 · KQ 11</p><h2>SEL competency needing the most support by group</h2><p className="placeholder-note">Illustrative placeholder data — this will use the assessment scoring and bucket-conversion rules once configured.</p><div className="ranked-bars dense">{placeholderSupportNeeds.map(([group, competency, value]) => <div key={group}><span>{group} · {competency}</span><b><i style={{ width: `${value}%` }} /></b><strong>{value}%</strong></div>)}</div></article></section>
-      <section className="dashboard-grid"><AssessmentFollowupTables table="scores" academicYear={filters.academicYear} schoolName={filters.school} groupName={filters.group} /></section>
+      <section className="dashboard-grid"><AssessmentFollowupTables table="scores" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} /></section>
       <section className="dashboard-grid"><article className="panel wide"><p className="eyebrow">2.10 · KQ 12</p><h2>Pre–post SEL progress by {dimension}</h2><p className="placeholder-note">Illustrative placeholder data — live results will appear after the response-to-score conversion rules are supplied.</p><ProgressPlaceholder data={shown} /><Tools data={shown} dimension={dimension} /></article></section>
-      <section className="dashboard-grid"><AssessmentFollowupTables table="progress" academicYear={filters.academicYear} schoolName={filters.school} groupName={filters.group} /></section>
+      <section className="dashboard-grid"><AssessmentFollowupTables table="progress" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} /></section>
     </>}
   </AppShell>;
 }
