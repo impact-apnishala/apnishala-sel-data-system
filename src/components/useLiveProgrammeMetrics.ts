@@ -29,7 +29,7 @@ type DatabaseMetric = {
   caregiver_engagements: number; caregiver_present: number; cofacilitated_sessions: number;
   assessments: Record<string, number>;
 };
-type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
+type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string; assigned_code: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
 
 export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = "", schoolFilter = "", groupFilter = "", facilitatorGroupIds: string[] = []) {
   const access = useProgrammeAccess();
@@ -52,6 +52,7 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
       const rawGroups = resolvedDirectory.groups ?? []; const rawSchools = resolvedDirectory.schools ?? [];
       const groupSchool = new Map(rawGroups.map((row) => [row.id, row.school_id]));
       const schoolNames = new Map(rawSchools.map((school) => [school.id, school.name]));
+      const schoolCodes = new Map(rawSchools.map((school) => [school.id, school.assigned_code]));
       const validSchools = rawSchools.filter((school) => !schoolFilter || school.name === schoolFilter);
       const allowedGroups = rawGroups.filter((group) => Boolean(groupSchool.get(group.id)));
       const requestedGroupIds = selectedGroupIds.length
@@ -61,7 +62,7 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilter = 
           : [];
       const isGroupScoped = selectedGroupIds.length > 0 || requestedGroupIds.length > 0;
       const scopes: Scope[] = isGroupScoped
-        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: group.group_name, groups: 1, groupIds: new Set([group.id]) }; })
+        ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: `${schoolCodes.get(schoolId) || schoolNames.get(schoolId) || "School"} · ${group.group_name}`, groups: 1, groupIds: new Set([group.id]) }; })
         : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id && (!groupFilter || group.group_name === groupFilter)); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
       const [{ data: metrics, error: metricsError }, { data: sessionTargets, error: targetsError }] = await Promise.all([
         supabase.rpc("dashboard_metrics_range", {
