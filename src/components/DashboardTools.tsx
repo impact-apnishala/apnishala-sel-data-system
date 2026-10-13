@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { programmeSchools2026 } from "@/lib/programme-2026";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
@@ -34,7 +34,31 @@ export function useDashboardFilters() {
   return { filters, setFilters, groups, facilitatorGroupIds, facilitators, facilitatorFilterGroupIds };
 }
 
-function MultiSelect({ label, options, value, onChange, disabled = false, allLabel }: { label: string; options: FilterOption[]; value: string[]; onChange: (value: string[]) => void; disabled?: boolean; allLabel: string }) { return <div className="multi-filter"><span>{label}</span><details><summary aria-disabled={disabled}>{selectionLabel(value, options, allLabel)}</summary><div className="multi-filter-menu">{options.map((option) => <label key={option.value}><input type="checkbox" checked={value.includes(option.value)} disabled={disabled} onChange={() => onChange(toggle(value, option.value))} />{option.label}</label>)}{!options.length && <p>No options available.</p>}</div></details></div>; }
+function MultiSelect({ label, options, value, onChange, disabled = false, allLabel }: { label: string; options: FilterOption[]; value: string[]; onChange: (value: string[]) => void; disabled?: boolean; allLabel: string }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeWhenOutside(event: PointerEvent) {
+      const details = detailsRef.current;
+      if (details?.open && event.target instanceof Node && !details.contains(event.target)) details.open = false;
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && detailsRef.current?.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        detailsRef.current.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", closeWhenOutside);
+    document.addEventListener("keydown", closeOnEscape, true);
+    return () => {
+      document.removeEventListener("pointerdown", closeWhenOutside);
+      document.removeEventListener("keydown", closeOnEscape, true);
+    };
+  }, []);
+
+  return <div className="multi-filter"><span>{label}</span><details ref={detailsRef}><summary aria-disabled={disabled}>{selectionLabel(value, options, allLabel)}</summary><div className="multi-filter-menu">{options.map((option) => <label key={option.value}><input type="checkbox" checked={value.includes(option.value)} disabled={disabled} onChange={() => onChange(toggle(value, option.value))} />{option.label}</label>)}{!options.length && <p>No options available.</p>}</div></details></div>;
+}
 
 export function DashboardFilters({ value, onChange, groups, facilitatorGroupIds = [], facilitators = [] }: { value: DashboardFiltersValue; onChange: (value: DashboardFiltersValue) => void; groups: FilterOption[]; facilitatorGroupIds?: string[]; facilitators?: { id: string; name: string }[] }) {
   const access = useProgrammeAccess(); const facilitatorMode = facilitatorGroupIds.length > 0;

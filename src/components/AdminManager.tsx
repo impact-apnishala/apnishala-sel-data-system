@@ -1,7 +1,7 @@
 "use client";
 // Supabase result shapes differ by the selected table; runtime values are validated by the form fields.
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { programmeSchools2026 } from "@/lib/programme-2026";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -34,10 +34,32 @@ const firstRelated = <T,>(value: Related<T>) => Array.isArray(value) ? value[0] 
 function Status({ value }: { value?: string }) { return <span className={`status-pill ${value?.toLowerCase().replaceAll(" ", "-")}`}>{value ?? "Active"}</span>; }
 function CheckboxMultiSelect({ field, value, onChange }: { field: Field; value: string; onChange: (value: string) => void }) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const selected = value.split(",").filter(Boolean);
   const options = (field.options ?? []).map((option) => typeof option === "string" ? { value: option, label: option } : option);
   const toggle = (optionValue: string) => onChange(selected.includes(optionValue) ? selected.filter((item) => item !== optionValue).join(",") : [...selected, optionValue].join(","));
-  return <div className="checkbox-multiselect"><button type="button" className="multiselect-trigger" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>{selected.length ? `${selected.length} selected` : "Select…"}<span>⌄</span></button>{isOpen && <div className="multiselect-menu">{options.length ? options.map((option) => <label key={option.value}><input type="checkbox" checked={selected.includes(option.value)} onChange={() => toggle(option.value)} />{option.label}</label>) : <p>Select a School/Partner first.</p>}<button type="button" className="multiselect-done" onClick={() => setIsOpen(false)}>Done</button></div>}</div>;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function closeWhenOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setIsOpen(false);
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", closeWhenOutside);
+    document.addEventListener("keydown", closeOnEscape, true);
+    return () => {
+      document.removeEventListener("pointerdown", closeWhenOutside);
+      document.removeEventListener("keydown", closeOnEscape, true);
+    };
+  }, [isOpen]);
+
+  return <div className="checkbox-multiselect" ref={menuRef}><button type="button" className="multiselect-trigger" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>{selected.length ? `${selected.length} selected` : "Select…"}<span>⌄</span></button>{isOpen && <div className="multiselect-menu">{options.length ? options.map((option) => <label key={option.value}><input type="checkbox" checked={selected.includes(option.value)} onChange={() => toggle(option.value)} />{option.label}</label>) : <p>Select a School/Partner first.</p>}<button type="button" className="multiselect-done" onClick={() => setIsOpen(false)}>Done</button></div>}</div>;
 }
 
 export function AdminManager({ section }: { section: string }) {
