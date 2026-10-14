@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
-export type SchoolMetric = { id: string; schoolId: string; name: string; groups: number; students: number; sessionCompletion: number; completedSessions: number; sessionTarget: number; attendanceRate: number; classroomCompletion: number; oneToOneCompletion: number; educatorCompletion: number; educatorParticipation: number; caregiverCompletion: number; caregiverParticipation: number; cofacilitated: number; assessment: Record<string, number> };
+export type SchoolMetric = { id: string; schoolId: string; name: string; groups: number; students: number; sessionCompletion: number; completedSessions: number; sessionTarget: number; attendanceRate: number; classroomCompletion: number; oneToOneCompletion: number; educatorCompletion: number; educatorParticipation: number; caregiverCompletion: number; caregiverParticipation: number; cofacilitated: number; assessment: Record<string, number>; assessmentEligible: Record<string, number> };
 type Scope = { id: string; schoolId: string; name: string; groups: number; groupIds: Set<string> };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 const percent = (numerator: number, denominator: number) => denominator ? Math.round((numerator / denominator) * 100) : 0;
@@ -29,6 +29,7 @@ type DatabaseMetric = {
   caregiver_engagements: number; caregiver_present: number; cofacilitated_sessions: number;
   assessments: Record<string, number>;
 };
+type AssessmentCompletionMetric = { id: string; eligible: Record<string, number>; completed: Record<string, number> };
 type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string; assigned_code: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
 
 export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilters: string[] = [], schoolFilters: string[] = [], groupFilters: string[] = [], facilitatorGroupIds: string[] = []) {
@@ -67,17 +68,19 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilters: 
       const scopes: Scope[] = isGroupScoped
         ? allowedGroups.filter((group) => requestedGroupIds.includes(group.id)).map((group) => { const schoolId = groupSchool.get(group.id) as string; return { id: group.id, schoolId, name: `${schoolCodes.get(schoolId) || schoolNames.get(schoolId) || "School"} · ${group.group_name}`, groups: 1, groupIds: new Set([group.id]) }; })
           : validSchools.map((school) => { const schoolGroups = allowedGroups.filter((group) => groupSchool.get(group.id) === school.id); return { id: school.id, schoolId: school.id, name: school.name, groups: schoolGroups.length, groupIds: new Set(schoolGroups.map((group) => group.id)) }; });
-      const [metricResults, targetResult] = await Promise.all([
+      const [metricResults, targetResult, assessmentResult] = await Promise.all([
         Promise.all(periods.map((period) => supabase.rpc("dashboard_metrics_range", { p_academic_year_id: resolvedDirectory.academic_year_id, p_start: period.start, p_end: period.end, p_school_id: schoolFilters.length === 1 ? rawSchools.find((school) => school.name === schoolFilters[0])?.id ?? null : null, p_group_ids: requestedGroupIds.length ? requestedGroupIds : null }))),
         supabase.from("session_targets").select("school_partner_id,target_sessions").eq("academic_year_id", resolvedDirectory.academic_year_id).eq("quarter", periods[0].quarter),
+        supabase.rpc("dashboard_assessment_completion", { p_academic_year_id: resolvedDirectory.academic_year_id, p_school_id: schoolFilters.length === 1 ? rawSchools.find((school) => school.name === schoolFilters[0])?.id ?? null : null, p_group_ids: requestedGroupIds.length ? requestedGroupIds : null }),
       ]);
       if (!active) return;
-      const metricsError = metricResults.find((result) => result.error)?.error; const targetsError = targetResult.error;
-      if (metricsError || targetsError) { console.error("Could not load dashboard metrics", metricsError || targetsError); setData([]); setLoading(false); return; }
+      const metricsError = metricResults.find((result) => result.error)?.error; const targetsError = targetResult.error; const assessmentError = assessmentResult.error;
+      if (metricsError || targetsError || assessmentError) { console.error("Could not load dashboard metrics", metricsError || targetsError || assessmentError); setData([]); setLoading(false); return; }
       const mergedMetrics = new Map<string, DatabaseMetric>();
       for (const result of metricResults) for (const row of (result.data ?? []) as DatabaseMetric[]) { const previous = mergedMetrics.get(row.id); if (!previous) { mergedMetrics.set(row.id, { ...row, assessments: { ...row.assessments } }); continue; } for (const field of ["completed_sessions", "attendance_present", "attendance_absent", "classroom_conversations", "educator_engagements", "educator_participants", "caregiver_engagements", "caregiver_present", "cofacilitated_sessions"] as const) previous[field] += row[field]; previous.active_educators = Math.max(previous.active_educators, row.active_educators); previous.one_to_one_conversations = Math.max(previous.one_to_one_conversations, row.one_to_one_conversations); for (const [type, value] of Object.entries(row.assessments ?? {})) previous.assessments[type] = Math.max(previous.assessments[type] ?? 0, value); }
       const metricRows = [...mergedMetrics.values()];
       const metricByScopeId = new Map(metricRows.map((metric) => [metric.id, metric]));
+      const assessmentByScopeId = new Map(((assessmentResult.data ?? []) as AssessmentCompletionMetric[]).map((metric) => [metric.id, metric]));
       const targetsBySchool = new Map((targetResult.data ?? []).map((target) => [target.school_partner_id, target.target_sessions]));
       const groupCountsBySchool = new Map(rawGroups.reduce((result, row) => result.set(row.school_id, (result.get(row.school_id) || 0) + 1), new Map<string, number>()));
       const results = scopes.map((scope): SchoolMetric => {
@@ -87,8 +90,8 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilters: 
         // A submitted quarterly target is the planned sessions for one active group.
         // School/Partner views therefore use that target for every active group.
         const target = isGroupScoped ? schoolTarget : schoolTarget * Math.max(1, groupCountsBySchool.get(scope.schoolId) || 1);
-        const assessment: Record<string, number> = assessmentDefaults(); for (const type of Object.keys(assessment)) assessment[type] = percent(metric?.assessments?.[type] ?? 0, studentCount);
-        return { id: scope.id, schoolId: scope.schoolId, name: scope.name, groups: metric?.groups ?? scope.groups, students: studentCount, completedSessions: metric?.completed_sessions ?? 0, sessionTarget: target, sessionCompletion: percent(metric?.completed_sessions ?? 0, target), attendanceRate: percent(metric?.attendance_present ?? 0, (metric?.attendance_present ?? 0) + (metric?.attendance_absent ?? 0)), classroomCompletion: percent(metric?.classroom_conversations ?? 0, metric?.groups ?? scope.groups), oneToOneCompletion: percent(metric?.one_to_one_conversations ?? 0, studentCount * 2), educatorCompletion: metric?.educator_engagements ?? 0, educatorParticipation: percent(metric?.educator_participants ?? 0, metric?.active_educators ?? 0), caregiverCompletion: metric?.caregiver_engagements ?? 0, caregiverParticipation: percent(metric?.caregiver_present ?? 0, studentCount), cofacilitated: metric?.cofacilitated_sessions ?? 0, assessment };
+        const assessmentMetric = assessmentByScopeId.get(scope.id); const assessment: Record<string, number> = assessmentDefaults(); const assessmentEligible: Record<string, number> = assessmentDefaults(); for (const type of Object.keys(assessment)) { assessmentEligible[type] = assessmentMetric?.eligible?.[type] ?? 0; assessment[type] = percent(assessmentMetric?.completed?.[type] ?? 0, assessmentEligible[type]); }
+        return { id: scope.id, schoolId: scope.schoolId, name: scope.name, groups: metric?.groups ?? scope.groups, students: studentCount, completedSessions: metric?.completed_sessions ?? 0, sessionTarget: target, sessionCompletion: percent(metric?.completed_sessions ?? 0, target), attendanceRate: percent(metric?.attendance_present ?? 0, (metric?.attendance_present ?? 0) + (metric?.attendance_absent ?? 0)), classroomCompletion: percent(metric?.classroom_conversations ?? 0, metric?.groups ?? scope.groups), oneToOneCompletion: percent(metric?.one_to_one_conversations ?? 0, studentCount * 2), educatorCompletion: metric?.educator_engagements ?? 0, educatorParticipation: percent(metric?.educator_participants ?? 0, metric?.active_educators ?? 0), caregiverCompletion: metric?.caregiver_engagements ?? 0, caregiverParticipation: percent(metric?.caregiver_present ?? 0, studentCount), cofacilitated: metric?.cofacilitated_sessions ?? 0, assessment, assessmentEligible };
       });
       setData(results); setUpdatedAt(`${periods.map((period) => period.label).join(", ")} · ${new Date().toLocaleString("en-GB")}`); setLoading(false);
     })();

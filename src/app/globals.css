@@ -45,3 +45,4 @@
    This prevents a fifteenth (or later) Group/School from wrapping into a
    second plotting area beneath the shared baseline. */
 @media (min-width:621px){.vertical-bars.fixed-ground,.school-stacks.fixed-ground{grid-template-columns:repeat(var(--chart-columns,14),minmax(0,1fr))}}
+.assessment-heatmap .none{background:#e4e4e1;color:#5d5d5b;border-color:#c4c4c0}
