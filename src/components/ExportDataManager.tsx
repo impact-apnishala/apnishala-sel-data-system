@@ -7,6 +7,15 @@ import { getSupabaseClient } from "@/lib/supabase";
 type Option = { id: string; name: string };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 const download = (rows: Record<string, unknown>[], filename: string) => { const headers = [...new Set(rows.flatMap((row) => Object.keys(row)))]; const escape = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`; const csv = [headers.map(escape).join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n"); const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = filename; link.click(); URL.revokeObjectURL(url); };
+const fetchAllPages = async <T,>(fetchPage: (from: number, to: number) => Promise<{ data: T[] | null; error: { message: string } | null }>) => {
+  const records: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await fetchPage(from, from + 999);
+    if (error) return { data: records, error };
+    records.push(...(data ?? []));
+    if ((data ?? []).length < 1000) return { data: records, error: null };
+  }
+};
 
 export function ExportDataManager() {
   const [startDate, setStartDate] = useState(""); const [endDate, setEndDate] = useState(""); const [dataType, setDataType] = useState(""); const [assessmentType, setAssessmentType] = useState(""); const [school, setSchool] = useState(""); const [group, setGroup] = useState(""); const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Option[]>([]); const [deidentified, setDeidentified] = useState(false); const [notice, setNotice] = useState("");
@@ -37,7 +46,15 @@ export function ExportDataManager() {
         return [{ data_type: "Enrollment", school_partner: first(structure?.schools_partners)?.name, academic_group: academicGroup?.group_name, programme_group: programmeGroup?.group_name, academic_year: first(row.academic_years)?.label, joining_date: student?.joining_date, leaving_date: student?.leaving_date, enrolment_status: row.status, student_uid: deidentified ? "" : student?.student_uid, student_name: deidentified ? "" : student?.name, gender: student?.gender }];
       });
     }
-    if (dataType === "attendance") { let query: any = supabase.from("session_attendance").select("attendance_uid,status,sessions!inner(session_uid,session_date,groups!inner(id,group_name,school_grade_divisions!inner(school_partner_id,schools_partners!inner(name)))),student_enrolments!inner(students!inner(student_uid,name))").gte("sessions.session_date", startDate).lte("sessions.session_date", endDate); const { data, error } = await query; if (error) { setNotice(`Could not export attendance data: ${error.message}`); return; } rows = (data ?? []).flatMap((row: any) => { const session = first(row.sessions); const groupRow = first(session?.groups); const structure = first(groupRow?.school_grade_divisions); if ((group && groupRow?.id !== group) || (school && structure?.school_partner_id !== school)) return []; const student = first(first(row.student_enrolments)?.students); return [{ data_type: "Attendance", attendance_uid: row.attendance_uid, session_uid: session?.session_uid, session_date: session?.session_date, school_partner: first(structure?.schools_partners)?.name, programme_group: groupRow?.group_name, attendance_status: row.status, student_uid: deidentified ? "" : student?.student_uid, student_name: deidentified ? "" : student?.name }]; }); }
+    if (dataType === "attendance") {
+      const { data, error } = await fetchAllPages<any>((from, to) => {
+        let query: any = supabase.from("session_attendance").select("id,attendance_uid,status,sessions!inner(session_uid,session_date,groups!inner(id,group_name,school_grade_divisions!inner(school_partner_id,schools_partners!inner(name)))),student_enrolments!inner(students!inner(student_uid,name))").gte("sessions.session_date", startDate).lte("sessions.session_date", endDate).order("id").range(from, to);
+        if (group) query = query.eq("sessions.group_id", group);
+        return query;
+      });
+      if (error) { setNotice(`Could not export attendance data: ${error.message}`); return; }
+      rows = (data ?? []).flatMap((row: any) => { const session = first(row.sessions); const groupRow = first(session?.groups); const structure = first(groupRow?.school_grade_divisions); if ((group && groupRow?.id !== group) || (school && structure?.school_partner_id !== school)) return []; const student = first(first(row.student_enrolments)?.students); return [{ data_type: "Attendance", attendance_uid: row.attendance_uid, session_uid: session?.session_uid, session_date: session?.session_date, school_partner: first(structure?.schools_partners)?.name, programme_group: groupRow?.group_name, attendance_status: row.status, student_uid: deidentified ? "" : student?.student_uid, student_name: deidentified ? "" : student?.name }]; });
+    }
     if (dataType === "assessment") { let query: any = supabase.from("assessment_records").select("assessment_type,assessment_stage,assessment_date,item_responses,groups!inner(id,group_name,school_grade_divisions!inner(school_partner_id,schools_partners!inner(name))),student_enrolments!inner(students!inner(student_uid,name))").gte("assessment_date", startDate).lte("assessment_date", endDate).eq("assessment_type", assessmentType); if (group) query = query.eq("group_id", group); const { data, error } = await query; if (error) { setNotice(`Could not export assessment data: ${error.message}`); return; } rows = (data ?? []).flatMap((row: any) => { const groupRow = first(row.groups); const structure = first(groupRow?.school_grade_divisions); if (school && structure?.school_partner_id !== school) return []; const student = first(first(row.student_enrolments)?.students); const responses = row.item_responses || {}; return [{ data_type: "Assessment", assessment_type: row.assessment_type, assessment_stage: row.assessment_stage, assessment_date: row.assessment_date, school_partner: first(structure?.schools_partners)?.name, programme_group: groupRow?.group_name, student_uid: deidentified ? "" : student?.student_uid, student_name: deidentified ? "" : student?.name, ...responses }]; }); }
     if (dataType === "educator_engagement" || dataType === "caregiver_engagement") {
       const table = dataType === "educator_engagement" ? "educator_engagements" : "caregiver_engagements";
