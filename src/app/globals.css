@@ -62,6 +62,13 @@
   }
   .recent-record-table .conversation-actions{grid-column:6;grid-row:1;white-space:nowrap}
 }
+
+/* The six Reach metrics have matching widths; headers wrap instead of widening a column. */
+.reach-summary-table .summary-table-wrap table{table-layout:fixed}
+.reach-summary-table .summary-table-wrap th,.reach-summary-table .summary-table-wrap td{overflow-wrap:anywhere}
+.reach-summary-table .summary-table-wrap th:first-child,.reach-summary-table .summary-table-wrap td:first-child{width:26%}
+.reach-summary-table .summary-table-wrap th:nth-child(n+2),.reach-summary-table .summary-table-wrap td:nth-child(n+2){width:12.333%}
+.reach-summary-table .summary-table-wrap thead th{white-space:normal;line-height:1.25}
 .assessment-heatmap .none{background:#e4e4e1;color:#5d5d5b;border-color:#c4c4c0}
 /* Collapsed navigation retains the brand and primary destinations. */
 .sidebar nav a{display:flex;align-items:center;gap:10px}.sidebar-nav-icon{width:20px;height:20px;display:grid;place-items:center;flex:0 0 20px}.sidebar-nav-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sidebar-collapsed .sidebar{width:76px;padding:24px 9px;overflow:visible;border-right:4px solid var(--yellow);opacity:1;gap:36px}.sidebar-collapsed .brand{padding:0;justify-content:center}.sidebar-collapsed .brand-logo{width:48px;height:48px;box-shadow:2px 2px 0 var(--yellow)}.sidebar-collapsed .brand-logo img{width:44px!important;height:42px!important}.sidebar-collapsed .brand-copy,.sidebar-collapsed .sidebar-nav-label,.sidebar-collapsed .sidebar-bottom{display:none}.sidebar-collapsed .sidebar nav{gap:10px}.sidebar-collapsed .sidebar nav a{width:56px;height:48px;justify-content:center;padding:0;border:1px solid transparent}.sidebar-collapsed .sidebar nav a:hover{border-color:var(--yellow)}.sidebar-collapsed .sidebar-nav-icon{width:24px;height:24px}.sidebar-collapsed .sidebar-nav-icon svg{width:22px;height:22px}.sidebar-collapsed .sidebar-toggle{left:65px;border-radius:0 4px 4px 0}@media(max-width:620px){.sidebar-collapsed .sidebar{width:auto;padding:15px;gap:15px;border-right:0;border-bottom:6px solid var(--yellow)}.sidebar-collapsed .brand-copy,.sidebar-collapsed .sidebar-nav-label,.sidebar-collapsed .sidebar-bottom{display:block}.sidebar-collapsed .sidebar nav a{width:auto;height:auto;justify-content:flex-start;padding:12px 13px}.sidebar-collapsed .brand-logo{width:66px;height:62px}.sidebar-collapsed .brand-logo img{width:58px!important;height:55px!important}}
