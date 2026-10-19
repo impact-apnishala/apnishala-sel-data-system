@@ -10,7 +10,7 @@ import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgr
 function Card({ number, label }: { number: string; label: string }) { return <article className="metric"><strong>{number}</strong><span>{label}</span></article>; }
 
 export default function ReachPage() {
-  const { filters, setFilters, groups, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const { filters, setFilters, groups, schools, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
@@ -27,7 +27,7 @@ export default function ReachPage() {
 
   return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion.">
     <div className="reach-page-actions"><ReachAddRecordMenu academicYear={filters.academicYear} /></div>
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid reach-scorecards">
