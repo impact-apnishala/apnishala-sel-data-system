@@ -10,13 +10,15 @@ import { FacilitatorViewButton } from "@/components/FacilitatorViewButton";
 
 const navigation = [
   { href: "/reach", label: "Reach & Attendance", icon: "reach" },
-  { href: "/ecosystem-and-assessment", label: "Ecosystem & Assessment", icon: "ecosystem" },
+  { href: "/ecosystem", label: "Ecosystem", icon: "ecosystem" },
+  { href: "/assessments", label: "Assessments", icon: "assessment" },
   { href: "/admin", label: "Admin", icon: "admin" },
 ];
 
 function NavigationIcon({ name }: { name: string }) {
   if (name === "reach") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-8M22 19V8" /></svg>;
   if (name === "ecosystem") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8" /></svg>;
+  if (name === "assessment") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h4" /><path d="m15 16 1.5 1.5L20 14" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5" /></svg>;
 }
 

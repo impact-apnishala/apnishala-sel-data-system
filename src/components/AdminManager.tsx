@@ -98,6 +98,8 @@ export function AdminManager({ section }: { section: string }) {
           email: educator.email ?? "",
           designation: educator.designation ?? "",
           school: educator.school_partner_id,
+          schoolName: school,
+          groupNames: linkedGroups.join(", ") || "—",
           groups: (educatorGroupRows ?? []).filter((link) => link.educator_id === educator.id).map((link) => link.group_id).join(",")
         };
       });
