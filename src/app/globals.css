@@ -94,6 +94,7 @@
 .ecosystem-summary-table .summary-table-wrap th,.ecosystem-summary-table .summary-table-wrap td{width:25%;overflow-wrap:anywhere}
 .ecosystem-summary-table .summary-table-wrap thead th{white-space:normal;line-height:1.25}
 .assessment-heatmap .none{background:#e4e4e1;color:#5d5d5b;border-color:#c4c4c0}
+.competency-heatmap{grid-template-columns:minmax(210px,1.6fr) repeat(5,minmax(100px,1fr))}.competency-heatmap b{white-space:normal;line-height:1.15}
 /* Collapsed navigation retains the brand and primary destinations. */
 .sidebar-toggle{z-index:15}.modal-backdrop{z-index:80}.staff-users-table .record-head,.staff-users-table .record-row{grid-template-columns:1.1fr .9fr 1.25fr .65fr 1fr}.role-pill{display:inline-block;border:1px solid var(--charcoal);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}.role-pill[data-role="facilitator"]{background:#dcecf7;color:#145e95}.role-pill[data-role="associate programme lead"]{background:#e8ddf6;color:#5f3e91}.role-pill[data-role="programme lead"]{background:#fff0a3;color:#694f00}.role-pill[data-role="admin"]{background:#fae5e5;color:#933b3b}.role-pill[data-role="director"],.role-pill[data-role="co director"]{background:#dff0e7;color:#24633f}
 .manager-panel .record-row>span{white-space:pre-line}
