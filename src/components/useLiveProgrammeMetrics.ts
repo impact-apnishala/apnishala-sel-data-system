@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
-export type SchoolMetric = { id: string; schoolId: string; name: string; groups: number; students: number; sessionCompletion: number; completedSessions: number; sessionTarget: number; attendanceRate: number; classroomCompletion: number; oneToOneCompletion: number; educatorCompletion: number; educatorParticipation: number; caregiverCompletion: number; caregiverParticipation: number; cofacilitated: number; assessment: Record<string, number>; assessmentEligible: Record<string, number> };
+export type SchoolMetric = { id: string; schoolId: string; name: string; groups: number; students: number; sessionCompletion: number; completedSessions: number; sessionTarget: number; attendanceRate: number; classroomCompletion: number; oneToOneCompletion: number; educatorCompletion: number; educatorParticipation: number | null; caregiverCompletion: number; caregiverParticipation: number; cofacilitated: number; assessment: Record<string, number>; assessmentEligible: Record<string, number> };
 type Scope = { id: string; schoolId: string; name: string; groups: number; groupIds: Set<string> };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 const percent = (numerator: number, denominator: number) => denominator ? Math.round((numerator / denominator) * 100) : 0;
@@ -29,7 +29,7 @@ type DatabaseMetric = {
   id: string; school_id: string; name: string; groups: number; students: number;
   completed_sessions: number; attendance_present: number; attendance_absent: number;
   classroom_conversations: number; one_to_one_conversations: number;
-  educator_engagements: number; educator_participants: number; active_educators: number;
+  educator_engagements: number; educator_participants: number; active_educators: number; educator_attendance_present: number; educator_attendance_marked: number;
   caregiver_engagements: number; caregiver_present: number; cofacilitated_sessions: number;
   assessments: Record<string, number>;
 };
@@ -37,7 +37,7 @@ type AssessmentCompletionMetric = { id: string; eligible: Record<string, number>
 type DashboardDirectory = { academic_year_id: string; schools: { id: string; name: string; assigned_code: string }[]; groups: { id: string; group_name: string; school_id: string }[] };
 function mergeMetricResults(results: { data: unknown[] | null }[]) {
   const merged = new Map<string, DatabaseMetric>();
-  for (const result of results) for (const row of (result.data ?? []) as DatabaseMetric[]) { const previous = merged.get(row.id); if (!previous) { merged.set(row.id, { ...row, assessments: { ...row.assessments } }); continue; } for (const field of ["completed_sessions", "attendance_present", "attendance_absent", "classroom_conversations", "educator_engagements", "educator_participants", "caregiver_engagements", "caregiver_present", "cofacilitated_sessions"] as const) previous[field] += row[field]; previous.active_educators = Math.max(previous.active_educators, row.active_educators); previous.one_to_one_conversations = Math.max(previous.one_to_one_conversations, row.one_to_one_conversations); for (const [type, value] of Object.entries(row.assessments ?? {})) previous.assessments[type] = Math.max(previous.assessments[type] ?? 0, value); }
+  for (const result of results) for (const row of (result.data ?? []) as DatabaseMetric[]) { const previous = merged.get(row.id); if (!previous) { merged.set(row.id, { ...row, assessments: { ...row.assessments } }); continue; } for (const field of ["completed_sessions", "attendance_present", "attendance_absent", "classroom_conversations", "educator_engagements", "educator_participants", "educator_attendance_present", "educator_attendance_marked", "caregiver_engagements", "caregiver_present", "cofacilitated_sessions"] as const) previous[field] += row[field]; previous.active_educators = Math.max(previous.active_educators, row.active_educators); previous.one_to_one_conversations = Math.max(previous.one_to_one_conversations, row.one_to_one_conversations); for (const [type, value] of Object.entries(row.assessments ?? {})) previous.assessments[type] = Math.max(previous.assessments[type] ?? 0, value); }
   return merged;
 }
 
@@ -103,7 +103,8 @@ export function useLiveProgrammeMetrics(academicYear = "2026-27", monthFilters: 
         // School/Partner views therefore use that target for every active group.
         const target = isGroupScoped ? schoolTarget : schoolTarget * Math.max(1, groupCountsBySchool.get(scope.schoolId) || 1);
         const assessmentMetric = assessmentByScopeId.get(scope.id); const assessment: Record<string, number> = assessmentDefaults(); const assessmentEligible: Record<string, number> = assessmentDefaults(); for (const type of Object.keys(assessment)) { assessmentEligible[type] = assessmentMetric?.eligible?.[type] ?? 0; assessment[type] = percent(assessmentMetric?.completed?.[type] ?? 0, assessmentEligible[type]); }
-        return { id: scope.id, schoolId: scope.schoolId, name: scope.name, groups: metric?.groups ?? scope.groups, students: studentCount, completedSessions: sessionMetric?.completed_sessions ?? 0, sessionTarget: target, sessionCompletion: percent(sessionMetric?.completed_sessions ?? 0, target), attendanceRate: percent(metric?.attendance_present ?? 0, (metric?.attendance_present ?? 0) + (metric?.attendance_absent ?? 0)), classroomCompletion: percent(metric?.classroom_conversations ?? 0, metric?.groups ?? scope.groups), oneToOneCompletion: percent(metric?.one_to_one_conversations ?? 0, studentCount * 2), educatorCompletion: metric?.educator_engagements ?? 0, educatorParticipation: percent(metric?.educator_participants ?? 0, metric?.active_educators ?? 0), caregiverCompletion: metric?.caregiver_engagements ?? 0, caregiverParticipation: percent(metric?.caregiver_present ?? 0, studentCount), cofacilitated: metric?.cofacilitated_sessions ?? 0, assessment, assessmentEligible };
+        const educatorAttendanceMarked = metric?.educator_attendance_marked ?? 0;
+        return { id: scope.id, schoolId: scope.schoolId, name: scope.name, groups: metric?.groups ?? scope.groups, students: studentCount, completedSessions: sessionMetric?.completed_sessions ?? 0, sessionTarget: target, sessionCompletion: percent(sessionMetric?.completed_sessions ?? 0, target), attendanceRate: percent(metric?.attendance_present ?? 0, (metric?.attendance_present ?? 0) + (metric?.attendance_absent ?? 0)), classroomCompletion: percent(metric?.classroom_conversations ?? 0, metric?.groups ?? scope.groups), oneToOneCompletion: percent(metric?.one_to_one_conversations ?? 0, studentCount * 2), educatorCompletion: metric?.educator_engagements ?? 0, educatorParticipation: educatorAttendanceMarked ? percent(metric?.educator_attendance_present ?? 0, educatorAttendanceMarked) : null, caregiverCompletion: metric?.caregiver_engagements ?? 0, caregiverParticipation: percent(metric?.caregiver_present ?? 0, studentCount), cofacilitated: metric?.cofacilitated_sessions ?? 0, assessment, assessmentEligible };
       });
       setData(results); setUpdatedAt(`${periods.map((period) => period.label).join(", ")} · ${new Date().toLocaleString("en-GB")}`); setLoading(false);
     })();
