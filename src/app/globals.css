@@ -56,6 +56,20 @@
    second plotting area beneath the shared baseline. */
 @media (min-width:621px){.vertical-bars.fixed-ground,.school-stacks.fixed-ground{grid-template-columns:repeat(var(--chart-columns,14),minmax(0,1fr))}}
 
+/* Keep KQ guidance visible: it opens beneath the badge, rather than being
+   clipped above the summary card. The table inside retains its own scroller. */
+.reach-summary-table{overflow:visible}
+.kq-tooltip{top:calc(100% + 8px);bottom:auto;z-index:120}
+.kq-badge:nth-last-child(-n+2) .kq-tooltip{left:auto;right:0}
+
+/* Keep the record menus inside the page, even for longer action labels. */
+.add-record-options{width:min(340px,calc(100vw - 52px))}
+.add-record-options .primary-button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.ecosystem-recent-table .session-table-head,.ecosystem-recent-table .session-table-row{grid-template-columns:minmax(105px,1fr) 82px minmax(145px,1.35fr) 100px minmax(130px,1.2fr) 48px 56px}
+.assessment-recent-table .session-table-head,.assessment-recent-table .session-table-row{grid-template-columns:minmax(110px,1fr) 82px minmax(130px,1.2fr) 96px minmax(150px,1.25fr) 48px 56px}
+.educator-record-table .record-head,.educator-record-table .record-row{grid-template-columns:1.15fr .9fr 1.2fr .7fr 1fr}
+@media(max-width:620px){.ecosystem-recent-table .session-table-row,.assessment-recent-table .session-table-row{grid-template-columns:1fr 1fr}}
+
 /* Keep all six Latest Records columns on one desktop row. */
 @media (min-width:621px){
   .recent-record-table .session-table-head,

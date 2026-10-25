@@ -7,6 +7,7 @@ import { AssessmentFollowupTables } from "@/components/AssessmentFollowupTables"
 import { ChartContext, DashboardFilters, useDashboardFilters } from "@/components/DashboardTools";
 import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgrammeMetrics";
 import { KqBadge } from "@/components/KqBadge";
+import { RecentAssessmentRecords } from "@/components/RecentAssessmentRecords";
 
 const assessmentTypes = [["obs_k_to_3", "OBS K–3"], ["obs_4_to_10", "OBS 4–10"], ["sjt", "SJT"], ["sr", "SR"]] as const;
 const placeholderSupportNeeds = [["01-A0", "Identifying emotions", 48], ["02-A0", "Goals & hopes", 42], ["03-A0", "Conflict resolution", 56], ["04-A1", "Directing thoughts & feelings", 39], ["05-B0", "Information gathering", 46], ["06-A0", "Providing help", 35]] as const;
@@ -35,6 +36,7 @@ export default function AssessmentsPage() {
       <section className="dashboard-grid"><AssessmentFollowupTables table="scores" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} /></section>
       <section className="dashboard-grid"><article className="panel wide"><p className="eyebrow">2.10 · <KqBadge ids="12" /></p><h2>Pre–post SEL progress by {dimension}</h2><p className="placeholder-note">Illustrative placeholder data — live results will appear after the response-to-score conversion rules are supplied.</p><ProgressPlaceholder data={shown} /><ChartContext rowCount={shown.length} subject={dimension} /></article></section>
       <section className="dashboard-grid"><AssessmentFollowupTables table="progress" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} /></section>
+      <section className="dashboard-grid"><RecentAssessmentRecords /></section>
     </>}
   </AppShell>;
 }
