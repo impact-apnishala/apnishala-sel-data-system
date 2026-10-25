@@ -65,8 +65,9 @@
 /* Keep the record menus inside the page, even for longer action labels. */
 .add-record-options{width:min(340px,calc(100vw - 52px))}
 .add-record-options .primary-button{min-width:0;white-space:normal;overflow-wrap:anywhere}
-.ecosystem-recent-table .session-table-head,.ecosystem-recent-table .session-table-row{grid-template-columns:minmax(105px,1fr) 82px minmax(145px,1.35fr) 100px minmax(130px,1.2fr) 48px 56px}
-.assessment-recent-table .session-table-head,.assessment-recent-table .session-table-row{grid-template-columns:minmax(110px,1fr) 82px minmax(130px,1.2fr) 96px minmax(150px,1.25fr) 48px 56px}
+.ecosystem-recent-table .session-table-head,.ecosystem-recent-table .session-table-row{grid-template-columns:minmax(100px,1fr) 82px minmax(135px,1.3fr) 94px minmax(120px,1.15fr) 78px!important}
+.assessment-recent-table .session-table-head,.assessment-recent-table .session-table-row{grid-template-columns:minmax(105px,1fr) 82px minmax(130px,1.25fr) 94px minmax(145px,1.2fr) 78px!important}
+.ecosystem-recent-table .conversation-actions,.assessment-recent-table .conversation-actions{gap:4px;white-space:nowrap}
 .educator-record-table .record-head,.educator-record-table .record-row{grid-template-columns:1.15fr .9fr 1.2fr .7fr 1fr}
 @media(max-width:620px){.ecosystem-recent-table .session-table-row,.assessment-recent-table .session-table-row{grid-template-columns:1fr 1fr}}
 
