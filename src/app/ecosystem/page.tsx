@@ -9,7 +9,7 @@ import { RecentEcosystemRecords } from "@/components/RecentEcosystemRecords";
 
 function Bars({ data, field, suffix = "%" }: { data: SchoolMetric[]; field: keyof SchoolMetric; suffix?: string }) {
   const max = Math.max(1, ...data.map((row) => Number(row[field]) || 0));
-  return <div className="ranked-bars dense">{data.map((row) => { const value = row[field]; const noAttendance = field === "educatorParticipation" && value === null; return <div key={row.id}><span>{row.name}</span><b><i style={{ width: `${noAttendance ? 0 : ((Number(value) || 0) / max) * 100}%` }} /></b><strong>{noAttendance ? "No attendance recorded" : `${Number(value)}${suffix}`}</strong></div>; })}</div>;
+  return <div className="ranked-bars dense">{data.map((row) => { const value = Number(row[field]) || 0; return <div key={row.id}><span>{row.name}</span><b><i style={{ width: `${(value / max) * 100}%` }} /></b><strong>{value}{suffix}</strong></div>; })}</div>;
 }
 
 function Panel({ id, kq, title, field, data, dimension }: { id: string; kq: string; title: string; field: keyof SchoolMetric; data: SchoolMetric[]; dimension: string }) {
