@@ -13,11 +13,21 @@ import { getSupabaseClient } from "@/lib/supabase";
 const assessmentTypes = [["obs_k_to_3", "OBS K–3"], ["obs_4_to_10", "OBS 4–10"], ["sjt", "SJT"], ["sr", "SR"]] as const;
 const competencies = ["Self Awareness", "Self Management", "Relationship Skills", "Social Awareness", "Responsible decision making"] as const;
 const placeholderCompetencyNeeds = [["Anand Nagar MPS", [64, 51, 38, 75, 42]], ["Chembur Naka MPS", [47, 68, 56, 44, 59]], ["Ghatla Marathi MPS", [72, 61, 49, 58, 35]], ["Ghatla Marathi Secondary", [53, 45, 67, 40, 62]], ["Kajupada MPS", [39, 57, 46, 71, 52]], ["Gurunanak High School", [62, 43, 55, 49, 68]]] as const;
-const placeholderSchools = ["Anand Nagar MPS", "Chembur Naka MPS", "Ghatla Marathi MPS", "Ghatla Marathi Secondary", "Kajupada MPS", "Gurunanak High School"].map((name, index) => ({ id: `sample-school-${index}`, name }));
+// TEMPORARY PRESENTATION-ONLY DATA FOR CHART 2.10 — delete this constant and ProgressPlaceholder once live pre/post score conversion is available.
+// Values are percentage of matched students: improved, consistent, regressed. They are not stored in Supabase and do not affect any other chart or export.
+const chart210DummyProgress = [
+  { name: "Anand Nagar MPS", improved: 48, consistent: 31, regressed: 21 },
+  { name: "Chembur Naka MPS", improved: 53, consistent: 28, regressed: 19 },
+  { name: "Ghatla Marathi MPS", improved: 58, consistent: 25, regressed: 17 },
+  { name: "Ghatla Marathi Secondary", improved: 63, consistent: 31, regressed: 6 },
+  { name: "Kajupada MPS", improved: 48, consistent: 28, regressed: 24 },
+  { name: "Gurunanak High School", improved: 53, consistent: 25, regressed: 22 },
+] as const;
+const placeholderSchools = chart210DummyProgress.map(({ name }, index) => ({ id: `sample-school-${index}`, name }));
 
 function ProgressPlaceholder({ data }: { data: { id: string; name: string }[] }) {
   const scopes = data.length ? data : placeholderSchools;
-  return <><div className="progress-legend"><span className="improved">Scores Improved</span><span className="consistent">Consistent</span><span className="regressed">Scores Regressed</span></div><div className="school-stacks fixed-ground" style={{ "--chart-columns": Math.max(1, scopes.length) } as CSSProperties}>{scopes.map((school, index) => { const improved = 48 + (index % 4) * 5; const consistent = 31 - (index % 3) * 3; const regressed = 100 - improved - consistent; return <div className="stack-item" key={school.id}><div className="stack-column"><i className="improved" style={{ height: `${improved}%` }} /><i className="consistent" style={{ height: `${consistent}%` }} /><i className="regressed" style={{ height: `${regressed}%` }} /></div><span>{school.name}</span></div>; })}</div></>;
+  return <><div className="progress-legend"><span className="improved">Scores Improved</span><span className="consistent">Consistent</span><span className="regressed">Scores Regressed</span></div><div className="school-stacks fixed-ground" style={{ "--chart-columns": Math.max(1, scopes.length) } as CSSProperties}>{scopes.map((school, index) => { const values = chart210DummyProgress.find((sample) => sample.name === school.name) ?? chart210DummyProgress[index % chart210DummyProgress.length]; return <div className="stack-item" key={school.id}><div className="stack-column"><i className="improved" style={{ height: `${values.improved}%` }} /><i className="consistent" style={{ height: `${values.consistent}%` }} /><i className="regressed" style={{ height: `${values.regressed}%` }} /></div><span>{school.name}</span></div>; })}</div></>;
 }
 
 function CompetencySupportHeatmap() {
