@@ -6,7 +6,7 @@ import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
 type Option = { id: string; name: string };
 type Group = { id: string; group_name: string; school_grade_divisions: { school_partner_id: string } | { school_partner_id: string }[] | null };
-type Row = { id: string; assessment_type: string; assessment_stage: string; assessment_date: string; item_responses: Record<string, string>; groupId: string; groupGrade: number; schoolId: string; school: string; group: string; studentName: string; studentUid: string; enrolmentId: string };
+type Row = { id: string; assessment_type: string; assessment_stage: string; assessment_date: string; item_responses: Record<string, string>; groupId: string; academicGrade: number; schoolId: string; school: string; group: string; studentName: string; studentUid: string; enrolmentId: string };
 const labels: Record<string, string> = { obs_k_to_3: "OBS (K to 3)", obs_4_to_10: "OBS (4 to 10)", sjt: "SJT", sr: "SR" };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 
@@ -32,12 +32,12 @@ export function RecentAssessmentRecords() {
 
   async function load() {
     const supabase = getSupabaseClient(); if (!supabase) return; setNotice("");
-    const { data, error } = await supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id,student_enrolments!inner(students!inner(name,student_uid),programme_group:groups!student_enrolments_programme_group_id_fkey(group_name,school_grade_divisions!inner(school_partner_id,grade,schools_partners!inner(name))))").order("assessment_date", { ascending: false }).limit(200);
+    const { data, error } = await supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id,student_enrolments!inner(students!inner(name,student_uid),programme_group:groups!student_enrolments_programme_group_id_fkey(group_name,school_grade_divisions!inner(school_partner_id,schools_partners!inner(name))),academic_group:groups!student_enrolments_group_id_fkey(school_grade_divisions!inner(grade)))").order("assessment_date", { ascending: false }).limit(200);
     if (error) { setNotice(`Could not load assessment records: ${error.message}`); return; }
     const rows = ((data ?? []) as any[]).flatMap((item) => {
-      const enrolment = first(item.student_enrolments); const student = first(enrolment?.students); const group = first(enrolment?.programme_group); const structure = first(group?.school_grade_divisions); const school = first(structure?.schools_partners);
+      const enrolment = first(item.student_enrolments); const student = first(enrolment?.students); const group = first(enrolment?.programme_group); const structure = first(group?.school_grade_divisions); const academic = first(enrolment?.academic_group); const school = first(structure?.schools_partners);
       if (!student || !group || !structure || !school || (facilitatorOnly && !access.groupIds.includes(item.group_id)) || (type && item.assessment_type !== type) || (schoolId && structure.school_partner_id !== schoolId) || (groupId && item.group_id !== groupId) || (date && item.assessment_date !== date)) return [];
-      return [{ id: item.id, assessment_type: item.assessment_type, assessment_stage: item.assessment_stage, assessment_date: item.assessment_date, item_responses: item.item_responses || {}, groupId: item.group_id, groupGrade: Number(structure.grade), schoolId: structure.school_partner_id, school: school.name, group: group.group_name, studentName: student.name, studentUid: student.student_uid, enrolmentId: item.student_enrolment_id }];
+      return [{ id: item.id, assessment_type: item.assessment_type, assessment_stage: item.assessment_stage, assessment_date: item.assessment_date, item_responses: item.item_responses || {}, groupId: item.group_id, academicGrade: Number(first(academic?.school_grade_divisions)?.grade), schoolId: structure.school_partner_id, school: school.name, group: group.group_name, studentName: student.name, studentUid: student.student_uid, enrolmentId: item.student_enrolment_id }];
     }).slice(0, 50) as Row[];
     setRecords(rows);
   }
