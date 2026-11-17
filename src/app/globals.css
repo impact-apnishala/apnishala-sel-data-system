@@ -90,8 +90,10 @@
 .reach-summary-table .summary-table-wrap th:first-child,.reach-summary-table .summary-table-wrap td:first-child{width:26%}
 .reach-summary-table .summary-table-wrap th:nth-child(n+2),.reach-summary-table .summary-table-wrap td:nth-child(n+2){width:12.333%}
 .reach-summary-table .summary-table-wrap thead th{white-space:normal;line-height:1.25}
-.ecosystem-summary-table .summary-table-wrap table{table-layout:fixed;min-width:760px}
-.ecosystem-summary-table .summary-table-wrap th,.ecosystem-summary-table .summary-table-wrap td{width:25%;overflow-wrap:anywhere}
+.ecosystem-summary-table .summary-table-wrap table{table-layout:fixed;min-width:980px}
+.ecosystem-summary-table .summary-table-wrap th,.ecosystem-summary-table .summary-table-wrap td{overflow-wrap:anywhere}
+.ecosystem-summary-table .summary-table-wrap th:first-child,.ecosystem-summary-table .summary-table-wrap td:first-child{width:24%}
+.ecosystem-summary-table .summary-table-wrap th:nth-child(n+2),.ecosystem-summary-table .summary-table-wrap td:nth-child(n+2){width:15.2%}
 .ecosystem-summary-table .summary-table-wrap thead th{white-space:normal;line-height:1.25}
 .assessment-heatmap .none{background:#e4e4e1;color:#5d5d5b;border-color:#c4c4c0}
 .competency-heatmap{grid-template-columns:minmax(210px,1.6fr) repeat(5,minmax(100px,1fr))}.competency-heatmap b{white-space:normal;line-height:1.15}
