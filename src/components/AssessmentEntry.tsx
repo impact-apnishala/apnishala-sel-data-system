@@ -121,8 +121,8 @@ const sjtHindi: Record<string, Omit<SjtSituation, "id">> = {
   "12": { situation: "मिताली ने शहर में ही रहने का फैसला किया। लेकिन उन्हें अपने परिवार की याद आ रही है। वह जिस गवर्नमेंट स्कूल में जाती है, उसकी इमारत बदलने वाली है। वह अब सोच रही है कि क्या उसने सही निर्णय लिया है। अब उसे क्या करना चाहिए?", judgements: ["उसे खुद को शांत करने की कोशिश करनी चाहिए और शैक्षणिक वर्ष समाप्त होने के बाद इस सोच पर वापस आना चाहिए।", "उसे अपने परिवार को बताना चाहिए और तुरंत गाँव चले जाना चाहिए।", "एक बार जब आप कोई निर्णय ले लेते हैं, तो आपको उस पर कायम रहना चाहिए। मिताली कुछ न करे और शहर में ही रहे।", "उसे अपने परिवार को बताना चाहिए कि वह कैसा महसूस करती है और सामूहिक रूप से निर्णय लेना चाहिए कि उसके लिए सबसे अच्छा क्या है।"] }
 };
 const typeLabel: Record<string, string> = { obs_k_to_3: "OBS (K to 3)", obs_4_to_10: "OBS (4 to 10)", sjt: "SJT", sr: "SR" };
-const observationScale = [{ value: "1", label: "Adjust / Resist" }, { value: "2", label: "Practice" }, { value: "3", label: "Apply" }, { value: "4", label: "Excel / Thrive" }];
-const observationScaleHindi = [{ value: "1", label: "समायोजन / प्रतिरोध" }, { value: "2", label: "अभ्यास" }, { value: "3", label: "लागू करना" }, { value: "4", label: "उत्कृष्ट / प्रगति" }];
+const observationScale = [{ value: "1", label: "Rarely" }, { value: "2", label: "Sometimes" }, { value: "3", label: "Often" }, { value: "4", label: "Always" }];
+const observationScaleHindi = [{ value: "1", label: "शायद ही कभी" }, { value: "2", label: "कभी-कभी" }, { value: "3", label: "अक्सर" }, { value: "4", label: "हमेशा" }];
 const sjtScale = [{ value: "0", label: "Would not do for sure" }, { value: "1", label: "Might not do" }, { value: "2", label: "Might do" }, { value: "3", label: "Would do for sure" }];
 const sjtScaleHindi = [{ value: "0", label: "बिल्कुल नहीं करेगा/करेगी" }, { value: "1", label: "शायद नहीं करेगा/करेगी" }, { value: "2", label: "शायद करेगा/करेगी" }, { value: "3", label: "ज़रूर करेगा/करेगी" }];
 
