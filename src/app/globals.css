@@ -66,6 +66,10 @@
 /* Keep the record menus inside the page, even for longer action labels. */
 .add-record-options{width:min(340px,calc(100vw - 52px))}
 .add-record-options .primary-button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+
+@keyframes manager-loading-spin{to{transform:rotate(360deg)}}
+.student-record-table .empty-records{display:flex;align-items:center;gap:10px}
+.student-record-table .empty-records:before{content:"";width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:manager-loading-spin .8s linear infinite;flex:0 0 auto}
 .ecosystem-recent-table .session-table-head,.ecosystem-recent-table .session-table-row{grid-template-columns:minmax(100px,1fr) 82px minmax(135px,1.3fr) 94px minmax(120px,1.15fr) 78px!important}
 .assessment-recent-table .session-table-head,.assessment-recent-table .session-table-row{grid-template-columns:minmax(105px,1fr) 82px minmax(130px,1.25fr) 94px minmax(145px,1.2fr) 78px!important}
 .ecosystem-recent-table .conversation-actions,.assessment-recent-table .conversation-actions{gap:4px;white-space:nowrap}
