@@ -40,7 +40,7 @@ export function RecentEcosystemRecords() {
       supabase.from("educator_attendance_sessions").select("id,attendance_date,school_partner_id,group_id").order("attendance_date", { ascending: false }).limit(150),
       supabase.from("caregiver_attendance_sessions").select("id,attendance_date,school_partner_id,group_id").order("attendance_date", { ascending: false }).limit(150),
       supabase.from("cofacilitation_records").select("id,cofacilitation_date,school_partner_id,group_id,topic_covered").order("cofacilitation_date", { ascending: false }).limit(150),
-      supabase.from("community_visits").select("id,visit_date,school_partner_id,group_id,visit_term,houses_visited").order("visit_date", { ascending: false }).limit(150),
+      supabase.from("community_visits").select("*").order("visit_date", { ascending: false }).limit(150),
     ]);
     const error = [educator, caregiver, educatorAttendance, caregiverAttendance, cofacilitation, communityVisits].find((result) => result.error)?.error;
     if (error) { setNotice(`Could not load ecosystem records: ${error.message}`); return; }
@@ -50,14 +50,14 @@ export function RecentEcosystemRecords() {
       ...((educatorAttendance.data ?? []) as any[]).map((item) => ({ id: item.id, table: "educator_attendance_sessions", kind: "Educator attendance" as Kind, date: item.attendance_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: "Attendance recorded" })),
       ...((caregiverAttendance.data ?? []) as any[]).map((item) => ({ id: item.id, table: "caregiver_attendance_sessions", kind: "Caregiver attendance" as Kind, date: item.attendance_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: "Attendance recorded" })),
       ...((cofacilitation.data ?? []) as any[]).map((item) => ({ id: item.id, table: "cofacilitation_records", kind: "Co-facilitation" as Kind, date: item.cofacilitation_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: item.topic_covered || "Co-facilitation" })),
-      ...((communityVisits.data ?? []) as any[]).map((item) => ({ id: item.id, table: "community_visits", kind: "Community visit" as Kind, date: item.visit_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: `${item.visit_term === "term_2" ? "Term 2" : "Term 1"} · ${item.houses_visited} houses visited` })),
+      ...((communityVisits.data ?? []) as any[]).map((item) => ({ id: item.id, table: "community_visits", kind: "Community visit" as Kind, date: item.visit_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: `${item.visit_term === "term_2" ? "Term 2" : "Term 1"} · ${item.houses_visited} houses visited`, source: item })),
     ] as Row[]).filter((item) => canUseSchool(item.schoolId) && canUseGroup(item.groupId) && (kind === "all" || item.kind === kind) && (!schoolId || item.schoolId === schoolId) && (!groupId || item.groupId === groupId) && (!date || item.date === date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
     setRecords(rows);
   }
   useEffect(() => { void load(); }, [kind, schoolId, groupId, date, access.schoolIds.join(","), access.groupIds.join(","), facilitatorOnly]);
   const schoolName = (id: string) => schools.find((school) => school.id === id)?.name || "—";
   const groupName = (id?: string) => groups.find((group) => group.id === id)?.group_name || "—";
-  function beginEdit(record: Row) { setEditing(record); setEditDate(record.date); setEditDetail(record.detail); }
+  function beginEdit(record: Row) { if (record.table === "community_visits") { const source = (record as Row & { source?: unknown }).source; window.dispatchEvent(new CustomEvent("apni-shala-edit-community-visit", { detail: source || record })); return; } setEditing(record); setEditDate(record.date); setEditDetail(record.detail); }
   async function save() { if (!editing || !editDate) return; const supabase = getSupabaseClient(); if (!supabase) return; const payload = editing.table.endsWith("engagements") ? { engagement_date: editDate, engagement_type: editDetail.trim() || editing.detail } : editing.table.includes("attendance_sessions") ? { attendance_date: editDate } : editing.table === "community_visits" ? { visit_date: editDate } : { cofacilitation_date: editDate, topic_covered: editDetail.trim() || editing.detail }; const { error } = await supabase.from(editing.table).update(payload).eq("id", editing.id); if (error) { setNotice(`Could not update this record: ${error.message}`); return; } setEditing(null); setNotice("Record updated successfully."); await load(); }
   async function remove(record: Row) { if (!window.confirm(`Delete this ${record.kind.toLowerCase()} record? This cannot be undone.`)) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from(record.table).delete().eq("id", record.id); if (error) { setNotice(`Could not delete this record: ${error.message}`); return; } setNotice("Record deleted successfully."); await load(); }
 
