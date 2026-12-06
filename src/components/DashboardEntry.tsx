@@ -70,9 +70,13 @@ function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode
   useEffect(() => {
     if (mode !== "one-to-one" || !groupId || !learners.length) return;
     const supabase = getSupabaseClient(); if (!supabase) return;
+    const emptyDrafts = Object.fromEntries(learners.map((student) => [student.enrolmentId, { date: "", notes: "", evidence: "" }])) as Record<string, Draft>;
+    setDrafts(emptyDrafts);
     supabase.from("one_to_one_conversations").select("id, student_enrolment_id, conversation_date, conversation_notes, evidence_link").eq("term", term).in("student_enrolment_id", learners.map((student) => student.enrolmentId)).then(({ data, error }) => {
       if (error) { setNotice(`Could not load saved conversations: ${error.message}`); return; }
-      setDrafts((current) => ({ ...current, ...(Object.fromEntries((data ?? []).map((row) => [row.student_enrolment_id, { id: row.id, date: row.conversation_date, notes: row.conversation_notes, evidence: row.evidence_link || "" }])) as Record<string, Draft>) }));
+      const loaded = { ...emptyDrafts };
+      (data ?? []).forEach((row) => { loaded[row.student_enrolment_id] = { id: row.id, date: row.conversation_date, notes: row.conversation_notes, evidence: row.evidence_link || "" }; });
+      setDrafts(loaded);
     });
   }, [groupId, learners, mode, term]);
   useEffect(() => {
