@@ -6,7 +6,7 @@ import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
 type Option = { id: string; name: string };
 type Group = { id: string; group_name: string; school_grade_divisions: { school_partner_id: string } | { school_partner_id: string }[] | null };
-type Kind = "Educator engagement" | "Caregiver engagement" | "Educator attendance" | "Caregiver attendance" | "Co-facilitation";
+type Kind = "Educator engagement" | "Caregiver engagement" | "Educator attendance" | "Caregiver attendance" | "Co-facilitation" | "Community visit";
 type Row = { id: string; table: string; kind: Kind; date: string; schoolId: string; groupId?: string; detail: string };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 
@@ -34,14 +34,15 @@ export function RecentEcosystemRecords() {
 
   async function load() {
     const supabase = getSupabaseClient(); if (!supabase) return; setNotice("");
-    const [educator, caregiver, educatorAttendance, caregiverAttendance, cofacilitation] = await Promise.all([
+    const [educator, caregiver, educatorAttendance, caregiverAttendance, cofacilitation, communityVisits] = await Promise.all([
       supabase.from("educator_engagements").select("id,engagement_date,school_partner_id,engagement_type").order("engagement_date", { ascending: false }).limit(150),
       supabase.from("caregiver_engagements").select("id,engagement_date,school_partner_id,engagement_type").order("engagement_date", { ascending: false }).limit(150),
       supabase.from("educator_attendance_sessions").select("id,attendance_date,school_partner_id,group_id").order("attendance_date", { ascending: false }).limit(150),
       supabase.from("caregiver_attendance_sessions").select("id,attendance_date,school_partner_id,group_id").order("attendance_date", { ascending: false }).limit(150),
       supabase.from("cofacilitation_records").select("id,cofacilitation_date,school_partner_id,group_id,topic_covered").order("cofacilitation_date", { ascending: false }).limit(150),
+      supabase.from("community_visits").select("id,visit_date,school_partner_id,group_id,visit_term,houses_visited").order("visit_date", { ascending: false }).limit(150),
     ]);
-    const error = [educator, caregiver, educatorAttendance, caregiverAttendance, cofacilitation].find((result) => result.error)?.error;
+    const error = [educator, caregiver, educatorAttendance, caregiverAttendance, cofacilitation, communityVisits].find((result) => result.error)?.error;
     if (error) { setNotice(`Could not load ecosystem records: ${error.message}`); return; }
     const rows: Row[] = ([
       ...((educator.data ?? []) as any[]).map((item) => ({ id: item.id, table: "educator_engagements", kind: "Educator engagement" as Kind, date: item.engagement_date, schoolId: item.school_partner_id, detail: item.engagement_type || "Educator engagement" })),
@@ -49,6 +50,7 @@ export function RecentEcosystemRecords() {
       ...((educatorAttendance.data ?? []) as any[]).map((item) => ({ id: item.id, table: "educator_attendance_sessions", kind: "Educator attendance" as Kind, date: item.attendance_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: "Attendance recorded" })),
       ...((caregiverAttendance.data ?? []) as any[]).map((item) => ({ id: item.id, table: "caregiver_attendance_sessions", kind: "Caregiver attendance" as Kind, date: item.attendance_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: "Attendance recorded" })),
       ...((cofacilitation.data ?? []) as any[]).map((item) => ({ id: item.id, table: "cofacilitation_records", kind: "Co-facilitation" as Kind, date: item.cofacilitation_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: item.topic_covered || "Co-facilitation" })),
+      ...((communityVisits.data ?? []) as any[]).map((item) => ({ id: item.id, table: "community_visits", kind: "Community visit" as Kind, date: item.visit_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: `${item.visit_term === "term_2" ? "Term 2" : "Term 1"} · ${item.houses_visited} houses visited` })),
     ] as Row[]).filter((item) => canUseSchool(item.schoolId) && canUseGroup(item.groupId) && (kind === "all" || item.kind === kind) && (!schoolId || item.schoolId === schoolId) && (!groupId || item.groupId === groupId) && (!date || item.date === date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
     setRecords(rows);
   }
@@ -56,13 +58,13 @@ export function RecentEcosystemRecords() {
   const schoolName = (id: string) => schools.find((school) => school.id === id)?.name || "—";
   const groupName = (id?: string) => groups.find((group) => group.id === id)?.group_name || "—";
   function beginEdit(record: Row) { setEditing(record); setEditDate(record.date); setEditDetail(record.detail); }
-  async function save() { if (!editing || !editDate) return; const supabase = getSupabaseClient(); if (!supabase) return; const payload = editing.table.endsWith("engagements") ? { engagement_date: editDate, engagement_type: editDetail.trim() || editing.detail } : editing.table.includes("attendance_sessions") ? { attendance_date: editDate } : { cofacilitation_date: editDate, topic_covered: editDetail.trim() || editing.detail }; const { error } = await supabase.from(editing.table).update(payload).eq("id", editing.id); if (error) { setNotice(`Could not update this record: ${error.message}`); return; } setEditing(null); setNotice("Record updated successfully."); await load(); }
+  async function save() { if (!editing || !editDate) return; const supabase = getSupabaseClient(); if (!supabase) return; const payload = editing.table.endsWith("engagements") ? { engagement_date: editDate, engagement_type: editDetail.trim() || editing.detail } : editing.table.includes("attendance_sessions") ? { attendance_date: editDate } : editing.table === "community_visits" ? { visit_date: editDate } : { cofacilitation_date: editDate, topic_covered: editDetail.trim() || editing.detail }; const { error } = await supabase.from(editing.table).update(payload).eq("id", editing.id); if (error) { setNotice(`Could not update this record: ${error.message}`); return; } setEditing(null); setNotice("Record updated successfully."); await load(); }
   async function remove(record: Row) { if (!window.confirm(`Delete this ${record.kind.toLowerCase()} record? This cannot be undone.`)) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from(record.table).delete().eq("id", record.id); if (error) { setNotice(`Could not delete this record: ${error.message}`); return; } setNotice("Record deleted successfully."); await load(); }
 
   return <article className="panel wide recent-ecosystem-records">
     <div className="panel-heading"><div><p className="eyebrow">Latest records</p><h2>Latest 50 ecosystem records</h2><p>Educator and caregiver engagements, attendance, and co-facilitation.</p></div><button className="secondary-button" type="button" onClick={() => { setKind("all"); setSchoolId(""); setGroupId(""); setDate(""); }}>Reset filters</button></div>
     <div className="form-grid recent-record-filters">
-      <label>Entry type<select value={kind} onChange={(event) => setKind(event.target.value)}><option value="all">All entry types</option>{["Educator engagement", "Caregiver engagement", "Educator attendance", "Caregiver attendance", "Co-facilitation"].map((item) => <option key={item}>{item}</option>)}</select></label>
+      <label>Entry type<select value={kind} onChange={(event) => setKind(event.target.value)}><option value="all">All entry types</option>{["Educator engagement", "Caregiver engagement", "Educator attendance", "Caregiver attendance", "Co-facilitation", "Community visit"].map((item) => <option key={item}>{item}</option>)}</select></label>
       <label>School/Partner<select value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label>Programme Group<select value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">All Groups</option>{visibleGroups.map((item) => <option key={item.id} value={item.id}>{item.group_name}</option>)}</select></label>
       <label>Date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
@@ -73,6 +75,6 @@ export function RecentEcosystemRecords() {
       {records.map((record) => <div className="session-table-row" key={`${record.table}-${record.id}`}><span>{record.kind}</span><span>{record.date}</span><span>{schoolName(record.schoolId)}</span><span>{groupName(record.groupId)}</span><span>{record.detail}</span><span className="conversation-actions"><button className="secondary-button icon-action" type="button" title="Edit record" aria-label="Edit record" onClick={() => beginEdit(record)}>✎</button><button className="danger-icon-button" type="button" title="Delete record" aria-label="Delete record" onClick={() => void remove(record)}>🗑</button></span></div>)}
       {!records.length && <p className="empty-attendance">No ecosystem records match these filters.</p>}
     </div>
-    {editing && <div className="modal-backdrop" role="dialog" aria-modal="true"><div className="modal"><div className="modal-heading"><div><p className="eyebrow">Latest ecosystem records</p><h2>Edit {editing.kind}</h2></div><button className="icon-button" type="button" onClick={() => setEditing(null)}>×</button></div><div className="form-grid"><label>Date<input type="date" value={editDate} onChange={(event) => setEditDate(event.target.value)} /></label>{!editing.table.includes("attendance_sessions") && <label>{editing.table.endsWith("engagements") ? "Engagement type" : "Topic"}<input value={editDetail} onChange={(event) => setEditDetail(event.target.value)} /></label>}</div><p className="filter-state">Attendance participant marks remain unchanged when its date is updated.</p><div className="modal-footer"><button className="secondary-button" type="button" onClick={() => setEditing(null)}>Cancel</button><button className="primary-button" type="button" onClick={() => void save()}>Save changes</button></div></div></div>}
+    {editing && <div className="modal-backdrop" role="dialog" aria-modal="true"><div className="modal"><div className="modal-heading"><div><p className="eyebrow">Latest ecosystem records</p><h2>Edit {editing.kind}</h2></div><button className="icon-button" type="button" onClick={() => setEditing(null)}>×</button></div><div className="form-grid"><label>Date<input type="date" value={editDate} onChange={(event) => setEditDate(event.target.value)} /></label>{!editing.table.includes("attendance_sessions") && editing.table !== "community_visits" && <label>{editing.table.endsWith("engagements") ? "Engagement type" : "Topic"}<input value={editDetail} onChange={(event) => setEditDetail(event.target.value)} /></label>}</div><p className="filter-state">{editing.table === "community_visits" ? "Update the visit date here; the visit details remain unchanged." : "Attendance participant marks remain unchanged when its date is updated."}</p><div className="modal-footer"><button className="secondary-button" type="button" onClick={() => setEditing(null)}>Cancel</button><button className="primary-button" type="button" onClick={() => void save()}>Save changes</button></div></div></div>}
   </article>;
 }
