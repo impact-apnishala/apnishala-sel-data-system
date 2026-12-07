@@ -4,7 +4,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabase";
 
-const admins = new Set(["admin", "programme_lead", "co_director"]);
+const admins = new Set(["admin", "associate_programme_lead", "programme_lead", "co_director"]);
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
