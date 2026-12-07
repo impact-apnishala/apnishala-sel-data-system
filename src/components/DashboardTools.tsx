@@ -6,7 +6,6 @@ import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
 export type FilterOption = { value: string; label: string; schoolName?: string };
 export type DashboardFiltersValue = { academicYear: string; months: string[]; schools: string[]; groups: string[]; facilitator: string };
-const facilitatorViewKey = "apni-shala-facilitator-view-groups";
 const dashboardFiltersKey = "apni-shala-dashboard-filters-v3";
 export const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const quarterMonthSets = [["June", "July", "August"], ["September", "October", "November"], ["December", "January", "February"], ["March", "April", "May"]] as const;
@@ -15,7 +14,9 @@ const defaultFilters = (): DashboardFiltersValue => ({ academicYear: "2026-27", 
 
 function stringList(value: unknown) { return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : typeof value === "string" && value ? [value] : []; }
 function normaliseFilters(candidate: Record<string, unknown> | null | undefined): DashboardFiltersValue { return { academicYear: typeof candidate?.academicYear === "string" ? candidate.academicYear : "2026-27", months: stringList(candidate?.months ?? candidate?.month).filter((month) => months.includes(month)), schools: stringList(candidate?.schools ?? candidate?.school), groups: stringList(candidate?.groups ?? candidate?.group), facilitator: typeof candidate?.facilitator === "string" ? candidate.facilitator : "" }; }
-function selectedFacilitatorGroups() { try { const selected = JSON.parse(window.sessionStorage.getItem(facilitatorViewKey) || "[]"); return Array.isArray(selected) ? selected.filter((value): value is string => typeof value === "string").slice(0, 15) : []; } catch { return []; } }
+// Dashboard pages are organisation-wide. Facilitator assignments are enforced
+// only by the data-entry policies and forms, never by dashboard visibility.
+function selectedFacilitatorGroups() { return []; }
 function toggle(list: string[], value: string) { return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]; }
 function selectionLabel(values: string[], options: FilterOption[], all: string) { return values.length === 1 ? options.find((option) => option.value === values[0])?.label || values[0] : values.length ? `${values.length} selected` : all; }
 type Related<T> = T | T[] | null | undefined;
