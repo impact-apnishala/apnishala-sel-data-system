@@ -129,7 +129,7 @@ const sjtScale = [{ value: "0", label: "Would not do for sure" }, { value: "1", 
 const sjtScaleHindi = [{ value: "0", label: "बिल्कुल नहीं करेगा/करेगी" }, { value: "1", label: "शायद नहीं करेगा/करेगी" }, { value: "2", label: "शायद करेगा/करेगी" }, { value: "3", label: "ज़रूर करेगा/करेगी" }];
 
 function LikertScale({ value, options, onChange, label }: { value: string; options: { value: string; label: string }[]; onChange: (value: string) => void; label: string }) {
-  return <div className="assessment-likert" role="radiogroup" aria-label={label}>{options.map((option) => <button key={option.value} type="button" className={value === option.value ? "selected" : ""} aria-pressed={value === option.value} title={`${option.value} — ${option.label}`} onClick={() => onChange(option.value)}><strong>{option.value}</strong><span>{option.label}</span></button>)}</div>;
+  return <div className="assessment-likert" role="radiogroup" aria-label={label}>{options.map((option) => <button key={option.value} type="button" className={value === option.value ? "selected" : ""} aria-pressed={value === option.value} title={`${option.value} — ${option.label}`} onClick={() => onChange(option.value)}><strong>{option.value}</strong></button>)}</div>;
 }
 
 export function AssessmentEntry() {
