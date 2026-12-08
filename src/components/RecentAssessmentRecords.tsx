@@ -13,7 +13,7 @@ const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? 
 export function RecentAssessmentRecords() {
   const access = useProgrammeAccess();
   const [type, setType] = useState(""); const [schoolId, setSchoolId] = useState(""); const [groupId, setGroupId] = useState(""); const [date, setDate] = useState("");
-  const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState("");
+  const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState(""); const [loading, setLoading] = useState(true);
   const facilitatorOnly = access.roleCode === "facilitator" && !access.isOrgWide;
 
   useEffect(() => {
@@ -31,15 +31,40 @@ export function RecentAssessmentRecords() {
   useEffect(() => { if (groupId && !visibleGroups.some((item) => item.id === groupId)) setGroupId(""); }, [groupId, visibleGroups]);
 
   async function load() {
-    const supabase = getSupabaseClient(); if (!supabase) return; setNotice("");
-    const { data, error } = await supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id,student_enrolments!inner(students!inner(name,student_uid),programme_group:groups!student_enrolments_programme_group_id_fkey(group_name,school_grade_divisions!inner(school_partner_id,schools_partners!inner(name))),academic_group:groups!student_enrolments_group_id_fkey(school_grade_divisions!inner(grade)))").order("assessment_date", { ascending: false }).limit(200);
-    if (error) { setNotice(`Could not load assessment records: ${error.message}`); return; }
-    const rows = ((data ?? []) as any[]).flatMap((item) => {
-      const enrolment = first(item.student_enrolments); const student = first(enrolment?.students); const group = first(enrolment?.programme_group); const structure = first(group?.school_grade_divisions); const academic = first(enrolment?.academic_group); const school = first(structure?.schools_partners);
-      if (!student || !group || !structure || !school || (facilitatorOnly && !access.groupIds.includes(item.group_id)) || (type && item.assessment_type !== type) || (schoolId && structure.school_partner_id !== schoolId) || (groupId && item.group_id !== groupId) || (date && item.assessment_date !== date)) return [];
-      return [{ id: item.id, assessment_type: item.assessment_type, assessment_stage: item.assessment_stage, assessment_date: item.assessment_date, item_responses: item.item_responses || {}, groupId: item.group_id, academicGrade: Number(first(academic?.school_grade_divisions)?.grade), schoolId: structure.school_partner_id, school: school.name, group: group.group_name, studentName: student.name, studentUid: student.student_uid, enrolmentId: item.student_enrolment_id }];
-    }).slice(0, 50) as Row[];
-    setRecords(rows);
+    const supabase = getSupabaseClient(); if (!supabase) return; setNotice(""); setLoading(true);
+    try {
+      // Keep this query flat. The previous multi-level PostgREST join could fail at
+      // runtime when relationship metadata changed, leaving the table empty.
+      const { data, error } = await supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id").order("assessment_date", { ascending: false }).limit(300);
+      if (error) throw error;
+      const assessments = (data ?? []) as any[];
+      const enrolmentIds = [...new Set(assessments.map((item) => item.student_enrolment_id).filter(Boolean))];
+      const enrolments = new Map<string, any>();
+      for (let from = 0; from < enrolmentIds.length; from += 500) {
+        const { data: rows, error: enrolmentError } = await supabase.from("student_enrolments").select("id,student_id,group_id,programme_group_id").in("id", enrolmentIds.slice(from, from + 500));
+        if (enrolmentError) throw enrolmentError;
+        for (const row of rows ?? []) enrolments.set(row.id, row);
+      }
+      const studentIds = [...new Set([...enrolments.values()].map((item) => item.student_id).filter(Boolean))];
+      const students = new Map<string, any>();
+      for (let from = 0; from < studentIds.length; from += 500) {
+        const { data: rows, error: studentError } = await supabase.from("students").select("id,name,student_uid").in("id", studentIds.slice(from, from + 500));
+        if (studentError) throw studentError;
+        for (const row of rows ?? []) students.set(row.id, row);
+      }
+      const groupDetails = new Map<string, any>();
+      const { data: groupRows, error: groupError } = await supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id,grade,schools_partners!inner(name))").eq("status", "active");
+      if (groupError) throw groupError;
+      for (const row of groupRows ?? []) groupDetails.set(row.id, row);
+      const rows = assessments.flatMap((item) => {
+        const enrolment = enrolments.get(item.student_enrolment_id); const student = students.get(enrolment?.student_id); const group = groupDetails.get(item.group_id || enrolment?.programme_group_id); const structure = first(group?.school_grade_divisions); const school = first(structure?.schools_partners);
+        if (!student || !group || !structure || !school || (facilitatorOnly && !access.groupIds.includes(item.group_id)) || (type && item.assessment_type !== type) || (schoolId && structure.school_partner_id !== schoolId) || (groupId && item.group_id !== groupId) || (date && item.assessment_date !== date)) return [];
+        return [{ id: item.id, assessment_type: item.assessment_type, assessment_stage: item.assessment_stage, assessment_date: item.assessment_date, item_responses: item.item_responses || {}, groupId: item.group_id, academicGrade: Number(structure.grade), schoolId: structure.school_partner_id, school: school.name, group: group.group_name, studentName: student.name, studentUid: student.student_uid, enrolmentId: item.student_enrolment_id }];
+      }).slice(0, 50) as Row[];
+      setRecords(rows);
+    } catch (error) {
+      setRecords([]); setNotice(`Could not load assessment records: ${error instanceof Error ? error.message : "Please try again."}`);
+    } finally { setLoading(false); }
   }
   useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), facilitatorOnly]);
   const edit = (record: Row) => window.dispatchEvent(new CustomEvent("apni-shala-edit-assessment", { detail: record }));
@@ -57,7 +82,8 @@ export function RecentAssessmentRecords() {
     <div className="session-table recent-record-table assessment-recent-table">
       <div className="session-table-head"><span>Type</span><span>Date</span><span>School/Partner</span><span>Programme Group</span><span>Student Name-ID</span><span>Actions</span></div>
       {records.map((record) => <div className="session-table-row" key={record.id}><span>{labels[record.assessment_type] || record.assessment_type}<small>{record.assessment_stage === "pre" ? "Pre" : "Post"}</small></span><span>{record.assessment_date}</span><span>{record.school}</span><span>{record.group}</span><span className="student-name-id"><strong>{record.studentName}</strong><small>{record.studentUid}</small></span><span className="conversation-actions"><button className="secondary-button icon-action" type="button" title="Edit assessment" aria-label="Edit assessment" onClick={() => edit(record)}>✎</button><button className="danger-icon-button" type="button" title="Delete assessment" aria-label="Delete assessment" onClick={() => void remove(record)}>🗑</button></span></div>)}
-      {!records.length && <p className="empty-attendance">No assessment records match these filters.</p>}
+      {loading && <p className="filter-state">Loading records…</p>}
+      {!loading && !records.length && <p className="empty-attendance">No assessment records match these filters.</p>}
     </div>
   </article>;
 }
