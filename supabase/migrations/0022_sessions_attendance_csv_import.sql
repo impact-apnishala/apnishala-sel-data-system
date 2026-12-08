@@ -79,8 +79,8 @@ begin
     else
       begin perform v_date_text::date; exception when others then v_errors := array_append(v_errors, 'Session date must use YYYY-MM-DD.'); end;
     end if;
-    if v_delivery_status not in ('completed', 'cancelled', 'rescheduled') then
-      v_errors := array_append(v_errors, 'Delivery status must be Completed, Cancelled, or Rescheduled.');
+    if v_delivery_status not in ('completed', 'cancelled', 'rescheduled', 'pre_scheduled') then
+      v_errors := array_append(v_errors, 'Delivery status must be Completed, Cancelled, Rescheduled, or Pre-Scheduled.');
     end if;
     if v_session_uid = any(v_seen_sessions) then
       v_errors := array_append(v_errors, 'Session UID appears more than once in this file.');
