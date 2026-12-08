@@ -65,8 +65,8 @@ export function RecentEcosystemRecords() {
     <div className="panel-heading"><div><p className="eyebrow">Latest records</p><h2>Latest 50 ecosystem records</h2><p>Educator and caregiver engagements, attendance, and co-facilitation.</p></div><button className="secondary-button" type="button" onClick={() => { setKind("all"); setSchoolId(""); setGroupId(""); setDate(""); }}>Reset filters</button></div>
     <div className="form-grid recent-record-filters">
       <label>Entry type<select value={kind} onChange={(event) => setKind(event.target.value)}><option value="all">All entry types</option>{["Educator engagement", "Caregiver engagement", "Educator attendance", "Caregiver attendance", "Co-facilitation", "Community visit"].map((item) => <option key={item}>{item}</option>)}</select></label>
-      <label>School/Partner<select value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-      <label>Programme Group<select value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">All Groups</option>{visibleGroups.map((item) => <option key={item.id} value={item.id}>{item.group_name}</option>)}</select></label>
+      <label>School/Partner<select value={schoolId} onChange={(event) => { setSchoolId(event.target.value); setGroupId(""); }}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      <label>Programme Group<select value={groupId} disabled={!schoolId} onChange={(event) => setGroupId(event.target.value)}><option value="">{schoolId ? "All Groups" : "Select School/Partner first"}</option>{schoolId && visibleGroups.map((item) => <option key={item.id} value={item.id}>{item.group_name}</option>)}</select></label>
       <label>Date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
     </div>
     {notice && <p className="form-error">{notice}</p>}

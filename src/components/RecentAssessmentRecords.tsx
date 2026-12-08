@@ -74,8 +74,8 @@ export function RecentAssessmentRecords() {
     <div className="panel-heading"><div><p className="eyebrow">Latest records</p><h2>Latest 50 assessments</h2><p>Latest assessment records by type and student.</p></div><button className="secondary-button" type="button" onClick={() => { setType(""); setSchoolId(""); setGroupId(""); setDate(""); }}>Reset filters</button></div>
     <div className="form-grid recent-record-filters">
       <label>Entry type<select value={type} onChange={(event) => setType(event.target.value)}><option value="">All assessment types</option>{Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      <label>School/Partner<select value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-      <label>Programme Group<select value={groupId} onChange={(event) => setGroupId(event.target.value)}><option value="">All Groups</option>{visibleGroups.map((item) => <option key={item.id} value={item.id}>{item.group_name}</option>)}</select></label>
+      <label>School/Partner<select value={schoolId} onChange={(event) => { setSchoolId(event.target.value); setGroupId(""); }}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      <label>Programme Group<select value={groupId} disabled={!schoolId} onChange={(event) => setGroupId(event.target.value)}><option value="">{schoolId ? "All Groups" : "Select School/Partner first"}</option>{schoolId && visibleGroups.map((item) => <option key={item.id} value={item.id}>{item.group_name}</option>)}</select></label>
       <label>Date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
     </div>
     {notice && <p className="form-error">{notice}</p>}
