@@ -46,12 +46,27 @@ function AssessmentCompletionHeatmap({ data, stage, dimension, academicYear, sch
     const allowedGroups = rawGroups.filter((group) => { const school = schoolById.get(group.school_id); const schoolOk = !schoolNames.length || Boolean(school && schoolNames.includes(school.name)); const groupKey = school ? `${school.name}::${group.group_name}` : ""; const groupOk = !groupKeys.length || groupKeys.includes(groupKey); const selectedOk = !selectedGroupIds.length || selectedGroupSet.has(group.id); return schoolOk && groupOk && selectedOk; });
     const groupIds = allowedGroups.map((group) => group.id); if (!groupIds.length) { if (live) setCompleted({}); return; }
     const groupScopes = new Map(allowedGroups.map((group) => { const school = schoolById.get(group.school_id); return [group.id, { school: school?.name ?? "", group: `${school?.assigned_code || school?.name || "School"} · ${group.group_name}` }]; }));
-    const activeEnrollmentIds: string[] = [];
-    for (let from = 0; ; from += 1000) { const { data: enrollments, error } = await supabase.from("student_enrolments").select("id").eq("academic_year_id", directory.academic_year_id).eq("status", "active").in("programme_group_id", groupIds).range(from, from + 999); if (error || !enrollments?.length) break; activeEnrollmentIds.push(...(enrollments as { id: string }[]).map((row) => row.id)); if (enrollments.length < 1000) break; }
+    // Fetch the active denominator and assessment records concurrently. These
+    // used to run one after the other, so the chart waited for two full scans.
+    const fetchPages = async <T,>(loadPage: (from: number) => Promise<{ data: T[] | null; error: { message: string } | null }>) => {
+      const rows: T[] = [];
+      for (let from = 0; ; from += 1000) {
+        const result = await loadPage(from);
+        if (result.error || !result.data?.length) break;
+        rows.push(...result.data);
+        if (result.data.length < 1000) break;
+      }
+      return rows;
+    };
+    const [activeEnrollments, records] = await Promise.all([
+      fetchPages<{ id: string }>(async (from) => supabase.from("student_enrolments").select("id").eq("academic_year_id", directory.academic_year_id).eq("status", "active").in("programme_group_id", groupIds).range(from, from + 999)),
+      fetchPages<{ group_id: string; student_enrolment_id: string; assessment_type: string }>(async (from) => supabase.from("assessment_records").select("group_id,student_enrolment_id,assessment_type").eq("assessment_stage", stage).in("group_id", groupIds).range(from, from + 999)),
+    ]);
+    const activeEnrollmentIds = activeEnrollments.map((row) => row.id);
     if (!activeEnrollmentIds.length) { if (live) setCompleted({}); return; }
     const activeEnrollmentSet = new Set(activeEnrollmentIds);
     const counts: Record<string, Record<string, Set<string>>> = {};
-    for (let from = 0; ; from += 1000) { const { data: records, error } = await supabase.from("assessment_records").select("group_id,student_enrolment_id,assessment_type").eq("assessment_stage", stage).in("group_id", groupIds).range(from, from + 999); if (error) { console.error("Could not load assessment completion records", error); break; } if (!records?.length) break; for (const record of records as any[]) { if (!activeEnrollmentSet.has(record.student_enrolment_id)) continue; const scope = groupScopes.get(record.group_id); if (!scope) continue; const keys = dimension === "Group" ? [scope.group] : [scope.school]; for (const key of keys) { if (!key) continue; counts[key] ||= {}; counts[key][record.assessment_type] ||= new Set(); counts[key][record.assessment_type].add(record.student_enrolment_id); } } if (records.length < 1000) break; }
+    for (const record of records) { if (!activeEnrollmentSet.has(record.student_enrolment_id)) continue; const scope = groupScopes.get(record.group_id); if (!scope) continue; const keys = dimension === "Group" ? [scope.group] : [scope.school]; for (const key of keys) { if (!key) continue; counts[key] ||= {}; counts[key][record.assessment_type] ||= new Set(); counts[key][record.assessment_type].add(record.student_enrolment_id); } }
     if (!live) return; const result: Record<string, Record<string, number>> = {}; for (const [scope, byType] of Object.entries(counts)) result[scope] = Object.fromEntries(Object.entries(byType).map(([type, ids]) => [type, ids.size])); setCompleted(result);
   })(); return () => { live = false; }; }, [academicYear, stage, dimension, schoolNames.join(","), groupKeys.join(","), selectedGroupIds.join(","), data.map((scope) => scope.id).join(",")]);
   return <><p className="coverage-explanation"><span className="coverage-key high">Green: high coverage (over 80%)</span><span className="coverage-key medium">Yellow: medium coverage (20–80%)</span><span className="coverage-key low">Red: low coverage (under 20%)</span></p><div className="assessment-heatmap"><div /><b>OBS K–3</b><b>OBS 4–10</b><b>SJT</b><b>SR</b>{data.flatMap((scope) => [<span key={`${scope.id}-label`}>{scope.name}</span>, ...assessmentTypes.map(([key]) => { const eligible = scope.assessmentEligible[key] ?? 0; if (!eligible) return <i key={`${scope.id}-${key}`} className="none">No eligible students</i>; const numerator = completed[scope.name]?.[key] ?? 0; const value = Math.round((numerator / eligible) * 100); const level = value >= 80 ? "high" : value < 20 ? "low" : "medium"; return <i key={`${scope.id}-${key}`} className="coverage-cell"><strong className={level}>{value}%</strong></i>; })])}</div></>;
