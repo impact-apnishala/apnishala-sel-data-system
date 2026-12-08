@@ -134,7 +134,12 @@ export function AdminManager({ section }: { section: string }) {
           allowedStudentIds = [...new Set((data ?? []).map((row) => row.student_id))];
           if (!allowedStudentIds.length) { if (live) { setRows([]); setStudentTotal(0); setIsLoading(false); } return; }
         }
-        let query = supabase.from("students").select(select, { count: "exact" });
+        // Fetch the visible page independently of the total count. An exact
+        // count makes PostgREST scan the entire students table before it can
+        // return the first 50 rows, which is the main source of the slow/timeout
+        // experience in Manage Students. The estimated count is planner-backed
+        // and keeps pagination responsive while remaining useful for the UI.
+        let query = supabase.from("students").select(select, { count: "estimated" });
         if (statusFilter === "Active") query = query.eq("status", "active");
         if (statusFilter === "Inactive") query = query.neq("status", "active");
         const term = search.trim().replaceAll(",", " ");
