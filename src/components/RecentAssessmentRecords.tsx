@@ -10,11 +10,12 @@ type Row = { id: string; assessment_type: string; assessment_stage: string; asse
 const labels: Record<string, string> = { obs_k_to_3: "OBS (K to 3)", obs_4_to_10: "OBS (4 to 10)", sjt: "SJT", sr: "SR" };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 
-export function RecentAssessmentRecords() {
+export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGroupIds?: string[] }) {
   const access = useProgrammeAccess();
   const [type, setType] = useState(""); const [schoolId, setSchoolId] = useState(""); const [groupId, setGroupId] = useState(""); const [date, setDate] = useState("");
   const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState(""); const [loading, setLoading] = useState(true);
   const facilitatorOnly = access.roleCode === "facilitator" && !access.isOrgWide;
+  const facilitatorViewActive = selectedGroupIds.length > 0;
 
   useEffect(() => {
     const supabase = getSupabaseClient(); if (!supabase) return;
@@ -26,8 +27,9 @@ export function RecentAssessmentRecords() {
       setSchools((schoolResult.data ?? []) as Option[]); setGroups((groupResult.data ?? []) as Group[]);
     });
   }, []);
-  const visibleSchools = useMemo(() => schools.filter((item) => !facilitatorOnly || access.schoolIds.includes(item.id)), [schools, access.schoolIds.join(","), facilitatorOnly]);
-  const visibleGroups = useMemo(() => groups.filter((item) => (!facilitatorOnly || access.groupIds.includes(item.id)) && (!schoolId || first(item.school_grade_divisions)?.school_partner_id === schoolId)), [groups, schoolId, access.groupIds.join(","), facilitatorOnly]);
+  const selectedSchoolIds = useMemo(() => new Set(groups.filter((item) => selectedGroupIds.includes(item.id)).map((item) => first(item.school_grade_divisions)?.school_partner_id).filter((id): id is string => Boolean(id))), [groups, selectedGroupIds.join(",")]);
+  const visibleSchools = useMemo(() => schools.filter((item) => (!facilitatorOnly || access.schoolIds.includes(item.id)) && (!facilitatorViewActive || selectedSchoolIds.has(item.id))), [schools, access.schoolIds.join(","), facilitatorOnly, facilitatorViewActive, selectedSchoolIds]);
+  const visibleGroups = useMemo(() => groups.filter((item) => (!facilitatorOnly || access.groupIds.includes(item.id)) && (!facilitatorViewActive || selectedGroupIds.includes(item.id)) && (!schoolId || first(item.school_grade_divisions)?.school_partner_id === schoolId)), [groups, schoolId, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly, facilitatorViewActive]);
   useEffect(() => { if (groupId && !visibleGroups.some((item) => item.id === groupId)) setGroupId(""); }, [groupId, visibleGroups]);
 
   async function load() {
@@ -58,7 +60,7 @@ export function RecentAssessmentRecords() {
       for (const row of groupRows ?? []) groupDetails.set(row.id, row);
       const rows = assessments.flatMap((item) => {
         const enrolment = enrolments.get(item.student_enrolment_id); const student = students.get(enrolment?.student_id); const group = groupDetails.get(item.group_id || enrolment?.programme_group_id); const structure = first(group?.school_grade_divisions); const school = first(structure?.schools_partners);
-        if (!student || !group || !structure || !school || (facilitatorOnly && !access.groupIds.includes(item.group_id)) || (type && item.assessment_type !== type) || (schoolId && structure.school_partner_id !== schoolId) || (groupId && item.group_id !== groupId) || (date && item.assessment_date !== date)) return [];
+        if (!student || !group || !structure || !school || (facilitatorOnly && !access.groupIds.includes(item.group_id)) || (facilitatorViewActive && !selectedGroupIds.includes(item.group_id)) || (type && item.assessment_type !== type) || (schoolId && structure.school_partner_id !== schoolId) || (groupId && item.group_id !== groupId) || (date && item.assessment_date !== date)) return [];
         return [{ id: item.id, assessment_type: item.assessment_type, assessment_stage: item.assessment_stage, assessment_date: item.assessment_date, item_responses: item.item_responses || {}, groupId: item.group_id, academicGrade: Number(structure.grade), schoolId: structure.school_partner_id, school: school.name, group: group.group_name, studentName: student.name, studentUid: student.student_uid, enrolmentId: item.student_enrolment_id }];
       }).slice(0, 50) as Row[];
       setRecords(rows);
@@ -66,7 +68,7 @@ export function RecentAssessmentRecords() {
       setRecords([]); setNotice(`Could not load assessment records: ${error instanceof Error ? error.message : "Please try again."}`);
     } finally { setLoading(false); }
   }
-  useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), facilitatorOnly]);
+  useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly]);
   const edit = (record: Row) => window.dispatchEvent(new CustomEvent("apni-shala-edit-assessment", { detail: record }));
   async function remove(record: Row) { if (!window.confirm(`Delete ${labels[record.assessment_type] || record.assessment_type} for ${record.studentName}? This cannot be undone.`)) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from("assessment_records").delete().eq("id", record.id); if (error) { setNotice(`Could not delete assessment: ${error.message}`); return; } setNotice("Assessment deleted successfully."); await load(); }
 

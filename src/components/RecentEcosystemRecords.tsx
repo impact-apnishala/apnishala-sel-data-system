@@ -10,13 +10,14 @@ type Kind = "Educator engagement" | "Caregiver engagement" | "Educator attendanc
 type Row = { id: string; table: string; kind: Kind; date: string; schoolId: string; groupId?: string; detail: string };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 
-export function RecentEcosystemRecords() {
+export function RecentEcosystemRecords({ selectedGroupIds = [] }: { selectedGroupIds?: string[] }) {
   const access = useProgrammeAccess();
   const [kind, setKind] = useState("all"); const [schoolId, setSchoolId] = useState(""); const [groupId, setGroupId] = useState(""); const [date, setDate] = useState("");
   const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState(""); const [editing, setEditing] = useState<Row | null>(null); const [editDate, setEditDate] = useState(""); const [editDetail, setEditDetail] = useState("");
   const facilitatorOnly = access.roleCode === "facilitator" && !access.isOrgWide;
+  const facilitatorViewActive = selectedGroupIds.length > 0;
   const canUseSchool = (id: string) => !facilitatorOnly || access.schoolIds.includes(id);
-  const canUseGroup = (id?: string) => !facilitatorOnly || !id || access.groupIds.includes(id);
+  const canUseGroup = (id?: string) => (!facilitatorOnly || !id || access.groupIds.includes(id)) && (!facilitatorViewActive || !id || selectedGroupIds.includes(id));
 
   useEffect(() => {
     const supabase = getSupabaseClient(); if (!supabase) return;
@@ -28,7 +29,8 @@ export function RecentEcosystemRecords() {
       setSchools((schoolResult.data ?? []) as Option[]); setGroups((groupResult.data ?? []) as Group[]);
     });
   }, []);
-  const visibleSchools = useMemo(() => schools.filter((item) => canUseSchool(item.id)), [schools, access.schoolIds.join(","), facilitatorOnly]);
+  const selectedSchoolIds = useMemo(() => new Set(groups.filter((item) => selectedGroupIds.includes(item.id)).map((item) => first(item.school_grade_divisions)?.school_partner_id).filter((id): id is string => Boolean(id))), [groups, selectedGroupIds.join(",")]);
+  const visibleSchools = useMemo(() => schools.filter((item) => canUseSchool(item.id) && (!facilitatorViewActive || selectedSchoolIds.has(item.id))), [schools, access.schoolIds.join(","), facilitatorOnly, facilitatorViewActive, selectedSchoolIds]);
   const visibleGroups = useMemo(() => groups.filter((item) => canUseGroup(item.id) && (!schoolId || first(item.school_grade_divisions)?.school_partner_id === schoolId)), [groups, schoolId, access.groupIds.join(","), facilitatorOnly]);
   useEffect(() => { if (groupId && !visibleGroups.some((item) => item.id === groupId)) setGroupId(""); }, [groupId, visibleGroups]);
 
@@ -51,10 +53,10 @@ export function RecentEcosystemRecords() {
       ...((caregiverAttendance.data ?? []) as any[]).map((item) => ({ id: item.id, table: "caregiver_attendance_sessions", kind: "Caregiver attendance" as Kind, date: item.attendance_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: "Attendance recorded" })),
       ...((cofacilitation.data ?? []) as any[]).map((item) => ({ id: item.id, table: "cofacilitation_records", kind: "Co-facilitation" as Kind, date: item.cofacilitation_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: item.topic_covered || "Co-facilitation" })),
       ...((communityVisits.data ?? []) as any[]).map((item) => ({ id: item.id, table: "community_visits", kind: "Community visit" as Kind, date: item.visit_date, schoolId: item.school_partner_id, groupId: item.group_id, detail: `${item.visit_term === "term_2" ? "Term 2" : "Term 1"} · ${item.houses_visited} houses visited`, source: item })),
-    ] as Row[]).filter((item) => canUseSchool(item.schoolId) && canUseGroup(item.groupId) && (kind === "all" || item.kind === kind) && (!schoolId || item.schoolId === schoolId) && (!groupId || item.groupId === groupId) && (!date || item.date === date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
+    ] as Row[]).filter((item) => canUseSchool(item.schoolId) && (!facilitatorViewActive || (item.groupId ? selectedGroupIds.includes(item.groupId) : selectedSchoolIds.has(item.schoolId))) && canUseGroup(item.groupId) && (kind === "all" || item.kind === kind) && (!schoolId || item.schoolId === schoolId) && (!groupId || item.groupId === groupId) && (!date || item.date === date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
     setRecords(rows);
   }
-  useEffect(() => { void load(); }, [kind, schoolId, groupId, date, access.schoolIds.join(","), access.groupIds.join(","), facilitatorOnly]);
+  useEffect(() => { void load(); }, [kind, schoolId, groupId, date, access.schoolIds.join(","), access.groupIds.join(","), selectedGroupIds.join(","), selectedSchoolIds, facilitatorOnly]);
   const schoolName = (id: string) => schools.find((school) => school.id === id)?.name || "—";
   const groupName = (id?: string) => groups.find((group) => group.id === id)?.group_name || "—";
   function beginEdit(record: Row) { document.querySelector("details.add-record-menu")?.setAttribute("open", ""); if (record.table === "community_visits") { const source = (record as Row & { source?: unknown }).source; window.dispatchEvent(new CustomEvent("apni-shala-edit-community-visit", { detail: source || record })); return; } if (record.table === "educator_engagements" || record.table === "caregiver_engagements") { window.dispatchEvent(new CustomEvent("apni-shala-edit-ecosystem-engagement", { detail: { id: record.id, kind: record.kind } })); return; } if (record.table === "educator_attendance_sessions" || record.table === "caregiver_attendance_sessions") { window.dispatchEvent(new CustomEvent("apni-shala-edit-ecosystem-attendance", { detail: { id: record.id, kind: record.kind } })); return; } setEditing(record); setEditDate(record.date); setEditDetail(record.detail); }
