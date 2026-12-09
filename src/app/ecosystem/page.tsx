@@ -8,16 +8,16 @@ import { KqBadge } from "@/components/KqBadge";
 import { RecentEcosystemRecords } from "@/components/RecentEcosystemRecords";
 
 export default function EcosystemPage() {
-  const { filters, setFilters, groups, schools, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const { filters, setFilters, groups, schools, academicYears, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
   const dimension = isFacilitatorView || filters.groups.length ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
 
-  return <AppShell title="Ecosystem" description="Live educator and caregiver engagement, participation, and co-facilitation.">
+  return <AppShell title="Ecosystem" description="Live educator and caregiver engagement, participation, and co-facilitation." academicYear={filters.academicYear}>
     <div className="reach-page-actions"><EcosystemAddRecordMenu /></div>
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} academicYears={academicYears} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} School-level engagement records are shown for the selected Groups within each School/Partner.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid ecosystem-scorecards"><article className="metric"><small className="metric-index">Scorecard 2.1</small><strong>{total("educatorCompletion")}</strong><span>Educator engagements recorded</span></article><article className="metric"><small className="metric-index">Scorecard 2.2</small><strong>{total("caregiverCompletion")}</strong><span>Caregiver engagements recorded</span></article><article className="metric"><small className="metric-index">Scorecard 2.3</small><strong>{total("cofacilitated")}</strong><span>Co-facilitated sessions recorded</span></article></section>

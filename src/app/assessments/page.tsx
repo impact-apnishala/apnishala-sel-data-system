@@ -99,7 +99,7 @@ function AssessmentOutcomeScorecards({ academicYear, schoolNames, groupKeys, sel
 }
 
 export default function AssessmentsPage() {
-  const { filters, setFilters, groups, schools, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const { filters, setFilters, groups, schools, academicYears, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
@@ -107,9 +107,9 @@ export default function AssessmentsPage() {
   const dimension = isFacilitatorView || filters.groups.length ? "Group" : "School/Partner";
   const assessmentTotal = Math.round(shown.reduce((sum, row) => sum + Object.values(row.assessment).reduce((subtotal, value) => subtotal + value, 0), 0) / Math.max(1, shown.length * 4));
 
-  return <AppShell title="Assessments" description="Assessment completion, support needs, scores and progress.">
+  return <AppShell title="Assessments" description="Assessment completion, support needs, scores and progress." academicYear={filters.academicYear}>
     <div className="reach-page-actions"><AssessmentAddRecordMenu /></div>
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} academicYears={academicYears} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} Assessment results are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid ecosystem-scorecards"><article className="metric"><small className="metric-index">Scorecard 3.3</small><strong>{assessmentTotal}%</strong><span>SEL assessments completed</span></article><AssessmentOutcomeScorecards academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} /></section>

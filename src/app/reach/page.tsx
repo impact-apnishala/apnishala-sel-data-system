@@ -13,7 +13,7 @@ import { getSupabaseClient } from "@/lib/supabase";
 function Card({ number, label, index }: { number: string; label: string; index: string }) { return <article className="metric"><small className="metric-index">Scorecard {index}</small><strong>{number}</strong><span>{label}</span></article>; }
 
 export default function ReachPage() {
-  const { filters, setFilters, groups, schools, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
+  const { filters, setFilters, groups, schools, academicYears, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
@@ -39,9 +39,9 @@ export default function ReachPage() {
     if (live) setHistoricTotals({ schools: schoolsResult.count ?? 0, groups: groupsResult.count ?? 0, students: studentsResult.count ?? 0 });
   })(); return () => { live = false; }; }, [filters.academicYear]);
 
-  return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion.">
+  return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion." academicYear={filters.academicYear}>
     <div className="reach-page-actions"><ReachAddRecordMenu academicYear={filters.academicYear} /></div>
-    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
+    <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} academicYears={academicYears} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>
       <section className="metric-grid reach-scorecards">
