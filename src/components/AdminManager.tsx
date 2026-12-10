@@ -123,37 +123,38 @@ export function AdminManager({ section }: { section: string }) {
     const timer = window.setTimeout(() => { void (async () => {
       setIsLoading(true);
       setStudentTotalLoading(true);
+      setNotice("");
       try {
         const select = "id, student_uid, name, gender, enrollment_year, status, joining_date, leaving_date";
-        let allowedStudentIds: string[] | null = null;
-        if (studentGroupFilter || studentSchoolFilter) {
-          let enrolmentQuery = supabase.from("student_enrolments").select("student_id, programme_group_id, programme_groups:groups!student_enrolments_programme_group_id_fkey(id, school_grade_divisions!inner(school_partner_id))").eq("status", "active");
-          if (studentGroupFilter) enrolmentQuery = enrolmentQuery.eq("programme_group_id", studentGroupFilter);
-          if (studentSchoolFilter) enrolmentQuery = enrolmentQuery.eq("programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
-          const { data, error } = await enrolmentQuery;
-          if (error) throw error;
-          allowedStudentIds = [...new Set((data ?? []).map((row) => row.student_id))];
-          if (!allowedStudentIds.length) { if (live) { setRows([]); setStudentTotal(0); setStudentTotalLoading(false); setIsLoading(false); } return; }
-        }
-        // Fetch the visible page independently of the total count. The first
-        // page stays fast; an exact count is requested in the background so
-        // the pagination label is accurate without delaying the table.
-        let query = supabase.from("students").select(select, { count: "estimated" });
+        const hasSchoolOrGroupFilter = Boolean(studentSchoolFilter || studentGroupFilter);
+        const filterRelationship = ",student_enrolments!inner(status,programme_group_id,programme_groups:groups!student_enrolments_programme_group_id_fkey!inner(id,school_grade_divisions!inner(school_partner_id)))";
+        const filteredSelect = `${select}${hasSchoolOrGroupFilter ? filterRelationship : ""}`;
+        const term = search.trim().replaceAll(",", " ");
+        let query = supabase.from("students").select(filteredSelect, { count: "estimated" });
         if (statusFilter === "Active") query = query.eq("status", "active");
         if (statusFilter === "Inactive") query = query.neq("status", "active");
-        const term = search.trim().replaceAll(",", " ");
         if (term) query = query.or(`name.ilike.%${term}%,student_uid.ilike.%${term}%`);
-        if (allowedStudentIds) query = query.in("id", allowedStudentIds);
+        if (hasSchoolOrGroupFilter) query = query.eq("student_enrolments.status", "active");
+        if (studentGroupFilter) query = query.eq("student_enrolments.programme_group_id", studentGroupFilter);
+        if (studentSchoolFilter) query = query.eq("student_enrolments.programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
         const from = studentPage * 50;
         const { data: studentRows, count, error } = await query.order("created_at", { ascending: false }).range(from, from + 49);
         if (error) throw error;
-        let exactCountQuery = supabase.from("students").select("id", { count: "exact", head: true });
+        let exactCountQuery = supabase.from("students").select(`id${hasSchoolOrGroupFilter ? filterRelationship : ""}`, { count: "exact", head: true });
         if (statusFilter === "Active") exactCountQuery = exactCountQuery.eq("status", "active");
         if (statusFilter === "Inactive") exactCountQuery = exactCountQuery.neq("status", "active");
         if (term) exactCountQuery = exactCountQuery.or(`name.ilike.%${term}%,student_uid.ilike.%${term}%`);
-        if (allowedStudentIds) exactCountQuery = exactCountQuery.in("id", allowedStudentIds);
+        if (hasSchoolOrGroupFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.status", "active");
+        if (studentGroupFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.programme_group_id", studentGroupFilter);
+        if (studentSchoolFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
         const ids = (studentRows ?? []).map((row) => row.id);
-        const enrolments = ids.length ? await supabase.from("student_enrolments").select("id, student_id, group_id, programme_group_id, academic_year_id, status, groups:groups!student_enrolments_group_id_fkey(group_name, school_grade_divisions(grade, division, school_partner_id)), programme_groups:groups!student_enrolments_programme_group_id_fkey(group_name), academic_years(label)").in("student_id", ids).eq("status", "active") : { data: [], error: null };
+        const enrolmentSelect = hasSchoolOrGroupFilter
+          ? "id, student_id, group_id, programme_group_id, academic_year_id, status, groups:groups!student_enrolments_group_id_fkey(group_name, school_grade_divisions(grade, division, school_partner_id)), programme_groups:groups!student_enrolments_programme_group_id_fkey!inner(group_name, school_grade_divisions!inner(school_partner_id)), academic_years(label)"
+          : "id, student_id, group_id, programme_group_id, academic_year_id, status, groups:groups!student_enrolments_group_id_fkey(group_name, school_grade_divisions(grade, division, school_partner_id)), programme_groups:groups!student_enrolments_programme_group_id_fkey(group_name), academic_years(label)";
+        let enrolmentsQuery = supabase.from("student_enrolments").select(enrolmentSelect).in("student_id", ids).eq("status", "active");
+        if (studentGroupFilter) enrolmentsQuery = enrolmentsQuery.eq("programme_group_id", studentGroupFilter);
+        if (studentSchoolFilter) enrolmentsQuery = enrolmentsQuery.eq("programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
+        const enrolments = ids.length ? await enrolmentsQuery : { data: [], error: null };
         if (enrolments.error) throw enrolments.error;
         type StudentRow = { id: string; student_uid: string; name: string; gender: string; status: string; joining_date: string | null; leaving_date: string | null };
         type EnrolmentRow = { id: string; student_id: string; group_id: string; programme_group_id: string; academic_year_id: string; groups: Related<{ group_name: string; school_grade_divisions: Related<{ grade: number; division: string; school_partner_id: string }> }>; programme_groups: Related<{ group_name: string }>; academic_years: Related<{ label: string }> };
@@ -162,7 +163,7 @@ export function AdminManager({ section }: { section: string }) {
         const mapped = (studentRows as StudentRow[] ?? []).map((row) => { const enrolment = enrolmentByStudent.get(row.id); const group = firstRelated(enrolment?.groups); const programmeGroup = firstRelated(enrolment?.programme_groups); const structure = firstRelated(group?.school_grade_divisions); return { id: row.id, name: row.name, status: row.status === "pass_out" ? "Passed out" : row.status === "dropout" ? "Dropout" : "Active", detail: `${row.student_uid} · Academic: ${group?.group_name || "—"} · Programme: ${programmeGroup?.group_name || "—"}`, studentUid: row.student_uid, academicGroupName: group?.group_name || "—", programmeGroupName: programmeGroup?.group_name || "—", gender: row.gender[0].toUpperCase() + row.gender.slice(1), school: structure?.school_partner_id || "", grade: String(structure?.grade ?? "").padStart(2, "0"), division: structure?.division || "", group: enrolment?.group_id || "", programmeGroup: enrolment?.programme_group_id || "", academicYear: enrolment?.academic_year_id || "", enrolmentId: enrolment?.id || "", joiningDate: row.joining_date || "", leavingDate: row.leaving_date || "" }; });
         if (live) { setRows(mapped); setStudentTotal(count ?? 0); setIsLoading(false); }
         void exactCountQuery.then(({ count: exactCount, error: exactCountError }) => { if (live) { if (!exactCountError && typeof exactCount === "number") setStudentTotal(exactCount); setStudentTotalLoading(false); } });
-      } catch (error) { if (live) { setIsLoading(false); setStudentTotalLoading(false); setNotice(`Could not load records: ${(error as Error).message}`); } }
+      } catch (error) { if (live) { setRows([]); setStudentTotal(0); setIsLoading(false); setStudentTotalLoading(false); setNotice(`Could not load records: ${(error as Error).message}`); } }
     })(); }, 180);
     return () => { live = false; window.clearTimeout(timer); };
   }, [section, search, statusFilter, studentSchoolFilter, studentGroupFilter, studentPage]);
