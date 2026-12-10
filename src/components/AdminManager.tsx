@@ -125,47 +125,50 @@ export function AdminManager({ section }: { section: string }) {
       setStudentTotalLoading(true);
       setNotice("");
       try {
-        const select = "id, student_uid, name, gender, enrollment_year, status, joining_date, leaving_date";
-        const hasSchoolOrGroupFilter = Boolean(studentSchoolFilter || studentGroupFilter);
-        const filterRelationship = ",student_enrolments!inner(status,programme_group_id,programme_groups:groups!student_enrolments_programme_group_id_fkey!inner(id,school_grade_divisions!inner(school_partner_id)))";
-        const filteredSelect = `${select}${hasSchoolOrGroupFilter ? filterRelationship : ""}`;
-        const term = search.trim().replaceAll(",", " ");
-        let query = supabase.from("students").select(filteredSelect, { count: hasSchoolOrGroupFilter ? "exact" : "estimated" });
-        if (statusFilter === "Active") query = query.eq("status", "active");
-        if (statusFilter === "Inactive") query = query.neq("status", "active");
-        if (term) query = query.or(`name.ilike.%${term}%,student_uid.ilike.%${term}%`);
-        if (hasSchoolOrGroupFilter) query = query.eq("student_enrolments.status", "active");
-        if (studentGroupFilter) query = query.eq("student_enrolments.programme_group_id", studentGroupFilter);
-        if (studentSchoolFilter) query = query.eq("student_enrolments.programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
-        const from = studentPage * 50;
-        const { data: studentRows, count, error } = await query.order("created_at", { ascending: false }).range(from, from + 49);
+        const { data, error } = await supabase.rpc("manage_students_page", {
+          p_school_partner_id: studentSchoolFilter || null,
+          p_programme_group_id: studentGroupFilter || null,
+          p_status_filter: statusFilter,
+          p_search: search.trim() || null,
+          p_offset: studentPage * 50,
+          p_limit: 50,
+        });
         if (error) throw error;
-        let exactCountQuery = supabase.from("students").select(`id${hasSchoolOrGroupFilter ? filterRelationship : ""}`, { count: "exact", head: true });
-        if (statusFilter === "Active") exactCountQuery = exactCountQuery.eq("status", "active");
-        if (statusFilter === "Inactive") exactCountQuery = exactCountQuery.neq("status", "active");
-        if (term) exactCountQuery = exactCountQuery.or(`name.ilike.%${term}%,student_uid.ilike.%${term}%`);
-        if (hasSchoolOrGroupFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.status", "active");
-        if (studentGroupFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.programme_group_id", studentGroupFilter);
-        if (studentSchoolFilter) exactCountQuery = exactCountQuery.eq("student_enrolments.programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
-        const ids = (studentRows ?? []).map((row) => row.id);
-        const enrolmentSelect = hasSchoolOrGroupFilter
-          ? "id, student_id, group_id, programme_group_id, academic_year_id, status, groups:groups!student_enrolments_group_id_fkey(group_name, school_grade_divisions(grade, division, school_partner_id)), programme_groups:groups!student_enrolments_programme_group_id_fkey!inner(group_name, school_grade_divisions!inner(school_partner_id)), academic_years(label)"
-          : "id, student_id, group_id, programme_group_id, academic_year_id, status, groups:groups!student_enrolments_group_id_fkey(group_name, school_grade_divisions(grade, division, school_partner_id)), programme_groups:groups!student_enrolments_programme_group_id_fkey(group_name), academic_years(label)";
-        let enrolmentsQuery = supabase.from("student_enrolments").select(enrolmentSelect).in("student_id", ids).eq("status", "active");
-        if (studentGroupFilter) enrolmentsQuery = enrolmentsQuery.eq("programme_group_id", studentGroupFilter);
-        if (studentSchoolFilter) enrolmentsQuery = enrolmentsQuery.eq("programme_groups.school_grade_divisions.school_partner_id", studentSchoolFilter);
-        const enrolments = ids.length ? await enrolmentsQuery : { data: [], error: null };
-        if (enrolments.error) throw enrolments.error;
-        type StudentRow = { id: string; student_uid: string; name: string; gender: string; status: string; joining_date: string | null; leaving_date: string | null };
-        type EnrolmentRow = { id: string; student_id: string; group_id: string; programme_group_id: string; academic_year_id: string; groups: Related<{ group_name: string; school_grade_divisions: Related<{ grade: number; division: string; school_partner_id: string }> }>; programme_groups: Related<{ group_name: string }>; academic_years: Related<{ label: string }> };
-        const enrolmentByStudent = new Map<string, EnrolmentRow>();
-        (enrolments.data as EnrolmentRow[] ?? []).forEach((row) => { if (!enrolmentByStudent.has(row.student_id)) enrolmentByStudent.set(row.student_id, row); });
-        const mapped = (studentRows as StudentRow[] ?? []).map((row) => { const enrolment = enrolmentByStudent.get(row.id); const group = firstRelated(enrolment?.groups); const programmeGroup = firstRelated(enrolment?.programme_groups); const structure = firstRelated(group?.school_grade_divisions); return { id: row.id, name: row.name, status: row.status === "pass_out" ? "Passed out" : row.status === "dropout" ? "Dropout" : "Active", detail: `${row.student_uid} · Academic: ${group?.group_name || "—"} · Programme: ${programmeGroup?.group_name || "—"}`, studentUid: row.student_uid, academicGroupName: group?.group_name || "—", programmeGroupName: programmeGroup?.group_name || "—", gender: row.gender[0].toUpperCase() + row.gender.slice(1), school: structure?.school_partner_id || "", grade: String(structure?.grade ?? "").padStart(2, "0"), division: structure?.division || "", group: enrolment?.group_id || "", programmeGroup: enrolment?.programme_group_id || "", academicYear: enrolment?.academic_year_id || "", enrolmentId: enrolment?.id || "", joiningDate: row.joining_date || "", leavingDate: row.leaving_date || "" }; });
-        if (live) { setRows(mapped); setStudentTotal(count ?? 0); setIsLoading(false); }
-        if (hasSchoolOrGroupFilter) {
+        const page = data as {
+          total: number;
+          rows: Array<{
+            id: string; student_uid: string; name: string; gender: string;
+            status: string; joining_date: string | null; leaving_date: string | null;
+            enrolment_id: string | null; group_id: string | null; programme_group_id: string | null;
+            academic_year_id: string | null; academic_group_name: string | null;
+            programme_group_name: string | null; school_partner_id: string | null;
+            grade: number | null; division: string | null;
+          }>;
+        };
+        const mapped = (page?.rows ?? []).map((row) => ({
+          id: row.id,
+          name: row.name,
+          status: row.status === "pass_out" ? "Passed out" : row.status === "dropout" ? "Dropout" : "Active",
+          detail: `${row.student_uid} · Academic: ${row.academic_group_name || "—"} · Programme: ${row.programme_group_name || "—"}`,
+          studentUid: row.student_uid,
+          academicGroupName: row.academic_group_name || "—",
+          programmeGroupName: row.programme_group_name || "—",
+          gender: row.gender ? row.gender[0].toUpperCase() + row.gender.slice(1) : "—",
+          school: row.school_partner_id || "",
+          grade: String(row.grade ?? "").padStart(2, "0"),
+          division: row.division || "",
+          group: row.group_id || "",
+          programmeGroup: row.programme_group_id || "",
+          academicYear: row.academic_year_id || "",
+          enrolmentId: row.enrolment_id || "",
+          joiningDate: row.joining_date || "",
+          leavingDate: row.leaving_date || "",
+        }));
+        if (live) {
+          setRows(mapped);
+          setStudentTotal(Number(page?.total) || 0);
+          setIsLoading(false);
           setStudentTotalLoading(false);
-        } else {
-          void exactCountQuery.then(({ count: exactCount, error: exactCountError }) => { if (live) { if (!exactCountError && typeof exactCount === "number") setStudentTotal(exactCount); setStudentTotalLoading(false); } });
         }
       } catch (error) { if (live) { const queryError = error as { message?: string; code?: string; details?: string; hint?: string }; const explanation = [queryError.message, queryError.code, queryError.details, queryError.hint].filter(Boolean).join(" · "); setRows([]); setStudentTotal(0); setIsLoading(false); setStudentTotalLoading(false); setNotice(`Could not load records: ${explanation || "Unknown database error"}`); } }
     })(); }, 180);
