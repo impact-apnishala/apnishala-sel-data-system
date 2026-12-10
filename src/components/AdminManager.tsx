@@ -130,7 +130,7 @@ export function AdminManager({ section }: { section: string }) {
         const filterRelationship = ",student_enrolments!inner(status,programme_group_id,programme_groups:groups!student_enrolments_programme_group_id_fkey!inner(id,school_grade_divisions!inner(school_partner_id)))";
         const filteredSelect = `${select}${hasSchoolOrGroupFilter ? filterRelationship : ""}`;
         const term = search.trim().replaceAll(",", " ");
-        let query = supabase.from("students").select(filteredSelect, { count: "estimated" });
+        let query = supabase.from("students").select(filteredSelect, { count: hasSchoolOrGroupFilter ? "exact" : "estimated" });
         if (statusFilter === "Active") query = query.eq("status", "active");
         if (statusFilter === "Inactive") query = query.neq("status", "active");
         if (term) query = query.or(`name.ilike.%${term}%,student_uid.ilike.%${term}%`);
@@ -162,8 +162,12 @@ export function AdminManager({ section }: { section: string }) {
         (enrolments.data as EnrolmentRow[] ?? []).forEach((row) => { if (!enrolmentByStudent.has(row.student_id)) enrolmentByStudent.set(row.student_id, row); });
         const mapped = (studentRows as StudentRow[] ?? []).map((row) => { const enrolment = enrolmentByStudent.get(row.id); const group = firstRelated(enrolment?.groups); const programmeGroup = firstRelated(enrolment?.programme_groups); const structure = firstRelated(group?.school_grade_divisions); return { id: row.id, name: row.name, status: row.status === "pass_out" ? "Passed out" : row.status === "dropout" ? "Dropout" : "Active", detail: `${row.student_uid} · Academic: ${group?.group_name || "—"} · Programme: ${programmeGroup?.group_name || "—"}`, studentUid: row.student_uid, academicGroupName: group?.group_name || "—", programmeGroupName: programmeGroup?.group_name || "—", gender: row.gender[0].toUpperCase() + row.gender.slice(1), school: structure?.school_partner_id || "", grade: String(structure?.grade ?? "").padStart(2, "0"), division: structure?.division || "", group: enrolment?.group_id || "", programmeGroup: enrolment?.programme_group_id || "", academicYear: enrolment?.academic_year_id || "", enrolmentId: enrolment?.id || "", joiningDate: row.joining_date || "", leavingDate: row.leaving_date || "" }; });
         if (live) { setRows(mapped); setStudentTotal(count ?? 0); setIsLoading(false); }
-        void exactCountQuery.then(({ count: exactCount, error: exactCountError }) => { if (live) { if (!exactCountError && typeof exactCount === "number") setStudentTotal(exactCount); setStudentTotalLoading(false); } });
-      } catch (error) { if (live) { setRows([]); setStudentTotal(0); setIsLoading(false); setStudentTotalLoading(false); setNotice(`Could not load records: ${(error as Error).message}`); } }
+        if (hasSchoolOrGroupFilter) {
+          setStudentTotalLoading(false);
+        } else {
+          void exactCountQuery.then(({ count: exactCount, error: exactCountError }) => { if (live) { if (!exactCountError && typeof exactCount === "number") setStudentTotal(exactCount); setStudentTotalLoading(false); } });
+        }
+      } catch (error) { if (live) { const queryError = error as { message?: string; code?: string; details?: string; hint?: string }; const explanation = [queryError.message, queryError.code, queryError.details, queryError.hint].filter(Boolean).join(" · "); setRows([]); setStudentTotal(0); setIsLoading(false); setStudentTotalLoading(false); setNotice(`Could not load records: ${explanation || "Unknown database error"}`); } }
     })(); }, 180);
     return () => { live = false; window.clearTimeout(timer); };
   }, [section, search, statusFilter, studentSchoolFilter, studentGroupFilter, studentPage]);
