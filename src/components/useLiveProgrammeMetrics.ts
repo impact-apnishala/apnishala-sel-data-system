@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
+import { academicMonthCalendarYear, academicQuarterDateRange, academicQuarterForMonth } from "@/lib/academic-quarters";
 
 export type SchoolMetric = { id: string; schoolId: string; name: string; groups: number; students: number; sessionCompletion: number; completedSessions: number; sessionTarget: number; attendanceRate: number; classroomCompletion: number; oneToOneCompletion: number; educatorCompletion: number; educatorParticipation: number | null; caregiverCompletion: number; caregiverParticipation: number; cofacilitated: number; assessment: Record<string, number>; assessmentEligible: Record<string, number> };
 type Scope = { id: string; schoolId: string; name: string; groups: number; groupIds: Set<string> };
@@ -14,10 +15,10 @@ type ReportingPeriod = { start: string; end: string; quarter: number; label: str
 function reportingPeriod(academicYear: string, monthFilter: string): ReportingPeriod {
   const startYear = Number(academicYear.slice(0, 4)) || new Date().getFullYear();
   const selectedMonth = monthFilter ? months.indexOf(monthFilter) + 1 : new Date().getMonth() + 1;
-  const calendarYear = selectedMonth >= 6 ? startYear : startYear + 1;
-  if (monthFilter) { const lastDay = new Date(calendarYear, selectedMonth, 0).getDate(); return { start: `${calendarYear}-${String(selectedMonth).padStart(2, "0")}-01`, end: `${calendarYear}-${String(selectedMonth).padStart(2, "0")}-${lastDay}`, quarter: selectedMonth >= 6 && selectedMonth <= 8 ? 1 : selectedMonth <= 11 && selectedMonth >= 9 ? 2 : selectedMonth === 12 || selectedMonth <= 2 ? 3 : 4, label: monthFilter, isMonth: true }; }
-  const quarter = selectedMonth >= 6 && selectedMonth <= 8 ? 1 : selectedMonth >= 9 && selectedMonth <= 11 ? 2 : selectedMonth === 12 || selectedMonth <= 2 ? 3 : 4;
-  const dates = quarter === 1 ? [`${startYear}-06-01`, `${startYear}-08-31`] : quarter === 2 ? [`${startYear}-09-01`, `${startYear}-11-30`] : quarter === 3 ? [`${startYear}-12-01`, `${startYear + 1}-02-28`] : [`${startYear + 1}-03-01`, `${startYear + 1}-05-31`];
+  const calendarYear = academicMonthCalendarYear(academicYear, selectedMonth);
+  if (monthFilter) { const lastDay = new Date(calendarYear, selectedMonth, 0).getDate(); return { start: `${calendarYear}-${String(selectedMonth).padStart(2, "0")}-01`, end: `${calendarYear}-${String(selectedMonth).padStart(2, "0")}-${lastDay}`, quarter: academicQuarterForMonth(selectedMonth), label: monthFilter, isMonth: true }; }
+  const quarter = academicQuarterForMonth(selectedMonth);
+  const dates = academicQuarterDateRange(academicYear, quarter);
   return { start: dates[0], end: dates[1], quarter, label: `Quarter ${quarter}`, isMonth: false };
 }
 function academicYearPeriod(academicYear: string): ReportingPeriod {

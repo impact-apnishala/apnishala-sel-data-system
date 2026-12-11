@@ -2,17 +2,16 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
+import { academicQuarterForMonth, academicQuarters } from "@/lib/academic-quarters";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
 type School = { id: string; name: string };
 type AcademicYear = { id: string; label: string };
 
 const targetManagerRoles = ["admin", "associate_programme_lead", "programme_lead", "co_director", "director"];
-const quarterNames = ["June–August", "September–November", "December–February", "March–May"];
-
 function currentQuarter() {
   const month = new Date().getMonth() + 1;
-  return month >= 6 && month <= 8 ? 1 : month >= 9 && month <= 11 ? 2 : month === 12 || month <= 2 ? 3 : 4;
+  return academicQuarterForMonth(month);
 }
 
 export function SessionTargetsEntry({ academicYear, triggerLabel = "Submit Sessions Target" }: { academicYear: string; triggerLabel?: string }) {
@@ -127,7 +126,7 @@ export function SessionTargetsEntry({ academicYear, triggerLabel = "Submit Sessi
           {academicYears.map((year) => <option key={year.id} value={year.label}>{year.label}</option>)}
         </select></label>
         <label>Quarter<select required value={quarter} onChange={(event) => setQuarter(Number(event.target.value))}>
-          {quarterNames.map((name, index) => <option key={name} value={index + 1}>Quarter {index + 1} · {name}</option>)}
+          {academicQuarters.map(({ number, label }) => <option key={number} value={number}>Quarter {number} · {label}</option>)}
         </select></label>
       </div>
       {loading ? <p className="filter-state" role="status">Loading saved targets…</p> : <div className="target-grid">{schools.map((school) => <label key={school.id}>{school.name}<input min="0" step="1" type="number" value={values[school.id] ?? ""} onChange={(event) => setValues((current) => ({ ...current, [school.id]: event.target.value }))} /></label>)}</div>}

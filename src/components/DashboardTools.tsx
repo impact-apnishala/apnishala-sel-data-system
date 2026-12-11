@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
+import { academicQuarters } from "@/lib/academic-quarters";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 import { facilitatorViewChangeEvent, facilitatorViewStorageKey } from "@/components/FacilitatorViewButton";
 
@@ -9,8 +10,7 @@ export type FilterOption = { value: string; label: string; schoolName?: string }
 export type DashboardFiltersValue = { academicYear: string; months: string[]; schools: string[]; groups: string[]; facilitator: string };
 const dashboardFiltersKey = "apni-shala-dashboard-filters-v3";
 export const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const quarterMonthSets = [["June", "July", "August"], ["September", "October", "November"], ["December", "January", "February"], ["March", "April", "May"]] as const;
-export function selectedQuarter(monthSelection: string[]) { const selected = [...new Set(monthSelection)].sort().join("|"); const quarter = quarterMonthSets.findIndex((monthsInQuarter) => [...monthsInQuarter].sort().join("|") === selected); return quarter < 0 ? null : quarter + 1; }
+export function selectedQuarter(monthSelection: string[]) { const selected = [...new Set(monthSelection)].sort().join("|"); const quarter = academicQuarters.findIndex((definition) => [...definition.months].sort().join("|") === selected); return quarter < 0 ? null : quarter + 1; }
 const defaultFilters = (): DashboardFiltersValue => ({ academicYear: "", months: [], schools: [], groups: [], facilitator: "" });
 
 function stringList(value: unknown) { return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : typeof value === "string" && value ? [value] : []; }

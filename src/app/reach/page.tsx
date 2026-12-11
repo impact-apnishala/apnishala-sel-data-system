@@ -9,6 +9,7 @@ import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgr
 import { KqBadge } from "@/components/KqBadge";
 import { useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
+import { academicQuarterForMonth } from "@/lib/academic-quarters";
 
 function Card({ number, label, index }: { number: string; label: string; index: string }) { return <article className="metric"><small className="metric-index">Scorecard {index}</small><strong>{number}</strong><span>{label}</span></article>; }
 
@@ -21,7 +22,7 @@ export default function ReachPage() {
   const quarter = selectedQuarter(filters.months);
   const sessionCompletionView = !filters.months.length || quarter !== null;
   const currentMonth = new Date().getMonth() + 1;
-  const currentQuarter = currentMonth >= 6 && currentMonth <= 8 ? 1 : currentMonth >= 9 && currentMonth <= 11 ? 2 : currentMonth === 12 || currentMonth <= 2 ? 3 : 4;
+  const currentQuarter = academicQuarterForMonth(currentMonth);
   const period = filters.months.length ? filters.months.join(", ") : `Quarter ${currentQuarter}`;
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
   const average = (field: keyof SchoolMetric) => shown.length ? Math.round(total(field) / shown.length) : 0;
