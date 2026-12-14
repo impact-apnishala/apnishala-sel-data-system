@@ -167,7 +167,7 @@ export function ExportDataManager() {
   async function exportData() {
     if (!dataType) { setNotice("Choose a data type."); return; }
     if (dataType === "complete_backup") {
-      if (!["admin", "associate_programme_lead", "programme_lead", "co_director", "director"].includes(access.roleCode)) { setNotice("A complete database backup is available only to administrators and organisation-wide programme leads."); return; }
+      if (access.roleCode !== "admin") { setNotice("A complete database backup is available only to active Admin accounts."); return; }
       const supabase = getSupabaseClient();
       if (!supabase) { setNotice("The database connection is unavailable. Please sign in again and retry."); return; }
       setIsBackingUp(true); setNotice(`Creating a complete snapshot of ${BACKUP_TABLES.length} database tables…`);
@@ -270,7 +270,7 @@ export function ExportDataManager() {
     setNotice(error ? `Export completed, but audit logging failed: ${error.message}` : `${rows.length} record${rows.length === 1 ? "" : "s"} exported successfully.`);
   }
   const isCompleteBackup = dataType === "complete_backup";
-  const canCreateCompleteBackup = ["admin", "associate_programme_lead", "programme_lead", "co_director", "director"].includes(access.roleCode);
+  const canCreateCompleteBackup = access.roleCode === "admin";
   return <section className="panel manager-panel">
     <Link className="text-button" href="/admin">← Back to Admin</Link>
     <h2>Export Data</h2>
