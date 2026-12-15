@@ -57,12 +57,12 @@ export function ErrorReportForm() {
     if (authError || !authData.user) { setNotice({ kind: "error", text: "Your sign-in could not be confirmed. Sign in again, then submit the report." }); return; }
 
     setSaving(true);
-    const contact = escalationContacts[escalationContact];
-    if (!contact) {
+    if (!escalationContact) {
       setSaving(false);
       setNotice({ kind: "error", text: "Select an escalation contact before submitting." });
       return;
     }
+    const contact = escalationContacts[escalationContact];
     const { data: saved, error } = await supabase.from("system_error_reports").insert({
       reported_by: authData.user.id,
       reporter_name: access.name,
