@@ -60,6 +60,7 @@ const BACKUP_TABLES = [
   { name: "community_visits", keys: ["id"] },
   { name: "formative_assessments", keys: ["id"] },
   { name: "school_partner_academic_years", keys: ["id"] },
+  { name: "system_error_reports", keys: ["id"] },
 ] as const;
 
 const BACKUP_COLUMNS: Record<string, string[]> = {
@@ -96,6 +97,7 @@ const BACKUP_COLUMNS: Record<string, string[]> = {
   community_visits: ["id", "facilitator_id", "school_partner_id", "group_id", "visit_term", "visit_date", "grade", "student_enrolment_ids", "houses_visited", "plan_link", "photo_link", "community_learning", "successes", "challenges", "family_caregiver_engagement", "communication_with_dignity", "partnerships", "school_management_committee", "caregiver_observations", "resources_to_share", "school_action_items", "suggestions_testimonials", "other_notes", "created_at"],
   formative_assessments: ["id", "academic_year_id", "school_partner_id", "group_id", "grade", "module_number", "session_status", "shift", "goal", "classroom_responses", "assessment_tools_used", "facilitator_observations", "recall_definition", "explain_relate", "personal_examples", "imagines_application", "module_success", "next_steps", "created_by", "created_at", "updated_at", "assessment_date"],
   school_partner_academic_years: ["id", "school_partner_id", "academic_year_id", "status", "created_at"],
+  system_error_reports: ["id", "reported_by", "reporter_name", "reporter_email", "reporter_role", "page_number", "page_name", "page_other", "chart_reference", "error_type", "error_type_other", "description", "steps_to_reproduce", "exact_error_message", "impact", "attempted_workaround", "screenshot_link", "record_reference", "severity", "escalation_contact", "notification_status", "notification_error", "notification_message_id", "created_at"],
 };
 
 const csvForObjects = (rows: Record<string, unknown>[], knownHeaders?: string[]) => {
