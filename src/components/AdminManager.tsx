@@ -117,6 +117,40 @@ export function AdminManager({ section }: { section: string }) {
   useEffect(() => { if (section !== "students") return; const supabase = getSupabaseClient(); if (!supabase) return; setStudentOptionsLoading(true); Promise.all([supabase.from("schools_partners").select("id, name").eq("status", "active").order("name"), supabase.from("academic_years").select("id, label, status").order("start_date", { ascending: false })]).then(([schoolResult, yearResult]) => { if (schoolResult.error || yearResult.error) { setNotice(`Could not load student form options: ${schoolResult.error?.message ?? yearResult.error?.message}`); setStudentOptionsLoading(false); return; } setStudentSchoolOptions((schoolResult.data ?? []).map((school) => ({ value: school.id, label: school.name }))); const years = (yearResult.data ?? []).map((year) => ({ value: year.id, label: `${year.label}${year.status === "inactive" ? " · Inactive" : ""}` })); setStudentYearOptions(years); setAcademicYearOptions(years); setStudentOptionsLoading(false); }); }, [section]);
 
   useEffect(() => {
+    if (section !== "students") return;
+    const supabase = getSupabaseClient(); if (!supabase) return;
+    let live = true;
+    if (!studentAcademicYearFilter) {
+      void supabase.from("schools_partners").select("id, name").eq("status", "active").order("name").then(({ data, error }) => {
+        if (!live) return;
+        if (error) { setNotice(`Could not load schools: ${error.message}`); setStudentSchoolOptions([]); return; }
+        setStudentSchoolOptions((data ?? []).map((school) => ({ value: school.id, label: school.name })));
+      });
+      return () => { live = false; };
+    }
+    setStudentSchoolOptions([]);
+    setStudentSchoolFilter("");
+    setStudentGroupFilter([]);
+    setStudentFilterGroupOptions([]);
+    void Promise.all([
+      supabase.from("school_partner_academic_years").select("school_partner_id").eq("academic_year_id", studentAcademicYearFilter).eq("status", "active"),
+      supabase.from("school_grade_divisions").select("school_partner_id").eq("academic_year_id", studentAcademicYearFilter),
+    ]).then(async ([yearLinks, yearStructures]) => {
+      if (!live) return;
+      if (yearLinks.error || yearStructures.error) throw yearLinks.error || yearStructures.error;
+      const schoolIds = [...new Set([...(yearLinks.data ?? []).map((row) => row.school_partner_id), ...(yearStructures.data ?? []).map((row) => row.school_partner_id)])];
+      if (!schoolIds.length) { setStudentSchoolOptions([]); setStudentSchoolFilter(""); setStudentFilterGroupOptions([]); return; }
+      const { data, error } = await supabase.from("schools_partners").select("id, name, status").in("id", schoolIds).order("name");
+      if (!live) return;
+      if (error) throw error;
+      const options = (data ?? []).map((school) => ({ value: school.id, label: `${school.name}${school.status === "inactive" ? " · Inactive" : ""}` }));
+      setStudentSchoolOptions(options);
+      setStudentSchoolFilter((current) => current && !options.some((school) => school.value === current) ? "" : current);
+    }).catch((error: Error) => { if (live) { setStudentSchoolOptions([]); setStudentSchoolFilter(""); setStudentGroupFilter([]); setStudentFilterGroupOptions([]); setNotice(`Could not load schools for this academic year: ${error.message}`); } });
+    return () => { live = false; };
+  }, [section, studentAcademicYearFilter]);
+
+  useEffect(() => {
     if (section !== "students" || !studentSchoolFilter) { setStudentFilterGroupOptions([]); return; }
     const supabase = getSupabaseClient(); if (!supabase) return;
     let live = true;

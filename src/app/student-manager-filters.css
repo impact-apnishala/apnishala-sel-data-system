@@ -10,12 +10,26 @@
 }
 
 .student-manager-toolbar > input {
+  order: 0;
   flex: 1 1 260px;
   max-width: 360px;
   height: 39px;
 }
 
+.student-manager-toolbar > select[aria-label="Filter students by status"] {
+  order: 1;
+}
+
+.student-manager-toolbar > select[aria-label="Filter students by Academic Year"] {
+  order: 2;
+}
+
+.student-manager-toolbar > select[aria-label="Filter students by School/Partner"] {
+  order: 3;
+}
+
 .student-manager-toolbar .student-group-filter {
+  order: 4;
   flex: 1 1 220px;
   width: 220px;
   min-width: 190px;
@@ -26,6 +40,7 @@
 }
 
 .student-manager-toolbar .student-filter-reset {
+  order: 5;
   height: 39px;
   margin: 0;
   white-space: nowrap;
