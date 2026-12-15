@@ -27,6 +27,8 @@ type ErrorReport = {
   escalation_contact: string;
   incident_status: ReportStatus;
   notification_status: string;
+  notification_error?: string | null;
+  notification_message_id?: string | null;
   created_at: string;
   status_updated_at: string;
 };
@@ -34,6 +36,7 @@ type ErrorReport = {
 const statusLabels: Record<ReportStatus, string> = { new: "New", in_progress: "In progress", resolved: "Resolved" };
 const severityOrder: Record<string, number> = { urgent: 0, high: 1, normal: 2, low: 3 };
 const recipientLabels: Record<string, string> = { abhijeet_durve: "Abhijeet Durve", akash_gaikwad: "Akash Gaikwad", anand_goalkeep: "Anand Goalkeep" };
+const recipientEmails: Record<string, string> = { abhijeet_durve: "abhijeet.dhurve@apnishala.org", akash_gaikwad: "akash@apnishala.org", anand_goalkeep: "anand@goalkeep.org" };
 
 function reportCode(id: string) { return `ERR-${id.slice(0, 8).toUpperCase()}`; }
 function formatDate(value: string) { return new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)); }
@@ -92,17 +95,14 @@ export function ErrorReportsManager() {
   function renderTable(items: ErrorReport[], tableTitle: string, emptyMessage: string) {
     return <section className="error-report-list-section" aria-label={tableTitle}>
       <header><h3>{tableTitle}</h3><span>{items.length} {items.length === 1 ? "report" : "reports"}</span></header>
-      {!items.length ? <p className="error-report-empty">{emptyMessage}</p> : <div className="error-report-table-wrap" role="region" aria-label={`${tableTitle}; scroll horizontally to view all columns`} tabIndex={0}>
-        <table className="error-report-table"><thead><tr><th>Report ID</th><th>Reported by</th><th>Page</th><th>Chart</th><th>View error</th><th>Severity</th><th>Escalation contact</th><th>Email</th><th>Status</th></tr></thead><tbody>
+      {!items.length ? <p className="error-report-empty">{emptyMessage}</p> : <div className="error-report-table-wrap" role="region" aria-label={tableTitle} tabIndex={0}>
+        <table className="error-report-table"><thead><tr><th>Report ID</th><th>Reported by</th><th>Page</th><th>View error</th><th>Severity</th><th>Status</th></tr></thead><tbody>
           {items.map((report) => <tr key={report.id} className={report.incident_status === "resolved" ? "resolved" : ""}>
             <td><strong>{reportCode(report.id)}</strong><small>{formatDate(report.created_at)}</small></td>
             <td><strong>{report.reporter_name}</strong><small>{report.reporter_email}</small><small>{report.reporter_role}</small></td>
             <td>{report.page_number} - {report.page_name}{report.page_other ? ` (${report.page_other})` : ""}</td>
-            <td>{report.chart_reference || "—"}</td>
             <td><button type="button" className="error-view-button" onClick={() => setSelectedReport(report)}>View Error</button></td>
             <td><span className={`error-severity ${report.severity}`}>{report.severity}</span></td>
-            <td>{recipientLabels[report.escalation_contact] || report.escalation_contact}</td>
-            <td><span className={`notification-state ${report.notification_status}`}>{report.notification_status.replaceAll("_", " ")}</span></td>
             <td><label className="error-status-label"><span className="sr-only">Status for {reportCode(report.id)}</span><select className={`error-status-select ${report.incident_status}`} value={report.incident_status} disabled={savingId === report.id} onChange={(event) => void updateStatus(report, event.target.value as ReportStatus)}><option value="new">New</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>{savingId === report.id && <small>Saving…</small>}</label></td>
           </tr>)}
         </tbody></table>
@@ -140,6 +140,10 @@ export function ErrorReportsManager() {
         {selectedReport.record_reference && <><dt>Record ID</dt><dd>{selectedReport.record_reference}</dd></>}
         <dt>Severity</dt><dd><span className={`error-severity ${selectedReport.severity}`}>{selectedReport.severity}</span></dd>
         <dt>Escalation contact</dt><dd>{recipientLabels[selectedReport.escalation_contact] || selectedReport.escalation_contact}</dd>
+        <dt>Email sent</dt><dd>{selectedReport.notification_status === "sent" ? "Yes" : "Not confirmed"}{recipientEmails[selectedReport.escalation_contact] ? ` · To: ${recipientEmails[selectedReport.escalation_contact]}` : ""}</dd>
+        <dt>Email delivery status</dt><dd><span className={`notification-state ${selectedReport.notification_status}`}>{selectedReport.notification_status.replaceAll("_", " ")}</span></dd>
+        {selectedReport.notification_error && <><dt>Email delivery detail</dt><dd className="error-details-text">{selectedReport.notification_error}</dd></>}
+        {selectedReport.notification_message_id && <><dt>Email message ID</dt><dd className="error-details-text">{selectedReport.notification_message_id}</dd></>}
         <dt>Status</dt><dd>{statusLabels[selectedReport.incident_status]}</dd>
       </dl>
     </section></div>}

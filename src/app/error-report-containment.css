@@ -27,8 +27,9 @@
 }
 
 .error-report-table {
-  width: max(1120px, 100%);
-  max-width: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   table-layout: fixed;
   font-size: 11px;
 }
@@ -51,23 +52,17 @@
 }
 
 .error-report-table th:nth-child(1),
-.error-report-table td:nth-child(1) { width: 130px; min-width: 0; }
+.error-report-table td:nth-child(1) { width: 15%; min-width: 0; }
 .error-report-table th:nth-child(2),
-.error-report-table td:nth-child(2) { width: 195px; min-width: 0; }
+.error-report-table td:nth-child(2) { width: 19%; min-width: 0; }
 .error-report-table th:nth-child(3),
-.error-report-table td:nth-child(3) { width: 140px; min-width: 0; }
+.error-report-table td:nth-child(3) { width: 17%; min-width: 0; }
 .error-report-table th:nth-child(4),
-.error-report-table td:nth-child(4) { width: 72px; min-width: 0; }
+.error-report-table td:nth-child(4) { width: 15%; min-width: 0; }
 .error-report-table th:nth-child(5),
-.error-report-table td:nth-child(5) { width: 105px; min-width: 0; }
+.error-report-table td:nth-child(5) { width: 12%; min-width: 0; }
 .error-report-table th:nth-child(6),
-.error-report-table td:nth-child(6) { width: 80px; min-width: 0; }
-.error-report-table th:nth-child(7),
-.error-report-table td:nth-child(7) { width: 145px; min-width: 0; }
-.error-report-table th:nth-child(8),
-.error-report-table td:nth-child(8) { width: 90px; min-width: 0; }
-.error-report-table th:nth-child(9),
-.error-report-table td:nth-child(9) { width: 140px; min-width: 0; }
+.error-report-table td:nth-child(6) { width: 22%; min-width: 0; }
 
 .error-report-table .error-status-select {
   min-width: 0;
@@ -88,20 +83,12 @@
   white-space: nowrap;
 }
 
-.error-report-table th:nth-child(5),
+.error-report-table td:nth-child(4),
 .error-report-table td:nth-child(5),
-.error-report-table th:nth-child(6),
-.error-report-table td:nth-child(6),
-.error-report-table th:nth-child(8),
-.error-report-table td:nth-child(8),
-.error-report-table th:nth-child(9),
-.error-report-table td:nth-child(9) {
+.error-report-table td:nth-child(6) {
   white-space: nowrap;
 }
 
-.error-report-table th:nth-child(5),
-.error-report-table th:nth-child(6),
-.error-report-table th:nth-child(8),
-.error-report-table th:nth-child(9) {
-  white-space: normal;
+.error-report-table .error-status-label {
+  gap: 0;
 }
