@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 import { getSupabaseClient } from "@/lib/supabase";
 
-type ReportStatus = "new" | "in_progress" | "completed";
+type ReportStatus = "new" | "in_progress" | "resolved";
 type ErrorReport = {
   id: string;
   reporter_name: string;
@@ -17,9 +17,9 @@ type ErrorReport = {
   error_type: string;
   error_type_other: string | null;
   description: string;
-  steps_to_reproduce: string;
+  steps_to_reproduce: string | null;
   exact_error_message: string | null;
-  impact: string;
+  impact: string | null;
   attempted_workaround: string | null;
   screenshot_link: string | null;
   record_reference: string | null;
@@ -31,7 +31,7 @@ type ErrorReport = {
   status_updated_at: string;
 };
 
-const statusLabels: Record<ReportStatus, string> = { new: "New", in_progress: "In progress", completed: "Completed" };
+const statusLabels: Record<ReportStatus, string> = { new: "New", in_progress: "In progress", resolved: "Resolved" };
 const severityOrder: Record<string, number> = { urgent: 0, high: 1, normal: 2, low: 3 };
 const recipientLabels: Record<string, string> = { abhijeet_durve: "Abhijeet Durve", akash_gaikwad: "Akash Gaikwad", anand_goalkeep: "Anand Goalkeep" };
 
@@ -45,6 +45,7 @@ export function ErrorReportsManager() {
   const [error, setError] = useState("");
   const [savingId, setSavingId] = useState("");
   const [notice, setNotice] = useState("");
+  const [selectedReport, setSelectedReport] = useState<ErrorReport | null>(null);
 
   const loadReports = useCallback(async () => {
     const supabase = getSupabaseClient();
@@ -57,16 +58,24 @@ export function ErrorReportsManager() {
   }, []);
 
   useEffect(() => { if (access.roleCode === "admin") void loadReports(); else if (access.roleCode) setLoading(false); }, [access.roleCode, loadReports]);
+  useEffect(() => {
+    if (!selectedReport) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedReport(null); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [selectedReport]);
 
   const sortedReports = useMemo(() => [...reports].sort((a, b) => {
-    const aDone = a.incident_status === "completed" ? 1 : 0;
-    const bDone = b.incident_status === "completed" ? 1 : 0;
-    if (aDone !== bDone) return aDone - bDone;
-    if (!aDone && severityOrder[a.severity] !== severityOrder[b.severity]) return (severityOrder[a.severity] ?? 9) - (severityOrder[b.severity] ?? 9);
-    const aDate = new Date(a.incident_status === "completed" ? a.status_updated_at : a.created_at).getTime();
-    const bDate = new Date(b.incident_status === "completed" ? b.status_updated_at : b.created_at).getTime();
-    return aDone ? bDate - aDate : bDate - aDate;
+    const aResolved = a.incident_status === "resolved" ? 1 : 0;
+    const bResolved = b.incident_status === "resolved" ? 1 : 0;
+    if (aResolved !== bResolved) return aResolved - bResolved;
+    if (!aResolved && severityOrder[a.severity] !== severityOrder[b.severity]) return (severityOrder[a.severity] ?? 9) - (severityOrder[b.severity] ?? 9);
+    const aDate = new Date(a.incident_status === "resolved" ? a.status_updated_at : a.created_at).getTime();
+    const bDate = new Date(b.incident_status === "resolved" ? b.status_updated_at : b.created_at).getTime();
+    return bDate - aDate;
   }), [reports]);
+  const reported = sortedReports.filter((report) => report.incident_status !== "resolved");
+  const resolved = sortedReports.filter((report) => report.incident_status === "resolved");
 
   async function updateStatus(report: ErrorReport, status: ReportStatus) {
     const supabase = getSupabaseClient();
@@ -80,29 +89,59 @@ export function ErrorReportsManager() {
     setSavingId("");
   }
 
+  function renderTable(items: ErrorReport[], tableTitle: string, emptyMessage: string) {
+    return <section className="error-report-list-section" aria-label={tableTitle}>
+      <header><h3>{tableTitle}</h3><span>{items.length} {items.length === 1 ? "report" : "reports"}</span></header>
+      {!items.length ? <p className="error-report-empty">{emptyMessage}</p> : <div className="error-report-table-wrap" role="region" aria-label={`${tableTitle}; scroll horizontally to view all columns`} tabIndex={0}>
+        <table className="error-report-table"><thead><tr><th>Report ID</th><th>Reported by</th><th>Page</th><th>Chart</th><th>View error</th><th>Severity</th><th>Escalation contact</th><th>Email</th><th>Status</th></tr></thead><tbody>
+          {items.map((report) => <tr key={report.id} className={report.incident_status === "resolved" ? "resolved" : ""}>
+            <td><strong>{reportCode(report.id)}</strong><small>{formatDate(report.created_at)}</small></td>
+            <td><strong>{report.reporter_name}</strong><small>{report.reporter_email}</small><small>{report.reporter_role}</small></td>
+            <td>{report.page_number} - {report.page_name}{report.page_other ? ` (${report.page_other})` : ""}</td>
+            <td>{report.chart_reference || "—"}</td>
+            <td><button type="button" className="error-view-button" onClick={() => setSelectedReport(report)}>View Error</button></td>
+            <td><span className={`error-severity ${report.severity}`}>{report.severity}</span></td>
+            <td>{recipientLabels[report.escalation_contact] || report.escalation_contact}</td>
+            <td><span className={`notification-state ${report.notification_status}`}>{report.notification_status.replaceAll("_", " ")}</span></td>
+            <td><label className="error-status-label"><span className="sr-only">Status for {reportCode(report.id)}</span><select className={`error-status-select ${report.incident_status}`} value={report.incident_status} disabled={savingId === report.id} onChange={(event) => void updateStatus(report, event.target.value as ReportStatus)}><option value="new">New</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>{savingId === report.id && <small>Saving…</small>}</label></td>
+          </tr>)}
+        </tbody></table>
+      </div>}
+    </section>;
+  }
+
   if (!access.roleCode && access.name === "Loading…") return <section className="panel error-report-queue"><p>Loading administrator access…</p></section>;
   if (access.roleCode !== "admin") return <section className="panel error-report-queue"><h2>Admin access required</h2><p>This queue is available to active Admin users. All signed-in IDS users can submit reports from the Report Errors page.</p></section>;
 
-  return <section className="panel error-report-queue">
-    <header className="error-report-queue-header"><div><p className="eyebrow">Admin review queue</p><h2>Reported errors</h2><p>New and in-progress reports stay above completed reports. Use the status selector to track follow-up.</p></div><button className="secondary-button" type="button" onClick={() => void loadReports()} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button></header>
-    {notice && <p className="error-queue-notice" role="status">{notice}</p>}
-    {error && <div className="error-report-notice error" role="alert">{error}</div>}
-    {loading && !reports.length ? <p>Loading reported errors…</p> : !sortedReports.length ? <p>No errors have been reported yet.</p> : <div className="error-report-table-wrap" role="region" aria-label="Reported errors; scroll horizontally to view all columns" tabIndex={0}>
-      <table className="error-report-table"><thead><tr><th>Report</th><th>Reported by</th><th>Page / chart</th><th>Error and impact</th><th>Severity</th><th>Escalation contact</th><th>Email</th><th>Status</th></tr></thead><tbody>
-        {sortedReports.map((report) => {
-          const hasInvestigationDetails = Boolean(report.steps_to_reproduce || report.exact_error_message || report.impact || report.attempted_workaround || report.record_reference || report.screenshot_link);
-          return <tr key={report.id} className={report.incident_status === "completed" ? "completed" : ""}>
-          <td><strong>{reportCode(report.id)}</strong><small>{formatDate(report.created_at)}</small></td>
-          <td><strong>{report.reporter_name}</strong><small>{report.reporter_email}</small><small>{report.reporter_role}</small></td>
-          <td><strong>{report.page_number} · {report.page_name}{report.page_other ? ` (${report.page_other})` : ""}</strong><small>{report.chart_reference || "No chart number"}</small></td>
-          <td className="error-report-detail"><strong>{report.error_type}{report.error_type_other ? `: ${report.error_type_other}` : ""}</strong><p>{report.description}</p>{hasInvestigationDetails && <details><summary>Additional details</summary><dl>{report.steps_to_reproduce && <><dt>Steps to reproduce</dt><dd>{report.steps_to_reproduce}</dd></>}{report.exact_error_message && <><dt>Exact error</dt><dd>{report.exact_error_message}</dd></>}{report.impact && <><dt>Impact</dt><dd>{report.impact}</dd></>}{report.attempted_workaround && <><dt>Already tried</dt><dd>{report.attempted_workaround}</dd></>}{report.record_reference && <><dt>Record ID</dt><dd>{report.record_reference}</dd></>}{report.screenshot_link && <><dt>Evidence</dt><dd><a href={report.screenshot_link} target="_blank" rel="noreferrer">Open evidence link</a></dd></>}</dl></details>}</td>
-          <td><span className={`error-severity ${report.severity}`}>{report.severity}</span></td>
-          <td>{recipientLabels[report.escalation_contact] || report.escalation_contact}</td>
-          <td><span className={`notification-state ${report.notification_status}`}>{report.notification_status.replaceAll("_", " ")}</span></td>
-          <td><label className="error-status-label"><span className="sr-only">Status for {reportCode(report.id)}</span><select className={`error-status-select ${report.incident_status}`} value={report.incident_status} disabled={savingId === report.id} onChange={(event) => void updateStatus(report, event.target.value as ReportStatus)}><option value="new">New</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select>{savingId === report.id && <small>Saving…</small>}</label></td>
-          </tr>;
-        })}
-      </tbody></table>
-    </div>}
-  </section>;
+  return <>
+    <section className="panel error-report-queue">
+      <header className="error-report-queue-header"><div><p className="eyebrow">Admin review queue</p><h2>Reported errors</h2><p>New and in-progress issues appear in the first table. Mark an issue Resolved to move it to the second table.</p></div><button className="secondary-button" type="button" onClick={() => void loadReports()} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button></header>
+      {notice && <p className="error-queue-notice" role="status">{notice}</p>}
+      {error && <div className="error-report-notice error" role="alert">{error}</div>}
+      {loading && !reports.length ? <p>Loading reported errors…</p> : <div className="error-report-lists">
+        {renderTable(reported, "Reported Errors", "There are no new or in-progress reports.")}
+        {renderTable(resolved, "Resolved Reported Errors", "No reports have been resolved yet.")}
+      </div>}
+    </section>
+    {selectedReport && <div className="error-details-backdrop" role="presentation" onMouseDown={() => setSelectedReport(null)}><section className="panel error-details-dialog" role="dialog" aria-modal="true" aria-labelledby="error-details-title" onMouseDown={(event) => event.stopPropagation()}>
+      <header><div><p className="eyebrow">{reportCode(selectedReport.id)}</p><h2 id="error-details-title">Reported error details</h2></div><button type="button" className="secondary-button" onClick={() => setSelectedReport(null)}>Close</button></header>
+      <dl className="error-details-grid">
+        <dt>Reported by</dt><dd>{selectedReport.reporter_name} · {selectedReport.reporter_email} · {selectedReport.reporter_role}</dd>
+        <dt>Submitted</dt><dd>{formatDate(selectedReport.created_at)}</dd>
+        <dt>Page</dt><dd>{selectedReport.page_number} - {selectedReport.page_name}{selectedReport.page_other ? ` (${selectedReport.page_other})` : ""}</dd>
+        <dt>Chart / scorecard / table</dt><dd>{selectedReport.chart_reference || "Not provided"}</dd>
+        <dt>Error type</dt><dd>{selectedReport.error_type}{selectedReport.error_type_other ? ` — ${selectedReport.error_type_other}` : ""}</dd>
+        <dt>Description</dt><dd className="error-details-text">{selectedReport.description}</dd>
+        {selectedReport.exact_error_message && <><dt>Exact error message</dt><dd className="error-details-text">{selectedReport.exact_error_message}</dd></>}
+        {selectedReport.steps_to_reproduce && <><dt>Steps to reproduce</dt><dd className="error-details-text">{selectedReport.steps_to_reproduce}</dd></>}
+        {selectedReport.impact && <><dt>Impact</dt><dd className="error-details-text">{selectedReport.impact}</dd></>}
+        {selectedReport.attempted_workaround && <><dt>Already tried</dt><dd className="error-details-text">{selectedReport.attempted_workaround}</dd></>}
+        {selectedReport.screenshot_link && <><dt>Evidence link</dt><dd><a href={selectedReport.screenshot_link} target="_blank" rel="noreferrer">Open link</a></dd></>}
+        {selectedReport.record_reference && <><dt>Record ID</dt><dd>{selectedReport.record_reference}</dd></>}
+        <dt>Severity</dt><dd><span className={`error-severity ${selectedReport.severity}`}>{selectedReport.severity}</span></dd>
+        <dt>Escalation contact</dt><dd>{recipientLabels[selectedReport.escalation_contact] || selectedReport.escalation_contact}</dd>
+        <dt>Status</dt><dd>{statusLabels[selectedReport.incident_status]}</dd>
+      </dl>
+    </section></div>}
+  </>;
 }
