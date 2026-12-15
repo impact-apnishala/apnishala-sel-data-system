@@ -1,0 +1,68 @@
+/* Keep the wide admin queue inside its card; scroll the table itself instead. */
+.main-content:has(.error-report-queue) {
+  min-width: 0;
+}
+
+.error-report-tab-panel,
+.error-report-queue,
+.error-report-lists,
+.error-report-list-section,
+.error-report-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.error-report-queue {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.error-report-table-wrap {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.error-report-table {
+  width: max(1500px, 100%);
+  max-width: none;
+  table-layout: fixed;
+}
+
+.error-report-table th,
+.error-report-table td {
+  overflow-wrap: anywhere;
+}
+
+.error-report-table th:nth-child(1),
+.error-report-table td:nth-child(1) { width: 160px; }
+.error-report-table th:nth-child(2),
+.error-report-table td:nth-child(2) { width: 230px; }
+.error-report-table th:nth-child(3),
+.error-report-table td:nth-child(3) { width: 165px; }
+.error-report-table th:nth-child(4),
+.error-report-table td:nth-child(4) { width: 105px; }
+.error-report-table th:nth-child(5),
+.error-report-table td:nth-child(5) { width: 130px; }
+.error-report-table th:nth-child(6),
+.error-report-table td:nth-child(6) { width: 105px; }
+.error-report-table th:nth-child(7),
+.error-report-table td:nth-child(7) { width: 175px; }
+.error-report-table th:nth-child(8),
+.error-report-table td:nth-child(8) { width: 105px; }
+.error-report-table th:nth-child(9),
+.error-report-table td:nth-child(9) { width: 160px; }
+
+.error-report-table th:nth-child(5),
+.error-report-table td:nth-child(5),
+.error-report-table th:nth-child(6),
+.error-report-table td:nth-child(6),
+.error-report-table th:nth-child(8),
+.error-report-table td:nth-child(8),
+.error-report-table th:nth-child(9),
+.error-report-table td:nth-child(9) {
+  white-space: nowrap;
+}
