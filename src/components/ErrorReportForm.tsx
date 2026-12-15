@@ -8,6 +8,7 @@ import { getSupabaseClient } from "@/lib/supabase";
 const escalationContacts = {
   abhijeet_durve: { name: "Abhijeet Durve", email: "abhijeet.dhurve@apnishala.org" },
   akash_gaikwad: { name: "Akash Gaikwad", email: "akash@apnishala.org" },
+  anand_goalkeep: { name: "Anand Goalkeep", email: "anand@goalkeep.org" },
 } as const;
 
 const errorTypes = ["Data or calculation is incorrect", "Page, chart or table does not load", "Filter or dropdown problem", "Cannot add, edit, delete or save", "Access, permissions or sign-in", "Import or export problem", "Layout or display issue", "Other"];
@@ -133,7 +134,7 @@ export function ErrorReportForm() {
       <fieldset><legend>How urgently should this be handled?</legend>
         <div className="form-grid error-report-grid">
           <label>Severity<select required value={severity} onChange={(event) => setSeverity(event.target.value)}><option value="">Select severity…</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select><small>{severity ? severityInfo[severity] : "Urgent: suspected data exposure/loss or whole IDS unavailable. High: important workflow blocked for multiple users. Normal: one user affected or workaround exists. Low: cosmetic/usability issue."}</small></label>
-          <label>Escalation contact<select required value={escalationContact} onChange={(event) => setEscalationContact(event.target.value as keyof typeof escalationContacts | "")}><option value="">Select who should receive this report…</option><option value="abhijeet_durve">Abhijeet Durve</option><option value="akash_gaikwad">Akash Gaikwad</option></select><small>Email notification will be sent to the selected administrator once delivery is configured.</small></label>
+          <label>Escalation contact<select required value={escalationContact} onChange={(event) => setEscalationContact(event.target.value as keyof typeof escalationContacts | "")}><option value="">Select who should receive this report…</option><option value="abhijeet_durve">Abhijeet Durve</option><option value="akash_gaikwad">Akash Gaikwad</option><option value="anand_goalkeep">Anand Goalkeep</option></select><small>Email notification will be sent to the selected administrator once delivery is configured.</small></label>
         </div>
       </fieldset>
       <p className="error-report-privacy">Do not include passwords, access tokens or project secrets. For suspected data exposure, stop the affected workflow and notify the selected contact immediately; do not wait for a routine response.</p>

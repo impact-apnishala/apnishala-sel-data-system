@@ -8,6 +8,7 @@ const corsHeaders = {
 const recipients = {
   abhijeet_durve: { name: "Abhijeet Durve", email: "abhijeet.dhurve@apnishala.org" },
   akash_gaikwad: { name: "Akash Gaikwad", email: "akash@apnishala.org" },
+  anand_goalkeep: { name: "Anand Goalkeep", email: "anand@goalkeep.org" },
 } as const;
 const json = (body: Record<string, unknown>, status = 200) => new Response(JSON.stringify(body), {
   status,

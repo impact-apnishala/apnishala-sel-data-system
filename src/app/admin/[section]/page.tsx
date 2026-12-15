@@ -8,6 +8,7 @@ import { SessionsAttendanceCsvImport } from "@/components/SessionsAttendanceCsvI
 import { SchoolGroupsManager } from "@/components/SchoolGroupsManager";
 import { AcademicYearRollover } from "@/components/AcademicYearRollover";
 import { ErrorReportForm } from "@/components/ErrorReportForm";
+import { ErrorReportsManager } from "@/components/ErrorReportsManager";
 
 const details: Record<string, { title: string; description: string; action: string }> = {
   "schools-partners": { title: "Manage Schools & Groups", description: "Maintain School/Partner details, groups, facilitators, and session schedules.", action: "Manage Schools & Groups" },
@@ -23,10 +24,11 @@ const details: Record<string, { title: string; description: string; action: stri
   "academic-year-rollover": { title: "Academic Year Rollover", description: "Move selected students into a new academic year while retaining their historical enrolments.", action: "Rollover Students" },
   "export-data": { title: "Export Data", description: "Export filtered, de-identified data where appropriate. Excel is the default format.", action: "Prepare Export" },
   "report-errors": { title: "Report Errors", description: "Submit an IDS error report and notify the selected escalation contact.", action: "Submit Error Report" },
+  "error-reports": { title: "Reported Errors", description: "Review submitted reports and track follow-up status.", action: "Review Reports" },
 };
 
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = details[section] ?? { title: "Admin", description: "This management area is not available.", action: "Back to Admin" };
-  return <AppShell title={item.title} description={item.description}>{section === "schools-partners" ? <SchoolGroupsManager /> : section === "export-data" ? <ExportDataManager /> : section === "report-errors" ? <ErrorReportForm /> : section === "import-students" ? <StudentCsvImport /> : section === "import-sessions-attendance" ? <SessionsAttendanceCsvImport /> : section === "imports" ? <ImportsManager /> : section === "duplicate-checker" ? <DuplicateChecker /> : section === "academic-year-rollover" ? <AcademicYearRollover /> : <AdminManager section={section} />}</AppShell>;
+  return <AppShell title={item.title} description={item.description}>{section === "schools-partners" ? <SchoolGroupsManager /> : section === "export-data" ? <ExportDataManager /> : section === "report-errors" ? <ErrorReportForm /> : section === "error-reports" ? <ErrorReportsManager /> : section === "import-students" ? <StudentCsvImport /> : section === "import-sessions-attendance" ? <SessionsAttendanceCsvImport /> : section === "imports" ? <ImportsManager /> : section === "duplicate-checker" ? <DuplicateChecker /> : section === "academic-year-rollover" ? <AcademicYearRollover /> : <AdminManager section={section} />}</AppShell>;
 }
