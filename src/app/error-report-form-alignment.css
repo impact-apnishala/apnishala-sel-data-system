@@ -1,0 +1,17 @@
+.error-report-grid label {
+  align-self: start;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.error-report-grid input,
+.error-report-grid select,
+.error-report-grid textarea {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.error-report-grid label > select {
+  height: 42px;
+  align-self: start;
+}

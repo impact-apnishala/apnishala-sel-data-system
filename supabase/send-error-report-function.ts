@@ -66,12 +66,7 @@ Deno.serve(async (request: Request) => {
     `Error type: ${report.error_type}${report.error_type_other ? ` — ${report.error_type_other}` : ""}`,
     `Severity: ${String(report.severity).toUpperCase()}`,
     `Description: ${report.description}`,
-    `Steps to reproduce: ${report.steps_to_reproduce}`,
     `Exact error: ${report.exact_error_message || "Not provided"}`,
-    `Impact: ${report.impact}`,
-    `Already tried/workaround: ${report.attempted_workaround || "Not provided"}`,
-    `Screenshot/recording: ${report.screenshot_link || "Not provided"}`,
-    `Record reference: ${report.record_reference || "Not provided"}`,
   ].join("\n\n");
 
   let providerResult: { id?: string; message?: string } = {};

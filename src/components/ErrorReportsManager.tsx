@@ -89,16 +89,19 @@ export function ErrorReportsManager() {
     {error && <div className="error-report-notice error" role="alert">{error}</div>}
     {loading && !reports.length ? <p>Loading reported errors…</p> : !sortedReports.length ? <p>No errors have been reported yet.</p> : <div className="error-report-table-wrap" role="region" aria-label="Reported errors; scroll horizontally to view all columns" tabIndex={0}>
       <table className="error-report-table"><thead><tr><th>Report</th><th>Reported by</th><th>Page / chart</th><th>Error and impact</th><th>Severity</th><th>Escalation contact</th><th>Email</th><th>Status</th></tr></thead><tbody>
-        {sortedReports.map((report) => <tr key={report.id} className={report.incident_status === "completed" ? "completed" : ""}>
+        {sortedReports.map((report) => {
+          const hasInvestigationDetails = Boolean(report.steps_to_reproduce || report.exact_error_message || report.impact || report.attempted_workaround || report.record_reference || report.screenshot_link);
+          return <tr key={report.id} className={report.incident_status === "completed" ? "completed" : ""}>
           <td><strong>{reportCode(report.id)}</strong><small>{formatDate(report.created_at)}</small></td>
           <td><strong>{report.reporter_name}</strong><small>{report.reporter_email}</small><small>{report.reporter_role}</small></td>
           <td><strong>{report.page_number} · {report.page_name}{report.page_other ? ` (${report.page_other})` : ""}</strong><small>{report.chart_reference || "No chart number"}</small></td>
-          <td className="error-report-detail"><strong>{report.error_type}{report.error_type_other ? `: ${report.error_type_other}` : ""}</strong><p>{report.description}</p><details><summary>Investigation details</summary><dl><dt>Steps to reproduce</dt><dd>{report.steps_to_reproduce || "Not supplied"}</dd><dt>Exact error</dt><dd>{report.exact_error_message || "Not supplied"}</dd><dt>Impact</dt><dd>{report.impact || "Not supplied"}</dd><dt>Already tried</dt><dd>{report.attempted_workaround || "Not supplied"}</dd><dt>Record ID</dt><dd>{report.record_reference || "Not supplied"}</dd><dt>Evidence</dt><dd>{report.screenshot_link ? <a href={report.screenshot_link} target="_blank" rel="noreferrer">Open evidence link</a> : "Not supplied"}</dd></dl></details></td>
+          <td className="error-report-detail"><strong>{report.error_type}{report.error_type_other ? `: ${report.error_type_other}` : ""}</strong><p>{report.description}</p>{hasInvestigationDetails && <details><summary>Additional details</summary><dl>{report.steps_to_reproduce && <><dt>Steps to reproduce</dt><dd>{report.steps_to_reproduce}</dd></>}{report.exact_error_message && <><dt>Exact error</dt><dd>{report.exact_error_message}</dd></>}{report.impact && <><dt>Impact</dt><dd>{report.impact}</dd></>}{report.attempted_workaround && <><dt>Already tried</dt><dd>{report.attempted_workaround}</dd></>}{report.record_reference && <><dt>Record ID</dt><dd>{report.record_reference}</dd></>}{report.screenshot_link && <><dt>Evidence</dt><dd><a href={report.screenshot_link} target="_blank" rel="noreferrer">Open evidence link</a></dd></>}</dl></details>}</td>
           <td><span className={`error-severity ${report.severity}`}>{report.severity}</span></td>
           <td>{recipientLabels[report.escalation_contact] || report.escalation_contact}</td>
           <td><span className={`notification-state ${report.notification_status}`}>{report.notification_status.replaceAll("_", " ")}</span></td>
           <td><label className="error-status-label"><span className="sr-only">Status for {reportCode(report.id)}</span><select className={`error-status-select ${report.incident_status}`} value={report.incident_status} disabled={savingId === report.id} onChange={(event) => void updateStatus(report, event.target.value as ReportStatus)}><option value="new">New</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select>{savingId === report.id && <small>Saving…</small>}</label></td>
-        </tr>)}
+          </tr>;
+        })}
       </tbody></table>
     </div>}
   </section>;

@@ -16,30 +16,22 @@ const severityInfo: Record<string, string> = {
   urgent: "Suspected data exposure or loss, or the whole IDS is unavailable. Stop the affected workflow and contact the selected administrator immediately.",
   high: "An important workflow is blocked for multiple users. Escalate the same working day.",
   normal: "One user is affected or a safe workaround exists. Review at the next support check-in.",
-  low: "Cosmetic or usability issue. It can be reviewed with routine feedback.",
 };
 
 export function ErrorReportForm() {
   const access = useProgrammeAccess();
   const [reporterEmail, setReporterEmail] = useState("");
-  const [pageNumber, setPageNumber] = useState("");
-  const [pageNumberOther, setPageNumberOther] = useState("");
-  const [pageName, setPageName] = useState("");
-  const [pageOther, setPageOther] = useState("");
+  const [pageSelection, setPageSelection] = useState("");
   const [chartReference, setChartReference] = useState("");
   const [errorType, setErrorType] = useState("");
   const [errorTypeOther, setErrorTypeOther] = useState("");
   const [description, setDescription] = useState("");
-  const [steps, setSteps] = useState("");
   const [exactError, setExactError] = useState("");
-  const [impact, setImpact] = useState("");
-  const [workaround, setWorkaround] = useState("");
-  const [screenshotLink, setScreenshotLink] = useState("");
-  const [recordReference, setRecordReference] = useState("");
   const [severity, setSeverity] = useState("");
   const [escalationContact, setEscalationContact] = useState<keyof typeof escalationContacts | "">("");
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ kind: "success" | "warning" | "error"; text: string; reportId?: string } | null>(null);
+  const [pageNumber, pageName] = pageSelection ? pageSelection.split("|") : ["", ""];
 
   useEffect(() => {
     const supabase = getSupabaseClient();
@@ -68,19 +60,14 @@ export function ErrorReportForm() {
       reporter_name: access.name,
       reporter_email: authData.user.email ?? reporterEmail,
       reporter_role: access.role || "Unknown",
-      page_number: pageNumber === "Other" ? pageNumberOther.trim() : pageNumber,
+      page_number: pageNumber,
       page_name: pageName,
-      page_other: pageName === "Other" ? pageOther.trim() : null,
+      page_other: null,
       chart_reference: chartReference.trim() || null,
       error_type: errorType,
       error_type_other: errorType === "Other" ? errorTypeOther.trim() : null,
       description: description.trim(),
-      steps_to_reproduce: steps.trim(),
       exact_error_message: exactError.trim() || null,
-      impact: impact.trim(),
-      attempted_workaround: workaround.trim() || null,
-      screenshot_link: screenshotLink.trim() || null,
-      record_reference: recordReference.trim() || null,
       severity,
       escalation_contact: escalationContact,
     }).select("id").single();
@@ -99,8 +86,8 @@ export function ErrorReportForm() {
       return;
     }
     setNotice({ kind: "success", text: `Report ${reportId} was saved and emailed to ${contact.name}.`, reportId });
-    setPageNumber(""); setPageNumberOther(""); setPageName(""); setPageOther(""); setChartReference(""); setErrorType(""); setErrorTypeOther("");
-    setDescription(""); setSteps(""); setExactError(""); setImpact(""); setWorkaround(""); setScreenshotLink(""); setRecordReference(""); setSeverity(""); setEscalationContact("");
+    setPageSelection(""); setChartReference(""); setErrorType(""); setErrorTypeOther("");
+    setDescription(""); setExactError(""); setSeverity(""); setEscalationContact("");
   }
 
   return <section className="panel manager-panel error-report-panel">
@@ -111,10 +98,7 @@ export function ErrorReportForm() {
           <label>Your name<input required readOnly value={access.name === "Loading…" ? "" : access.name} /></label>
           <label>Your email<input required readOnly value={reporterEmail} placeholder="Loading signed-in email…" /></label>
           <label>Your role<input required readOnly value={access.role} placeholder="Loading role…" /></label>
-          <label>Page number<select required value={pageNumber} onChange={(event) => setPageNumber(event.target.value)}><option value="">Select page…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="Admin">Admin</option><option value="Other">Other</option></select></label>
-          {pageNumber === "Other" && <label>Other page number or section<input required value={pageNumberOther} onChange={(event) => setPageNumberOther(event.target.value)} placeholder="Enter the page number or section" /></label>}
-          <label>Page name<select required value={pageName} onChange={(event) => setPageName(event.target.value)}><option value="">Select page…</option><option>Reach &amp; Attendance</option><option>Ecosystem</option><option>Assessments</option><option>Admin</option><option>Other</option></select></label>
-          {pageName === "Other" && <label>Other page name<input required value={pageOther} onChange={(event) => setPageOther(event.target.value)} placeholder="Enter the page or section name" /></label>}
+          <label>Page number and name<select required value={pageSelection} onChange={(event) => setPageSelection(event.target.value)}><option value="">Select page…</option><option value="1|Reach & Attendance">1 - Reach &amp; Attendance</option><option value="2|Ecosystem">2 - Ecosystem</option><option value="3|Assessments">3 - Assessments</option><option value="4|Admin">4 - Admin</option></select></label>
           <label>Chart, scorecard, table or tile number<input value={chartReference} onChange={(event) => setChartReference(event.target.value)} placeholder="For example: 2.6, 1.5, or Other / not numbered" /></label>
         </div>
       </fieldset>
@@ -123,17 +107,12 @@ export function ErrorReportForm() {
           <label>Error type<select required value={errorType} onChange={(event) => setErrorType(event.target.value)}><option value="">Choose the closest type…</option>{errorTypes.map((type) => <option key={type}>{type}</option>)}</select></label>
           {errorType === "Other" && <label>Other error type<input required value={errorTypeOther} onChange={(event) => setErrorTypeOther(event.target.value)} placeholder="Describe the type of error" /></label>}
           <label className="error-report-full">Describe this specific error<textarea required rows={4} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What is wrong, and what did you expect to happen?" /></label>
-          <label className="error-report-full">Steps to reproduce<textarea required rows={3} value={steps} onChange={(event) => setSteps(event.target.value)} placeholder="What did you select or click immediately before the error?" /></label>
           <label className="error-report-full">Exact error message, if shown<textarea rows={2} value={exactError} onChange={(event) => setExactError(event.target.value)} placeholder="Copy the message exactly as it appears" /></label>
-          <label className="error-report-full">Impact<textarea required rows={2} value={impact} onChange={(event) => setImpact(event.target.value)} placeholder="Who is affected? Is the workflow blocked? Is there a safe workaround?" /></label>
-          <label className="error-report-full">What have you already tried?<textarea rows={2} value={workaround} onChange={(event) => setWorkaround(event.target.value)} placeholder="List refreshes, changed filters, or other checks already done" /></label>
-          <label>Screenshot or screen recording link (optional)<input type="url" value={screenshotLink} onChange={(event) => setScreenshotLink(event.target.value)} placeholder="https://…" /><small>Hide student names and personal details before sharing.</small></label>
-          <label>Record ID (optional)<input value={recordReference} onChange={(event) => setRecordReference(event.target.value)} placeholder="Include only if needed to locate the record" /></label>
         </div>
       </fieldset>
       <fieldset><legend>How urgently should this be handled?</legend>
         <div className="form-grid error-report-grid">
-          <label>Severity<select required value={severity} onChange={(event) => setSeverity(event.target.value)}><option value="">Select severity…</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select><small>{severity ? severityInfo[severity] : "Urgent: suspected data exposure/loss or whole IDS unavailable. High: important workflow blocked for multiple users. Normal: one user affected or workaround exists. Low: cosmetic/usability issue."}</small></label>
+          <label>Severity<select required value={severity} onChange={(event) => setSeverity(event.target.value)}><option value="">Select severity…</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option></select><small>{severity ? severityInfo[severity] : "Urgent: suspected data exposure/loss or whole IDS unavailable. High: important workflow blocked for multiple users. Normal: one user affected or a safe workaround exists."}</small></label>
           <label>Escalation contact<select required value={escalationContact} onChange={(event) => setEscalationContact(event.target.value as keyof typeof escalationContacts | "")}><option value="">Select who should receive this report…</option><option value="abhijeet_durve">Abhijeet Durve</option><option value="akash_gaikwad">Akash Gaikwad</option><option value="anand_goalkeep">Anand Goalkeep</option></select><small>Email notification will be sent to the selected administrator once delivery is configured.</small></label>
         </div>
       </fieldset>
