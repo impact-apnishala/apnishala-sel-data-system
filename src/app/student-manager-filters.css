@@ -1,0 +1,38 @@
+.student-manager-toolbar {
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.student-manager-toolbar > select {
+  flex: 1 1 190px;
+  min-width: 180px;
+  height: 39px;
+}
+
+.student-manager-toolbar > input {
+  flex: 1 1 260px;
+  max-width: 360px;
+  height: 39px;
+}
+
+.student-manager-toolbar .student-group-filter {
+  flex: 1 1 220px;
+  width: 220px;
+  min-width: 190px;
+}
+
+.student-manager-toolbar .student-group-filter .multiselect-trigger {
+  height: 39px;
+}
+
+.student-manager-toolbar .student-filter-reset {
+  height: 39px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .student-manager-toolbar > input {
+    max-width: none;
+  }
+}

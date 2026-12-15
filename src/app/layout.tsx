@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./student-manager-filters.css";
 
 export const metadata: Metadata = {
   title: "Apni Shala SEL Data System",
