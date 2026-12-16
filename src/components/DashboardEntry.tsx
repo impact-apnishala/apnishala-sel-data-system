@@ -28,9 +28,9 @@ function ConversationEntry({ academicYear, triggerLabel = "+ Record Conversation
   const [notice, setNotice] = useState("");
   const yearScope = useAcademicYearScope(open, academicYear);
   const schools = yearScope.schools;
-  const groups = yearScope.groups.filter((group) => group.schoolId === schoolId).map((group) => ({ id: group.id, name: group.name }));
   const [schoolId, setSchoolId] = useState("");
   const [groupId, setGroupId] = useState("");
+  const groups = yearScope.groups.filter((group) => group.schoolId === schoolId).map((group) => ({ id: group.id, name: group.name }));
   const [term, setTerm] = useState("term_1");
   const [learners, setLearners] = useState<Learner[]>([]);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
