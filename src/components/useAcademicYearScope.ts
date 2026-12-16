@@ -36,36 +36,28 @@ export function useAcademicYearScope(open: boolean, academicYear: string) {
       if (cancelled) return;
       const isHistorical = year.status === "inactive" || Boolean(latestActive?.start_date && year.start_date < latestActive.start_date);
       setYearId(year.id); setStartDate(year.start_date || ""); setEndDate(year.end_date || ""); setHistorical(isHistorical);
-      const [structuresResult, linksResult] = await Promise.all([
-        supabase.from("school_grade_divisions").select("id,grade,school_partner_id,status,schools_partners!inner(id,name,status)").eq("academic_year_id", year.id),
-        supabase.from("school_partner_academic_years").select("school_partner_id").eq("academic_year_id", year.id).eq("status", "active"),
-      ]);
+      // Match Record Attendance: derive the year-specific school list from the
+      // groups attached to this year's grade/division structures.
+      let groupsQuery = supabase.from("groups").select("id,group_name,status,school_grade_divisions!inner(grade,school_partner_id)").eq("school_grade_divisions.academic_year_id", year.id);
+      if (!isHistorical) groupsQuery = groupsQuery.eq("status", "active");
+      const { data: groupsData, error: groupsError } = await groupsQuery.order("group_name");
       if (cancelled) return;
-      if (structuresResult.error || linksResult.error) { setError(structuresResult.error?.message || linksResult.error?.message || "Could not load academic-year options."); setLoading(false); return; }
-      type StructureRow = { id: string; grade: number; school_partner_id: string; status: string; schools_partners: Related<{ id: string; name: string; status: string }> };
-      const structures = ((structuresResult.data ?? []) as unknown as StructureRow[]).filter((structure) => isHistorical || structure.status === "active");
-      const structureIds = structures.map((structure) => structure.id);
-      const groupsResult = structureIds.length
-        ? await supabase.from("groups").select("id,group_name,status,school_grade_division_id").in("school_grade_division_id", structureIds).order("group_name")
-        : { data: [], error: null };
-      if (cancelled) return;
-      if (groupsResult.error) { setError(groupsResult.error.message); setLoading(false); return; }
-      const structureById = new Map(structures.map((structure) => [structure.id, structure]));
-      const mapped = ((groupsResult.data ?? []) as { id: string; group_name: string; status: string; school_grade_division_id: string }[]).flatMap((row) => {
-        const structure = structureById.get(row.school_grade_division_id);
-        const school = first(structure?.schools_partners);
-        if (!structure || !school || (!isHistorical && (row.status !== "active" || school.status !== "active"))) return [];
-        if (!access.isOrgWide && (!access.schoolIds.includes(structure.school_partner_id) || (access.groupIds.length > 0 && !access.groupIds.includes(row.id)))) return [];
-        return [{ id: row.id, name: `${row.group_name} · ${academicYear.replace("-", "–")}`, groupName: row.group_name, schoolId: structure.school_partner_id, schoolName: school.name, grade: structure.grade, status: row.status }];
+      if (groupsError) { setError(groupsError.message); setLoading(false); return; }
+      type GroupRow = { id: string; group_name: string; status: string; school_grade_divisions: Related<{ grade: number; school_partner_id: string }> };
+      const mapped = ((groupsData ?? []) as unknown as GroupRow[]).flatMap((row) => {
+        const structure = first(row.school_grade_divisions);
+        if (!structure || (!access.isOrgWide && (!access.schoolIds.includes(structure.school_partner_id) || (access.groupIds.length > 0 && !access.groupIds.includes(row.id))))) return [];
+        return [{ id: row.id, name: `${row.group_name} · ${academicYear.replace("-", "–")}`, groupName: row.group_name, schoolId: structure.school_partner_id, grade: structure.grade, status: row.status }];
       });
-      const schoolIds = new Set([...(linksResult.data ?? []).map((row) => row.school_partner_id), ...structures.map((structure) => structure.school_partner_id)]);
-      const { data: schoolsResult, error: schoolsError } = schoolIds.size
-        ? await supabase.from("schools_partners").select("id,name,status").in("id", [...schoolIds]).order("name")
+      const schoolIds = [...new Set(mapped.map((group) => group.schoolId))];
+      const { data: schoolsResult, error: schoolsError } = schoolIds.length
+        ? await supabase.from("schools_partners").select("id,name,status").in("id", schoolIds).order("name")
         : { data: [], error: null };
       if (cancelled) return;
       if (schoolsError) { setError(schoolsError.message); setLoading(false); return; }
       const allowedSchools = ((schoolsResult ?? []) as { id: string; name: string; status: string }[]).filter((school) => (isHistorical || school.status === "active") && (access.isOrgWide || access.schoolIds.includes(school.id)));
-      setGroups(mapped.filter((group) => allowedSchools.some((school) => school.id === group.schoolId)));
+      const allowedSchoolIds = new Set(allowedSchools.map((school) => school.id));
+      setGroups(mapped.filter((group) => allowedSchoolIds.has(group.schoolId)).map((group) => ({ ...group, schoolName: allowedSchools.find((school) => school.id === group.schoolId)?.name || "" })));
       setSchools(allowedSchools.map(({ id, name }) => ({ id, name })));
       setLoading(false);
     })();

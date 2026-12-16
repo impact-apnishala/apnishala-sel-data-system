@@ -4,8 +4,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { academicQuarterForMonth, academicQuarters } from "@/lib/academic-quarters";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
+import { useAcademicYearScope } from "@/components/useAcademicYearScope";
 
-type School = { id: string; name: string };
 type AcademicYear = { id: string; label: string };
 
 const targetManagerRoles = ["admin", "associate_programme_lead", "programme_lead", "co_director", "director"];
@@ -17,9 +17,10 @@ function currentQuarter() {
 export function SessionTargetsEntry({ academicYear, triggerLabel = "Submit Sessions Target" }: { academicYear: string; triggerLabel?: string }) {
   const access = useProgrammeAccess();
   const [open, setOpen] = useState(false);
-  const [schools, setSchools] = useState<School[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYear[]>([]);
   const [selectedAcademicYear, setSelectedAcademicYear] = useState(academicYear);
+  const yearScope = useAcademicYearScope(open, selectedAcademicYear);
+  const schools = yearScope.schools;
   const [quarter, setQuarter] = useState(currentQuarter());
   const [values, setValues] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
@@ -35,24 +36,20 @@ export function SessionTargetsEntry({ academicYear, triggerLabel = "Submit Sessi
     let cancelled = false;
     setNotice("");
     void (async () => {
-      const [{ data: years, error: yearError }, { data: schoolRows, error: schoolError }] = await Promise.all([
-        supabase.from("academic_years").select("id,label").order("label", { ascending: false }),
-        supabase.from("schools_partners").select("id,name").order("name"),
-      ]);
+      const { data: years, error: yearError } = await supabase.from("academic_years").select("id,label").order("label", { ascending: false });
       if (cancelled) return;
-      if (yearError || schoolError) {
-        setNotice(`Could not load target options: ${yearError?.message ?? schoolError?.message}`);
+      if (yearError) {
+        setNotice(`Could not load target options: ${yearError.message}`);
         return;
       }
       const availableYears = (years ?? []) as AcademicYear[];
       setAcademicYears(availableYears);
-      setSchools((schoolRows ?? []) as School[]);
       if (!availableYears.some((year) => year.label === selectedAcademicYear) && availableYears[0]) {
         setSelectedAcademicYear(availableYears[0].label);
       }
     })();
     return () => { cancelled = true; };
-  }, [open, selectedAcademicYear]);
+  }, [open]);
 
   useEffect(() => {
     if (!open || !selectedAcademicYear) return;
@@ -129,7 +126,7 @@ export function SessionTargetsEntry({ academicYear, triggerLabel = "Submit Sessi
           {academicQuarters.map(({ number, label }) => <option key={number} value={number}>Quarter {number} · {label}</option>)}
         </select></label>
       </div>
-      {loading ? <p className="filter-state" role="status">Loading saved targets…</p> : <div className="target-grid">{schools.map((school) => <label key={school.id}>{school.name}<input min="0" step="1" type="number" value={values[school.id] ?? ""} onChange={(event) => setValues((current) => ({ ...current, [school.id]: event.target.value }))} /></label>)}</div>}
+      {yearScope.loading ? <p className="filter-state" role="status">Loading schools for {selectedAcademicYear}…</p> : yearScope.error ? <p className="form-error" role="status">Could not load schools for this academic year: {yearScope.error}</p> : loading ? <p className="filter-state" role="status">Loading saved targets…</p> : <div className="target-grid">{schools.map((school) => <label key={school.id}>{school.name}<input min="0" step="1" type="number" value={values[school.id] ?? ""} onChange={(event) => setValues((current) => ({ ...current, [school.id]: event.target.value }))} /></label>)}</div>}
       {notice && <p className="form-error" role="status">{notice}</p>}
       <div className="modal-footer"><button className="secondary-button" type="button" disabled={saving} onClick={() => setOpen(false)}>Cancel</button><button className="primary-button" type="submit" disabled={saving || loading}>{saving ? "Saving…" : "Save targets"}</button></div>
     </form>
