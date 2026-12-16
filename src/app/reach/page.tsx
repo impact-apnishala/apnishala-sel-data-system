@@ -40,7 +40,7 @@ export default function ReachPage() {
     if (live) setHistoricTotals({ schools: schoolsResult.count ?? 0, groups: groupsResult.count ?? 0, students: studentsResult.count ?? 0 });
   })(); return () => { live = false; }; }, [filters.academicYear]);
 
-  return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion." academicYear={filters.academicYear}>
+  return <AppShell title="Reach & Attendance" description="Live programme scale, delivery, attendance and conversation completion." academicYear={filters.academicYear} academicYears={academicYears} onAcademicYearChange={(academicYear) => setFilters({ ...filters, academicYear, schools: [], groups: [] })}>
     <div className="reach-page-actions"><ReachAddRecordMenu academicYear={filters.academicYear} /></div>
     <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} academicYears={academicYears} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} Results below are displayed by the selected Group{shown.length === 1 ? "" : "s"}.</p>}

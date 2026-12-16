@@ -15,8 +15,8 @@ export default function EcosystemPage() {
   const dimension = isFacilitatorView || filters.groups.length ? "Group" : "School/Partner";
   const total = (field: keyof SchoolMetric) => shown.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
 
-  return <AppShell title="Ecosystem" description="Live educator and caregiver engagement, participation, and co-facilitation." academicYear={filters.academicYear}>
-    <div className="reach-page-actions"><EcosystemAddRecordMenu /></div>
+  return <AppShell title="Ecosystem" description="Live educator and caregiver engagement, participation, and co-facilitation." academicYear={filters.academicYear} academicYears={academicYears} onAcademicYearChange={(academicYear) => setFilters({ ...filters, academicYear, schools: [], groups: [] })}>
+    <div className="reach-page-actions"><EcosystemAddRecordMenu academicYear={filters.academicYear} /></div>
     <DashboardFilters value={filters} onChange={setFilters} groups={groups} schools={schools} academicYears={academicYears} facilitatorGroupIds={facilitatorGroupIds} facilitators={facilitators} />
     {isFacilitatorView && <p className="facilitator-view-note">{filters.facilitator ? "Facilitator filter is active." : "Facilitator View is active."} School-level engagement records are shown for the selected Groups within each School/Partner.</p>}
     {loading ? <p className="filter-state">Loading live programme data…</p> : <>

@@ -7,6 +7,7 @@ import { CoFacilitationEntry } from "@/components/CoFacilitationEntry";
 import { EngagementEntry } from "@/components/EngagementEntry";
 import { EducatorEngagementEntryV2 } from "@/components/EducatorEngagementEntryV2";
 import { schoolNames2026 } from "@/lib/programme-2026";
+import { AcademicYearBanner, useAcademicYearScope } from "@/components/useAcademicYearScope";
 
 type EntryKind = "conversation" | "educator" | "caregiver" | "cofacilitation" | "assessment";
 type Option = { id: string; name: string };
@@ -21,12 +22,13 @@ const first = <T,>(value: Related<T>) => Array.isArray(value) ? value[0] : value
 const today = () => new Date().toISOString().slice(0, 10);
 const yesterday = () => { const date = new Date(); date.setDate(date.getDate() - 1); return date.toISOString().slice(0, 10); };
 
-function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode = "one-to-one" }: { triggerLabel?: string; initialMode?: "one-to-one" | "classroom" }) {
+function ConversationEntry({ academicYear, triggerLabel = "+ Record Conversation", initialMode = "one-to-one" }: { academicYear: string; triggerLabel?: string; initialMode?: "one-to-one" | "classroom" }) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"one-to-one" | "classroom">(initialMode);
   const [notice, setNotice] = useState("");
-  const [schools, setSchools] = useState<Option[]>([]);
-  const [groups, setGroups] = useState<Option[]>([]);
+  const yearScope = useAcademicYearScope(open, academicYear);
+  const schools = yearScope.schools;
+  const groups = yearScope.groups.filter((group) => group.schoolId === schoolId).map((group) => ({ id: group.id, name: group.name }));
   const [schoolId, setSchoolId] = useState("");
   const [groupId, setGroupId] = useState("");
   const [term, setTerm] = useState("term_1");
@@ -40,33 +42,20 @@ function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode
   const pendingGroupId = useRef("");
 
   useEffect(() => { if (!notice) return; const timeout = window.setTimeout(() => setNotice(""), 5000); return () => window.clearTimeout(timeout); }, [notice]);
-  useEffect(() => {
-    if (!open) return;
-    const supabase = getSupabaseClient(); if (!supabase) return;
-    supabase.from("schools_partners").select("id, name").eq("status", "active").order("name").then(({ data, error }) => {
-      if (error) setNotice(`Could not load Schools/Partners: ${error.message}`);
-      else setSchools((data ?? []) as Option[]);
-    });
-  }, [open]);
-  useEffect(() => {
-    const supabase = getSupabaseClient(); if (!supabase) return;
-    const query = schoolId ? supabase.from("groups").select("id, group_name, school_grade_divisions!inner(school_partner_id)").eq("status", "active").order("group_name") : Promise.resolve({ data: [], error: null });
-    query.then(({ data, error }) => {
-      if (error) { setNotice(`Could not load Groups: ${error.message}`); return; }
-      setGroups(((data ?? []) as GroupRow[]).flatMap((group) => first(group.school_grade_divisions)?.school_partner_id === schoolId ? [{ id: group.id, name: group.group_name }] : []));
-      setGroupId(pendingGroupId.current); pendingGroupId.current = ""; setLearners([]); setDrafts({});
-    });
-  }, [schoolId]);
+  useEffect(() => { if (yearScope.error) setNotice(`Could not load academic-year options: ${yearScope.error}`); }, [yearScope.error]);
+  useEffect(() => { setGroupId(pendingGroupId.current); pendingGroupId.current = ""; setLearners([]); setDrafts({}); }, [schoolId, yearScope.groups]);
   useEffect(() => {
     if (mode !== "one-to-one") return;
     const supabase = getSupabaseClient(); if (!supabase) return;
-    const query = groupId ? supabase.from("student_enrolments").select("id, students!inner(name, student_uid, status)").eq("programme_group_id", groupId).eq("status", "active") : Promise.resolve({ data: [], error: null });
+    let query: any = groupId && yearScope.yearId ? supabase.from("student_enrolments").select("id, students!inner(name, student_uid, status)").eq("programme_group_id", groupId).eq("academic_year_id", yearScope.yearId) : null;
+    if (query && !yearScope.historical) query = query.eq("status", "active");
+    if (!query) { setLearners([]); return; }
     query.then(({ data, error }) => {
       if (error) { setNotice(`Could not load active students: ${error.message}`); return; }
-      const active = ((data ?? []) as EnrolmentRow[]).flatMap((row) => { const student = first(row.students); return student?.status === "active" ? [{ enrolmentId: row.id, name: student.name, uid: student.student_uid }] : []; }).sort((a, b) => a.name.localeCompare(b.name));
+      const active = ((data ?? []) as EnrolmentRow[]).flatMap((row) => { const student = first(row.students); return student && (yearScope.historical || student.status === "active") ? [{ enrolmentId: row.id, name: student.name, uid: student.student_uid }] : []; }).sort((a, b) => a.name.localeCompare(b.name));
       setLearners(active); setDrafts(Object.fromEntries(active.map((student) => [student.enrolmentId, { date: "", notes: "", evidence: "" }])));
     });
-  }, [groupId, mode]);
+  }, [groupId, mode, yearScope.yearId, yearScope.historical]);
   useEffect(() => {
     if (mode !== "one-to-one" || !groupId || !learners.length) return;
     const supabase = getSupabaseClient(); if (!supabase) return;
@@ -82,18 +71,21 @@ function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode
   useEffect(() => {
     if (!open || mode !== "classroom") return;
     const supabase = getSupabaseClient(); if (!supabase) return;
-    supabase.from("classroom_conversations").select("id, group_id, conversation_date, conversation_month, conversation_notes, evidence_link, groups!inner(group_name, school_grade_divisions!inner(school_partner_id, schools_partners!inner(name)))").order("conversation_date", { ascending: false }).limit(100).then(({ data, error }) => {
+    const groupIds = yearScope.groups.map((group) => group.id);
+    if (!groupIds.length) { setClassrooms([]); return; }
+    supabase.from("classroom_conversations").select("id, group_id, conversation_date, conversation_month, conversation_notes, evidence_link, groups!inner(group_name, school_grade_divisions!inner(school_partner_id, schools_partners!inner(name)))").in("group_id", groupIds).order("conversation_date", { ascending: false }).limit(100).then(({ data, error }) => {
       if (error) { setNotice(`Could not load classroom conversations: ${error.message}`); return; }
       setClassrooms(((data ?? []) as unknown as ClassroomRow[]).filter((record) => {
         const structure = first(first(record.groups)?.school_grade_divisions);
         return (!schoolId || structure?.school_partner_id === schoolId) && (!groupId || record.group_id === groupId) && (!classFilterDate || record.conversation_date === classFilterDate);
       }).slice(0, 10));
     });
-  }, [open, mode, schoolId, groupId, classFilterDate]);
+  }, [open, mode, schoolId, groupId, classFilterDate, yearScope.groups]);
 
   const updateDraft = (id: string, patch: Partial<Draft>) => setDrafts((current) => ({ ...current, [id]: { ...current[id], ...patch } }));
   async function saveOneToOne(student: Learner) {
     const draft = drafts[student.enrolmentId]; if (!draft?.notes.trim()) { setNotice(`Add conversation notes before saving ${student.name}.`); return; }
+    if (!yearScope.dateIsInYear(draft.date || today())) { setNotice(`Enter a conversation date within academic year ${academicYear}.`); return; }
     const supabase = getSupabaseClient(); if (!supabase) return;
     const { error } = await supabase.from("one_to_one_conversations").upsert({ student_enrolment_id: student.enrolmentId, term, conversation_date: draft.date || today(), conversation_notes: draft.notes.trim(), evidence_link: draft.evidence.trim() || null }, { onConflict: "student_enrolment_id,term" });
     if (error) { setNotice(`Could not save ${student.name}'s conversation: ${error.message}`); return; }
@@ -108,6 +100,7 @@ function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode
   }
   async function saveClassroom(event: FormEvent) {
     event.preventDefault(); if (!groupId || !classDate || !classNotes.trim()) { setNotice("Select a School/Partner, Group, date, and enter conversation notes."); return; }
+    if (!yearScope.dateIsInYear(classDate)) { setNotice(`Choose a conversation date within academic year ${academicYear}.`); return; }
     const supabase = getSupabaseClient(); if (!supabase) return;
     const { error } = await supabase.from("classroom_conversations").upsert({ group_id: groupId, conversation_date: classDate, conversation_month: `${classDate.slice(0, 7)}-01`, conversation_notes: classNotes.trim(), evidence_link: classEvidence.trim() || null }, { onConflict: "group_id,conversation_date" });
     if (error) { setNotice(`Could not save classroom conversation: ${error.message}`); return; }
@@ -123,11 +116,11 @@ function ConversationEntry({ triggerLabel = "+ Record Conversation", initialMode
     {notice && !open && <span className="entry-saved" role="status">{notice}</span>}
     {open && <div className="modal-backdrop" role="dialog" aria-modal="true"><section className="modal conversation-modal">
       <div className="modal-heading"><div><p className="eyebrow">Conversations</p><h2>{mode === "one-to-one" ? "1 on 1 conversations" : "Classroom conversations"}</h2></div><button className="icon-button" type="button" onClick={() => setOpen(false)}>×</button></div>
-      <div className="attendance-tabs"><button type="button" className={mode === "one-to-one" ? "active" : ""} onClick={() => setMode("one-to-one")}>1 on 1 conversations</button><button type="button" className={mode === "classroom" ? "active" : ""} onClick={() => setMode("classroom")}>Classroom conversations</button></div>
+      <div className="attendance-tabs"><button type="button" className={mode === "one-to-one" ? "active" : ""} onClick={() => setMode("one-to-one")}>1 on 1 conversations</button><button type="button" className={mode === "classroom" ? "active" : ""} onClick={() => setMode("classroom")}>Classroom conversations</button></div><AcademicYearBanner academicYear={academicYear} historical={yearScope.historical} />
       <div className="form-grid">{schoolSelect}{groupSelect}{mode === "one-to-one" ? <label>Term<select value={term} onChange={(event) => setTerm(event.target.value)}><option value="term_1">Term 1</option><option value="term_2">Term 2</option></select></label> : <label>Date<div className="date-with-shortcuts"><input type="date" required value={classDate} onChange={(event) => setClassDate(event.target.value)} /><button type="button" onClick={() => setClassDate(today())}>Today</button><button type="button" onClick={() => setClassDate(yesterday())}>Yesterday</button></div></label>}</div>
       {mode === "one-to-one" ? <div className="conversation-list">{learners.map((student) => { const draft = drafts[student.enrolmentId] || { date: "", notes: "", evidence: "" }; const saved = Boolean(draft.id); return <article className={`conversation-row${saved ? " saved" : ""}`} key={student.enrolmentId}><div className="conversation-student"><strong>{student.name}</strong><span>{student.uid}</span>{saved && <b>Saved</b>}</div><label>Date<div className="date-with-shortcuts"><input type="date" value={draft.date} onChange={(event) => updateDraft(student.enrolmentId, { date: event.target.value })} /><button type="button" onClick={() => updateDraft(student.enrolmentId, { date: today() })}>Today</button><button type="button" onClick={() => updateDraft(student.enrolmentId, { date: yesterday() })}>Yesterday</button></div></label><label>Conversation notes<textarea value={draft.notes} onChange={(event) => updateDraft(student.enrolmentId, { notes: event.target.value })} placeholder="Record what was discussed" /></label><label>Link to evidence<input type="url" value={draft.evidence} onChange={(event) => updateDraft(student.enrolmentId, { evidence: event.target.value })} placeholder="https://" /></label><div className="conversation-actions"><button type="button" title={saved ? "Edit / Update 1 on 1" : "Record 1 on 1"} aria-label={saved ? "Edit / Update 1 on 1" : "Record 1 on 1"} className={saved ? "secondary-button icon-action" : "save-conversation-button"} onClick={() => saveOneToOne(student)}>{saved ? "✎" : "Record 1 on 1"}</button>{saved && <button type="button" title="Delete conversation" aria-label="Delete conversation" className="danger-icon-button" onClick={() => deleteOneToOne(student)}>🗑</button>}</div></article>; })}{groupId && !learners.length && <p className="empty-attendance">No active students are enrolled in this group.</p>}</div> : <form onSubmit={saveClassroom}><div className="form-grid classroom-details"><label>Conversations<textarea required value={classNotes} onChange={(event) => setClassNotes(event.target.value)} placeholder="Record what conversations took place" /></label><label>Link to evidence<input type="url" value={classEvidence} onChange={(event) => setClassEvidence(event.target.value)} placeholder="https://" /></label></div><div className="modal-footer"><button className="secondary-button" type="button" onClick={() => setOpen(false)}>Cancel</button><button className="primary-button" type="submit">Save classroom conversation</button></div></form>}
       {mode === "classroom" && <section className="classroom-history"><h3>Edit Classroom conversations</h3><div className="form-grid classroom-filter"><label>School/Partner<select value={schoolId} onChange={(event) => setSchoolId(event.target.value)}><option value="">All Schools/Partners</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label><label>Group<select value={groupId} disabled={!schoolId} onChange={(event) => setGroupId(event.target.value)}><option value="">All Groups</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label><label>Date<input type="date" value={classFilterDate} onChange={(event) => setClassFilterDate(event.target.value)} /></label></div><div className="session-table"><div className="session-table-head classroom-history-head"><span>Date</span><span>School/Partner</span><span>Group</span><span>Month</span><span>Conversation</span><span>Actions</span></div>{classrooms.map((record) => { const group = first(record.groups); const school = first(first(group?.school_grade_divisions)?.schools_partners); return <div className="session-table-row classroom-history-row" key={record.id}><span>{record.conversation_date}</span><span>{school?.name || "—"}</span><span>{group?.group_name || "—"}</span><span>{record.conversation_month}</span><span>{record.conversation_notes}</span><div className="conversation-actions"><button type="button" className="secondary-button icon-action" title="Edit classroom conversation" aria-label="Edit classroom conversation" onClick={() => editClassroom(record)}>✎</button><button type="button" className="danger-icon-button" title="Delete classroom conversation" aria-label="Delete classroom conversation" onClick={() => deleteClassroom(record)}>🗑</button></div></div>; })}{!classrooms.length && <p className="empty-attendance">No classroom conversations match these filters.</p>}</div></section>}
-      {notice && <p className="form-error">{notice}</p>}
+      {yearScope.loading && <p className="filter-state">Loading schools and groups for {academicYear}…</p>}{notice && <p className="form-error">{notice}</p>}
     </section></div>}
   </>;
 }
@@ -185,4 +178,4 @@ function LegacyCoFacilitationEntry() {
   return <><button className="primary-button" onClick={() => { setNotice(""); setOpen(true); }}>+ Add Co-facilitation</button>{notice && !open && <span className="entry-saved" role="status">{notice}</span>}{open && <div className="modal-backdrop" role="dialog" aria-modal="true"><section className="modal educator-engagement-modal"><div className="modal-heading"><div><p className="eyebrow">Co-facilitation</p><h2>{editId ? "Edit co-facilitation" : "Add co-facilitation"}</h2></div><button className="icon-button" type="button" onClick={() => setOpen(false)}>×</button></div><form onSubmit={save}><div className="form-grid"><label>School/Partner<select required value={values.school || ""} onChange={(event) => { set("school", event.target.value); set("group", ""); set("educator", ""); }}><option value="">Select…</option>{schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label><label>Group<select required disabled={!values.school} value={values.group || ""} onChange={(event) => set("group", event.target.value)}><option value="">{values.school ? "Select…" : "Choose a School/Partner first"}</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label><label>Educator&apos;s name<select required disabled={!values.school} value={values.educator || ""} onChange={(event) => set("educator", event.target.value)}><option value="">{values.school ? "Select…" : "Choose a School/Partner first"}</option>{educators.map((educator) => <option key={educator.id} value={educator.id}>{educator.name}</option>)}</select></label><label>Facilitator&apos;s name<select required value={values.facilitator || ""} onChange={(event) => set("facilitator", event.target.value)}><option value="">Select…</option>{staff.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}</select></label><label>Date<input required type="date" value={values.date || ""} onChange={(event) => set("date", event.target.value)} /></label><label>Link for the Plan<input type="url" placeholder="https://" value={values.plan || ""} onChange={(event) => set("plan", event.target.value)} /></label><label>Topic Covered in the Co-facilitation<textarea required value={values.topic || ""} onChange={(event) => set("topic", event.target.value)} /></label><label>Notes of the Co-facilitation<textarea value={values.notes || ""} onChange={(event) => set("notes", event.target.value)} /></label><label className="wide-field">Classroom Conversation (regarding Educators)<textarea value={values.conversation || ""} onChange={(event) => set("conversation", event.target.value)} /></label></div><div className="modal-footer"><button className="secondary-button" type="button" onClick={() => { setValues({}); setEditId(""); }}>Clear</button><button className="primary-button" type="submit">Save co-facilitation</button></div></form><section className="classroom-history"><h3>Co-facilitated Sessions</h3><div className="session-table"><div className="session-table-head classroom-history-head"><span>School/Partner</span><span>Group</span><span>Facilitator&apos;s name</span><span>Date</span><span>Actions</span></div>{records.map((record) => <div className="session-table-row classroom-history-row" key={record.id}><span>{first(record.schools_partners)?.name || "—"}</span><span>{first(record.groups)?.group_name || "—"}</span><span>{first(record.staff)?.name || "—"}</span><span>{record.cofacilitation_date}</span><div className="conversation-actions"><button type="button" className="secondary-button icon-action" title="Edit co-facilitation" aria-label="Edit co-facilitation" onClick={() => edit(record)}>✎</button><button type="button" className="danger-icon-button" title="Delete co-facilitation" aria-label="Delete co-facilitation" onClick={() => void remove(record)}>🗑</button></div></div>)}{!records.length && <p className="empty-attendance">No co-facilitated sessions recorded yet.</p>}</div></section>{notice && <p className="form-error">{notice}</p>}</section></div>}</>;
 }
 
-export function DashboardEntry({ kind, triggerLabel, conversationMode }: { kind: EntryKind; triggerLabel?: string; conversationMode?: "one-to-one" | "classroom" }) { return kind === "conversation" ? <ConversationEntry triggerLabel={triggerLabel} initialMode={conversationMode} /> : kind === "educator" ? <EngagementEntry kind="educator" /> : kind === "caregiver" ? <EngagementEntry kind="caregiver" /> : kind === "cofacilitation" ? <CoFacilitationEntry /> : kind === "assessment" ? <AssessmentEntry /> : <GenericDashboardEntry kind={kind} />; }
+export function DashboardEntry({ kind, triggerLabel, conversationMode, academicYear = "" }: { kind: EntryKind; triggerLabel?: string; conversationMode?: "one-to-one" | "classroom"; academicYear?: string }) { return kind === "conversation" ? <ConversationEntry academicYear={academicYear} triggerLabel={triggerLabel} initialMode={conversationMode} /> : kind === "educator" ? <EngagementEntry kind="educator" academicYear={academicYear} /> : kind === "caregiver" ? <EngagementEntry kind="caregiver" academicYear={academicYear} /> : kind === "cofacilitation" ? <CoFacilitationEntry academicYear={academicYear} /> : kind === "assessment" ? <AssessmentEntry academicYear={academicYear} /> : <GenericDashboardEntry kind={kind} />; }
