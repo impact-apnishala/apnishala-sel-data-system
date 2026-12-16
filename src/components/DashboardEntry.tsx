@@ -50,7 +50,7 @@ function ConversationEntry({ academicYear, triggerLabel = "+ Record Conversation
     let query: any = groupId && yearScope.yearId ? supabase.from("student_enrolments").select("id, students!inner(name, student_uid, status)").eq("programme_group_id", groupId).eq("academic_year_id", yearScope.yearId) : null;
     if (query && !yearScope.historical) query = query.eq("status", "active");
     if (!query) { setLearners([]); return; }
-    query.then(({ data, error }) => {
+    query.then(({ data, error }: { data: unknown[] | null; error: { message: string } | null }) => {
       if (error) { setNotice(`Could not load active students: ${error.message}`); return; }
       const active = ((data ?? []) as EnrolmentRow[]).flatMap((row) => { const student = first(row.students); return student && (yearScope.historical || student.status === "active") ? [{ enrolmentId: row.id, name: student.name, uid: student.student_uid }] : []; }).sort((a, b) => a.name.localeCompare(b.name));
       setLearners(active); setDrafts(Object.fromEntries(active.map((student) => [student.enrolmentId, { date: "", notes: "", evidence: "" }])));

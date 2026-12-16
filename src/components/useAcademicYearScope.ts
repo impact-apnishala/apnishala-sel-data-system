@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
@@ -69,5 +69,10 @@ export function useAcademicYearScope(open: boolean, academicYear: string) {
 }
 
 export function AcademicYearBanner({ academicYear, historical = false }: { academicYear: string; historical?: boolean }) {
-  return <div className={`attendance-year-banner${historical ? " historical" : ""}`}><strong>Academic year: {academicYear ? academicYear.replace("-", "–") : "Loading…"}</strong>{historical && <span>Historical year selected. New records will be saved for this year.</span>}</div>;
+  return createElement(
+    "div",
+    { className: `attendance-year-banner${historical ? " historical" : ""}` },
+    createElement("strong", null, `Academic year: ${academicYear ? academicYear.replace("-", "–") : "Loading…"}`),
+    historical ? createElement("span", null, "Historical year selected. New records will be saved for this year.") : null,
+  );
 }
