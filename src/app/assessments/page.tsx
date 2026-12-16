@@ -4,7 +4,7 @@ import { CSSProperties, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { AssessmentAddRecordMenu } from "@/components/AssessmentAddRecordMenu";
 import { AssessmentFollowupTables } from "@/components/AssessmentFollowupTables";
-import { ChartContext, DashboardFilters, useDashboardFilters } from "@/components/DashboardTools";
+import { ChartContext, DashboardFilters, dashboardRecordGroupScope, useDashboardFilters } from "@/components/DashboardTools";
 import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgrammeMetrics";
 import { KqBadge } from "@/components/KqBadge";
 import { RecentAssessmentRecords } from "@/components/RecentAssessmentRecords";
@@ -101,6 +101,7 @@ function AssessmentOutcomeScorecards({ academicYear, schoolNames, groupKeys, sel
 export default function AssessmentsPage() {
   const { filters, setFilters, groups, schools, academicYears, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
+  const recordsGroupScope = dashboardRecordGroupScope(groups, filters, selectedGroups);
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
   const [assessmentStage, setAssessmentStage] = useState<"pre" | "post">("pre");
@@ -119,7 +120,7 @@ export default function AssessmentsPage() {
       <section className="dashboard-grid"><AssessmentFollowupTables table="scores" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} selectedScopeNames={shown.map((scope) => scope.name)} /></section>
       <section className="dashboard-grid"><article className="panel wide"><p className="eyebrow">2.10 · <KqBadge ids="12" /></p><h2>Pre–post SEL progress by School/Partner</h2><p className="placeholder-note">Sample data — this will be replaced automatically when the response-to-score conversion rules are supplied.</p><ProgressPlaceholder data={shown} restrictToSelection={isFacilitatorView} /><ChartContext rowCount={shown.length} subject="School/Partner" /></article></section>
       <section className="dashboard-grid"><AssessmentFollowupTables table="progress" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} selectedScopeNames={shown.map((scope) => scope.name)} /></section>
-      <section className="dashboard-grid"><RecentAssessmentRecords selectedGroupIds={selectedGroups} /></section>
+      <section className="dashboard-grid"><RecentAssessmentRecords selectedGroupIds={recordsGroupScope} /></section>
     </>}
   </AppShell>;
 }

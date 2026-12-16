@@ -2,7 +2,7 @@
 
 import { AppShell } from "@/components/AppShell";
 import { AttendanceRanking } from "@/components/AttendanceRanking";
-import { DashboardFilters, selectedQuarter, useDashboardFilters } from "@/components/DashboardTools";
+import { DashboardFilters, dashboardRecordGroupScope, selectedQuarter, useDashboardFilters } from "@/components/DashboardTools";
 import { ReachAddRecordMenu } from "@/components/ReachAddRecordMenu";
 import { RecentReachRecords } from "@/components/RecentReachRecords";
 import { SchoolMetric, useLiveProgrammeMetrics } from "@/components/useLiveProgrammeMetrics";
@@ -16,6 +16,7 @@ function Card({ number, label, index }: { number: string; label: string; index: 
 export default function ReachPage() {
   const { filters, setFilters, groups, schools, academicYears, facilitatorGroupIds, facilitatorFilterGroupIds, facilitators } = useDashboardFilters();
   const selectedGroups = facilitatorGroupIds.length ? facilitatorGroupIds : facilitatorFilterGroupIds;
+  const recordsGroupScope = dashboardRecordGroupScope(groups, filters, selectedGroups);
   const { data, loading, isFacilitatorView } = useLiveProgrammeMetrics(filters.academicYear, filters.months, filters.schools, filters.groups, selectedGroups);
   const shown = data;
   const dimension = isFacilitatorView || filters.groups.length ? "School code · Programme Group" : "School/Partner";
@@ -54,7 +55,7 @@ export default function ReachPage() {
       </section>
       <section className="dashboard-grid"><article className="panel wide reach-summary-table"><div className="panel-heading"><div><p className="eyebrow">Reach & attendance summary · <KqBadge ids={["01", "02", "03", "04"]} /></p><h2>Programme delivery by {dimension}</h2><p>{sessionCompletionView ? "Session completion is calculated against the target for the selected quarter." : "Session completion becomes the number of completed sessions when the selected months do not form a defined quarter."}</p></div></div><div className="summary-table-wrap"><table><thead><tr><th>{dimension}</th><th>Students</th><th>Groups</th><th>{sessionCompletionView ? `Session completion${quarter ? ` · Quarter ${quarter}` : ""}` : "Sessions completed"}</th><th>Average session attendance</th><th>1:1 conversations completed</th><th>Classroom conversations completed</th></tr></thead><tbody>{shown.map((row) => <tr key={row.id}><th scope="row">{row.name}</th><td className="numeric-cell">{row.students}</td><td className="numeric-cell">{row.groups}</td><td className={`numeric-cell ${sessionCompletionView ? `percentage-cell ${row.sessionCompletion < 20 ? "low" : row.sessionCompletion <= 80 ? "medium" : "high"}` : ""}`}>{sessionCompletionView ? `${row.sessionCompletion}%` : row.completedSessions}</td><td className={`numeric-cell percentage-cell ${row.attendanceRate < 20 ? "low" : row.attendanceRate <= 80 ? "medium" : "high"}`}>{row.attendanceRate}%</td><td className={`numeric-cell percentage-cell ${row.oneToOneCompletion < 20 ? "low" : row.oneToOneCompletion <= 80 ? "medium" : "high"}`}>{row.oneToOneCompletion}%</td><td className={`numeric-cell percentage-cell ${row.classroomCompletion < 20 ? "low" : row.classroomCompletion <= 80 ? "medium" : "high"}`}>{row.classroomCompletion}%</td></tr>)}{!shown.length && <tr><td colSpan={7}>No data matches the selected filters.</td></tr>}</tbody></table></div></article></section>
       <section className="dashboard-grid"><AttendanceRanking academicYear={filters.academicYear} months={filters.months} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} /></section>
-      <section className="dashboard-grid"><RecentReachRecords selectedGroupIds={selectedGroups} /></section>
+      <section className="dashboard-grid"><RecentReachRecords selectedGroupIds={recordsGroupScope} /></section>
     </>}
   </AppShell>;
 }
