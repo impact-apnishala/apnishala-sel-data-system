@@ -35,9 +35,13 @@ export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGro
   async function load() {
     const supabase = getSupabaseClient(); if (!supabase) return; setNotice(""); setLoading(true);
     try {
+      const queryGroupIds = visibleGroups.filter((group) => !groupId || group.id === groupId).map((group) => group.id);
+      if ((facilitatorOnly || facilitatorViewActive || schoolId || groupId) && !queryGroupIds.length) { setRecords([]); return; }
       // Keep this query flat. The previous multi-level PostgREST join could fail at
       // runtime when relationship metadata changed, leaving the table empty.
-      const { data, error } = await supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id").order("assessment_date", { ascending: false }).limit(300);
+      let assessmentQuery = supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id").order("assessment_date", { ascending: false }).limit(300);
+      if (queryGroupIds.length) assessmentQuery = assessmentQuery.in("group_id", queryGroupIds);
+      const { data, error } = await assessmentQuery;
       if (error) throw error;
       const assessments = (data ?? []) as any[];
       const enrolmentIds = [...new Set(assessments.map((item) => item.student_enrolment_id).filter(Boolean))];
@@ -68,7 +72,7 @@ export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGro
       setRecords([]); setNotice(`Could not load assessment records: ${error instanceof Error ? error.message : "Please try again."}`);
     } finally { setLoading(false); }
   }
-  useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly]);
+  useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly, visibleGroups]);
   const edit = (record: Row) => window.dispatchEvent(new CustomEvent("apni-shala-edit-assessment", { detail: record }));
   async function remove(record: Row) { if (!window.confirm(`Delete ${labels[record.assessment_type] || record.assessment_type} for ${record.studentName}? This cannot be undone.`)) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from("assessment_records").delete().eq("id", record.id); if (error) { setNotice(`Could not delete assessment: ${error.message}`); return; } setNotice("Assessment deleted successfully."); await load(); }
 
