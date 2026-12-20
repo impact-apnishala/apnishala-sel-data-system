@@ -5,42 +5,52 @@ import { getSupabaseClient } from "@/lib/supabase";
 import { useProgrammeAccess } from "@/components/ProgrammeContext";
 
 type Option = { id: string; name: string };
-type Group = { id: string; group_name: string; school_grade_divisions: { school_partner_id: string } | { school_partner_id: string }[] | null };
+type Group = { id: string; group_name: string; school_grade_divisions: { school_partner_id: string; academic_year_id: string } | { school_partner_id: string; academic_year_id: string }[] | null };
 type Row = { id: string; assessment_type: string; assessment_stage: string; assessment_date: string; item_responses: Record<string, string>; groupId: string; academicGrade: number; schoolId: string; school: string; group: string; studentName: string; studentUid: string; enrolmentId: string };
 const labels: Record<string, string> = { obs_k_to_3: "OBS (K to 3)", obs_4_to_10: "OBS (4 to 10)", sjt: "SJT", sr: "SR" };
 const first = <T,>(value: T | T[] | null | undefined) => Array.isArray(value) ? value[0] : value;
 
-export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGroupIds?: string[] }) {
+export function RecentAssessmentRecords({ academicYear, selectedGroupIds = [] }: { academicYear: string; selectedGroupIds?: string[] }) {
   const access = useProgrammeAccess();
   const [type, setType] = useState(""); const [schoolId, setSchoolId] = useState(""); const [groupId, setGroupId] = useState(""); const [date, setDate] = useState("");
-  const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState(""); const [loading, setLoading] = useState(true);
+  const [schools, setSchools] = useState<Option[]>([]); const [groups, setGroups] = useState<Group[]>([]); const [records, setRecords] = useState<Row[]>([]); const [notice, setNotice] = useState(""); const [loading, setLoading] = useState(true); const [filtersYear, setFiltersYear] = useState("");
   const facilitatorOnly = access.roleCode === "facilitator" && !access.isOrgWide;
   const facilitatorViewActive = selectedGroupIds.length > 0;
 
   useEffect(() => {
-    const supabase = getSupabaseClient(); if (!supabase) return;
-    void Promise.all([
-      supabase.from("schools_partners").select("id,name").eq("status", "active").order("name"),
-      supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id)").eq("status", "active").order("group_name"),
-    ]).then(([schoolResult, groupResult]) => {
+    const supabase = getSupabaseClient(); let live = true;
+    setFiltersYear(""); setLoading(true); setRecords([]); setGroups([]);
+    if (!supabase) return () => { live = false; };
+    void (async () => {
+      const { data: year, error: yearError } = await supabase.from("academic_years").select("id").eq("label", academicYear).maybeSingle();
+      if (yearError || !year?.id) {
+        if (live) { setNotice(`Could not load academic year filters: ${yearError?.message || `Academic year ${academicYear} was not found.`}`); setSchools([]); setGroups([]); setFiltersYear(academicYear); }
+        return;
+      }
+      const [schoolResult, groupResult] = await Promise.all([
+        supabase.from("schools_partners").select("id,name").eq("status", "active").order("name"),
+        supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id,academic_year_id)").eq("status", "active").eq("school_grade_divisions.academic_year_id", year.id).eq("school_grade_divisions.status", "active").order("group_name"),
+      ]);
+      if (!live) return;
       if (schoolResult.error || groupResult.error) { setNotice(`Could not load filters: ${schoolResult.error?.message || groupResult.error?.message}`); return; }
-      setSchools((schoolResult.data ?? []) as Option[]); setGroups((groupResult.data ?? []) as Group[]);
-    });
-  }, []);
+      setSchools((schoolResult.data ?? []) as Option[]); setGroups((groupResult.data ?? []) as Group[]); setNotice(""); setFiltersYear(academicYear);
+    })();
+    return () => { live = false; };
+  }, [academicYear]);
   const selectedSchoolIds = useMemo(() => new Set(groups.filter((item) => selectedGroupIds.includes(item.id)).map((item) => first(item.school_grade_divisions)?.school_partner_id).filter((id): id is string => Boolean(id))), [groups, selectedGroupIds.join(",")]);
   const visibleSchools = useMemo(() => schools.filter((item) => (!facilitatorOnly || access.schoolIds.includes(item.id)) && (!facilitatorViewActive || selectedSchoolIds.has(item.id))), [schools, access.schoolIds.join(","), facilitatorOnly, facilitatorViewActive, selectedSchoolIds]);
   const visibleGroups = useMemo(() => groups.filter((item) => (!facilitatorOnly || access.groupIds.includes(item.id)) && (!facilitatorViewActive || selectedGroupIds.includes(item.id)) && (!schoolId || first(item.school_grade_divisions)?.school_partner_id === schoolId)), [groups, schoolId, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly, facilitatorViewActive]);
   useEffect(() => { if (groupId && !visibleGroups.some((item) => item.id === groupId)) setGroupId(""); }, [groupId, visibleGroups]);
 
   async function load() {
-    const supabase = getSupabaseClient(); if (!supabase) return; setNotice(""); setLoading(true);
+    const supabase = getSupabaseClient(); if (!supabase) return; if (filtersYear !== academicYear) { setLoading(true); return; } setNotice(""); setLoading(true);
     try {
       const queryGroupIds = visibleGroups.filter((group) => !groupId || group.id === groupId).map((group) => group.id);
-      if ((facilitatorOnly || facilitatorViewActive || schoolId || groupId) && !queryGroupIds.length) { setRecords([]); return; }
+      if (!queryGroupIds.length) { setRecords([]); setLoading(false); return; }
       // Keep this query flat. The previous multi-level PostgREST join could fail at
       // runtime when relationship metadata changed, leaving the table empty.
       let assessmentQuery = supabase.from("assessment_records").select("id,assessment_type,assessment_stage,assessment_date,item_responses,group_id,student_enrolment_id").order("assessment_date", { ascending: false }).limit(300);
-      if (queryGroupIds.length) assessmentQuery = assessmentQuery.in("group_id", queryGroupIds);
+      assessmentQuery = assessmentQuery.in("group_id", queryGroupIds);
       const { data, error } = await assessmentQuery;
       if (error) throw error;
       const assessments = (data ?? []) as any[];
@@ -59,7 +69,7 @@ export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGro
         for (const row of rows ?? []) students.set(row.id, row);
       }
       const groupDetails = new Map<string, any>();
-      const { data: groupRows, error: groupError } = await supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id,grade,schools_partners!inner(name))").eq("status", "active");
+      const { data: groupRows, error: groupError } = await supabase.from("groups").select("id,group_name,school_grade_divisions!inner(school_partner_id,academic_year_id,grade,schools_partners!inner(name))").eq("status", "active").eq("school_grade_divisions.academic_year_id", first(visibleGroups[0]?.school_grade_divisions)?.academic_year_id || "00000000-0000-0000-0000-000000000000").eq("school_grade_divisions.status", "active");
       if (groupError) throw groupError;
       for (const row of groupRows ?? []) groupDetails.set(row.id, row);
       const rows = assessments.flatMap((item) => {
@@ -72,12 +82,12 @@ export function RecentAssessmentRecords({ selectedGroupIds = [] }: { selectedGro
       setRecords([]); setNotice(`Could not load assessment records: ${error instanceof Error ? error.message : "Please try again."}`);
     } finally { setLoading(false); }
   }
-  useEffect(() => { void load(); }, [type, schoolId, groupId, date, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly, visibleGroups]);
+  useEffect(() => { void load(); }, [academicYear, filtersYear, type, schoolId, groupId, date, access.groupIds.join(","), selectedGroupIds.join(","), facilitatorOnly, visibleGroups]);
   const edit = (record: Row) => window.dispatchEvent(new CustomEvent("apni-shala-edit-assessment", { detail: record }));
   async function remove(record: Row) { if (!window.confirm(`Delete ${labels[record.assessment_type] || record.assessment_type} for ${record.studentName}? This cannot be undone.`)) return; const supabase = getSupabaseClient(); if (!supabase) return; const { error } = await supabase.from("assessment_records").delete().eq("id", record.id); if (error) { setNotice(`Could not delete assessment: ${error.message}`); return; } setNotice("Assessment deleted successfully."); await load(); }
 
   return <article className="panel wide recent-assessment-records">
-    <div className="panel-heading"><div><p className="eyebrow">Latest records</p><h2>Latest 50 assessments</h2><p>Latest assessment records by type and student.</p></div><button className="secondary-button" type="button" onClick={() => { setType(""); setSchoolId(""); setGroupId(""); setDate(""); }}>Reset filters</button></div>
+    <div className="panel-heading"><div><p className="eyebrow">Latest records</p><h2>Latest 50 assessments</h2><p>Latest assessment records by type and student. Academic year: <strong>{academicYear}</strong>.</p></div><button className="secondary-button" type="button" onClick={() => { setType(""); setSchoolId(""); setGroupId(""); setDate(""); }}>Reset filters</button></div>
     <div className="form-grid recent-record-filters">
       <label>Entry type<select value={type} onChange={(event) => setType(event.target.value)}><option value="">All assessment types</option>{Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label>School/Partner<select value={schoolId} onChange={(event) => { setSchoolId(event.target.value); setGroupId(""); }}><option value="">All Schools/Partners</option>{visibleSchools.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>

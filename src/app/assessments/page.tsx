@@ -120,7 +120,7 @@ export default function AssessmentsPage() {
       <section className="dashboard-grid"><AssessmentFollowupTables table="scores" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} selectedScopeNames={shown.map((scope) => scope.name)} /></section>
       <section className="dashboard-grid"><article className="panel wide"><p className="eyebrow">2.10 · <KqBadge ids="12" /></p><h2>Pre–post SEL progress by School/Partner</h2><p className="placeholder-note">Sample data — this will be replaced automatically when the response-to-score conversion rules are supplied.</p><ProgressPlaceholder data={shown} restrictToSelection={isFacilitatorView} /><ChartContext rowCount={shown.length} subject="School/Partner" /></article></section>
       <section className="dashboard-grid"><AssessmentFollowupTables table="progress" academicYear={filters.academicYear} schoolNames={filters.schools} groupKeys={filters.groups} selectedGroupIds={selectedGroups} selectedScopeNames={shown.map((scope) => scope.name)} /></section>
-      <section className="dashboard-grid"><RecentAssessmentRecords selectedGroupIds={recordsGroupScope} /></section>
+      <section className="dashboard-grid"><RecentAssessmentRecords academicYear={filters.academicYear} selectedGroupIds={recordsGroupScope} /></section>
     </>}
   </AppShell>;
 }
